@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Before the Storm · A foresight game toward 2040</title>
+<meta name="description" content="A 15-minute foresight game: steer small island states toward a resilient 2040 by paying for disasters before they happen. Based on the NYU × UNOSSC paper Financing Resilience Toward 2040.">
+<meta property="og:title" content="Before the Storm · A foresight game toward 2040">
+<meta property="og:description" content="Pick a role, make three deals, survive a typhoon, a drought and the rising sea, and see which 2040 your table reaches.">
+<meta property="og:type" content="website">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@600&family=Inter:wght@400;600&display=swap">
+<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/game.css">
+</head>
+<body class="game">
+<canvas id="world" role="img"></canvas>
+<div class="vignette" aria-hidden="true"></div>
+<header class="top" id="header"></header>
+<div class="phase panel" id="phase" hidden></div>
+<aside class="col left" id="left" hidden>
+  <section class="panel me" id="rolePanel"></section>
+  <section class="panel ai" id="aiList"></section>
+</aside>
+<aside class="col right" id="right" hidden>
+  <section class="panel map" id="futureMap"></section>
+  <section class="panel meters" id="meters"></section>
+</aside>
+<div class="dock" id="dock">
+  <section class="mara" id="mara" aria-live="polite" hidden></section>
+  <section class="panel clip" id="clip" hidden></section>
+  <section class="panel tray" id="tray" hidden></section>
+</div>
+<section class="panel picker" id="picker" hidden></section>
+<section class="panel end" id="end" hidden></section>
+<div id="wildcard" hidden></div>
+<footer class="foot" id="foot"></footer>
+<div class="sr-only" id="live" aria-live="polite"></div>
+<script src="src/engine/hexworld.js"></script>
+<script type="module" src="js/main.js"></script>
+</body>
+</html>

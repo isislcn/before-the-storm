@@ -1,0 +1,78 @@
+{
+  "_note": "ai = per-round drift [dx,dy] applied by the AI world. mara = [line if the player's move pushed toward Cooperative Resilience, line otherwise].",
+  "timing_seconds": {
+    "cartoon": 15,
+    "deal": 120,
+    "decide": 45,
+    "disaster_debrief": 105,
+    "wildcard": 25
+  },
+  "rounds": [
+    {
+      "years": "2026–30",
+      "clip": "typhoon",
+      "news": "Aid budgets shrink, a cheap AI insurance boom begins.",
+      "ai": [
+        -8,
+        -10
+      ],
+      "mara": [
+        "The storm took our roof. The money came in three days, so we rebuilt before the rains.",
+        "The storm took our roof. We waited months for help and borrowed from my uncle."
+      ],
+      "ai_status": [
+        "AI · ready",
+        "AI · wants a pool with you",
+        "AI · thinking…",
+        "AI · thinking…",
+        "AI · ready",
+        "AI · offering you a deal",
+        "AI · brokering"
+      ]
+    },
+    {
+      "years": "2030–35",
+      "clip": "drought",
+      "news": "Two dry seasons in a row. Debt costs keep rising.",
+      "ai": [
+        -6,
+        -8
+      ],
+      "mara": [
+        "Our own team saw the dry season coming. The payout came before the harvest failed.",
+        "The alarm stayed silent. The model said we were fine, but my cousin’s field was dust."
+      ],
+      "ai_status": [
+        "AI · offering you a deal",
+        "AI · ready",
+        "AI · ready",
+        "AI · thinking…",
+        "AI · wants a pool with you",
+        "AI · thinking…",
+        "AI · ready"
+      ]
+    },
+    {
+      "years": "2035–40",
+      "clip": "sea",
+      "news": "King tides reach the capital islets. Families start to move.",
+      "ai": [
+        -4,
+        -6
+      ],
+      "mara": [
+        "We planned the move together. Our payouts follow us, wherever we live.",
+        "The sea came into the well. Nobody had planned for a flood that never leaves."
+      ],
+      "ai_status": [
+        "AI · thinking…",
+        "AI · ready",
+        "AI · brokering",
+        "AI · offering you a deal",
+        "AI · ready",
+        "AI · ready",
+        "AI · thinking…"
+      ]
+    }
+  ]
+}

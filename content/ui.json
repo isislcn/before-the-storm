@@ -1,0 +1,198 @@
+{
+  "_note": "Button labels and short UI strings. {name}-style placeholders are filled in by the code. *text* = italic, **text** = bold.",
+  "title": "Before the Storm",
+  "subtitle": "A foresight game · toward 2040",
+  "footer": "Based on *Financing Resilience Toward 2040*, NYU Center for Global Affairs × UNOSSC, November 2026",
+  "load_error": "The game content could not load. Open this folder through a web server (VS Code Live Server, or python3 -m http.server) rather than double-clicking the file.",
+  "nav": {
+    "howto": "How to play",
+    "insights": "Insights",
+    "insights_sub": "the real research behind it",
+    "insights_full": "Insights · the real research behind it",
+    "game": "Back to the game"
+  },
+  "round_pill": "Round {n} · {years}",
+  "debrief_pill": "2040 debrief",
+  "round_len": "This round ≈ 4¾ min",
+  "phases": {
+    "cartoon": "News cartoon",
+    "deal": "Deal window",
+    "decide": "Decide",
+    "disaster": "Disaster + debrief",
+    "wildcard": "Wildcard",
+    "debrief": "Debrief"
+  },
+  "timer": {
+    "players_ready": "Players ready",
+    "players_ready_value": "1 / 8",
+    "over": "It’s",
+    "over_value": "2040",
+    "skip": "Skip ▸",
+    "skip_aria": "Skip to the end of this phase",
+    "aria": "{phase}: {time} left",
+    "announce_phase": "{phase} has started. {time} left."
+  },
+  "picker": {
+    "step": "Step 1 of 1 · then the game starts",
+    "title": "Pick your role",
+    "intro": "AI plays the other seven. Three rounds, under 5 minutes each. Watch out for a surprise wildcard.",
+    "play_as": "Play as {name} →",
+    "kinds": {
+      "island": "Island nation",
+      "funder": "Funder",
+      "market": "Private market",
+      "broker": "Broker"
+    }
+  },
+  "role": {
+    "you_play": "You play",
+    "change": "Change role",
+    "confirm_change": "Leave this game and pick a new role? This game will be lost."
+  },
+  "ai": {
+    "title": "AI players",
+    "sub": "7 agents · click one to see its offer",
+    "locked": "AI · locked in",
+    "picked": "AI · picked",
+    "offer_kicker": "{name} is likely to…",
+    "close": "Close"
+  },
+  "map": {
+    "title": "Where is 2040 heading?",
+    "sub": "all 8 players",
+    "x_axis": "Shared money on the table →",
+    "y_axis": "Islands’ control ↑",
+    "start_line": "Start of 2026: lock in a move to see the world shift",
+    "shift": "Latest shift: money {dx} · island control {dy}",
+    "heading": "Heading for",
+    "start_point": "S",
+    "wild_point": "W",
+    "aria": "Future map. The world is at money {x}, island control {y}: heading for {q}."
+  },
+  "meters": {
+    "title": "World meters · all out of 100",
+    "of": "/ 100",
+    "items": [
+      {
+        "n": "Shared money on the table",
+        "term": "International cooperation and finance"
+      },
+      {
+        "n": "Islands’ control of data and rules",
+        "term": "SIDS agency and capacity"
+      },
+      {
+        "n": "People covered before a disaster",
+        "term": "Pre-arranged disaster-risk finance"
+      }
+    ]
+  },
+  "gap": {
+    "title": "Island gap",
+    "sub": "· best vs worst covered",
+    "rows": [
+      "Caribbean",
+      "Pacific",
+      "Indian Ocean"
+    ],
+    "gap": "Gap"
+  },
+  "clip": {
+    "badge": "REC CLIP",
+    "term": "Real-world term:",
+    "group": "Play a clip",
+    "overview": {
+      "id": "overview",
+      "label": "World view",
+      "where": "8 player groups",
+      "status": "Light beams mark each player group",
+      "term": ""
+    }
+  },
+  "term_prefix": "Real-world term:",
+  "tray": {
+    "title": "Round {n} · {years} · your move as {name}",
+    "news": "News: {news}",
+    "deal_note": "Deal window: read the AI offers on the left. Pick a card when you’re ready.",
+    "decide_note": "Decide: pick one card, then lock it in.",
+    "locked_note": "Locked in. Watch the disaster and how Mara fares.",
+    "lock": "Lock in & play the disaster",
+    "next": "Next round →",
+    "see2040": "See 2040 →"
+  },
+  "who": {
+    "title": "Who gained what",
+    "rows": {
+      "islands": "Islands gained",
+      "funders": "Funders gained",
+      "market": "Market gained"
+    },
+    "cost": "cost",
+    "nothing": "Nothing new this round",
+    "ai_title": "What the AI players did",
+    "ai_row": "{name} → {t}"
+  },
+  "mara": {
+    "name": "Mara, a fisher on Kadavu, Fiji",
+    "got_it": "Got it",
+    "aria": "Mara reacts",
+    "moods": {
+      "happy": "relieved",
+      "worried": "worried",
+      "neutral": "thinking"
+    },
+    "intro": "I’m Mara. I fish off Kadavu. Whatever {name} decides, I’ll tell you how it lands out here.",
+    "tags": {
+      "intro": "Meet the person your choices reach",
+      "pick": "After your move",
+      "typhoon": "After the typhoon",
+      "drought": "After the drought",
+      "sea": "After the rising sea",
+      "wild": "Wildcard · after your vote",
+      "end": "2040"
+    }
+  },
+  "wild": {
+    "banner": "WILDCARD · EMERGENCY SESSION",
+    "to_decide": "to decide",
+    "vote": "All 8 players vote now",
+    "aria": "Wildcard: emergency session"
+  },
+  "end": {
+    "kicker": "It’s 2040 · your table reached",
+    "note_paper": "One of the three futures in the NYU × UNOSSC foresight paper.",
+    "note_ours": "This fourth future is our extension of the paper’s cost of inaction.",
+    "mara": "Mara in 2040",
+    "moves": "Your moves",
+    "round": "Round {n}",
+    "wild": "Wildcard",
+    "five": "Five moves that hold up in every future",
+    "five_sub": "From the paper. ✓ = you made this move.",
+    "again": "Play again",
+    "insights": "Insights · the real research behind it"
+  },
+  "howto": {
+    "back": "Back to the game"
+  },
+  "insights_page": {
+    "numbers": "The numbers behind the game",
+    "drivers": "Six drivers of the future",
+    "in_game": "In the game:",
+    "futures": "Four futures for 2040",
+    "from_paper": "From the paper",
+    "ours": "Our addition",
+    "x_axis": "Shared money on the table →",
+    "y_axis": "Islands’ control ↑",
+    "wildcard": "The wildcard",
+    "five": "Five moves that work in every future",
+    "glossary": "Glossary",
+    "glossary_sub": "Big words are the story; small words are the real-world term.",
+    "metaphor": "Metaphor",
+    "term": "Real-world term",
+    "refs": "References",
+    "refs_sub": "All 44 notes from the paper, numbered as in the paper.",
+    "cite": "Cite the paper",
+    "play": "Play the game"
+  },
+  "canvas_aria": "3D hex map of the world. The camera flies to island states and plays recorded climate disasters: a typhoon in Fiji, drought in Madagascar, rising sea in the Maldives, and families leaving Tuvalu by boat."
+}

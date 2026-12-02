@@ -1,0 +1,639 @@
+var HexWorld = (function () {
+  'use strict';
+  var D2R = Math.PI / 180;
+  function clamp(x, a, b) { return x < a ? a : x > b ? b : x; }
+  function lerp(a, b, t) { return a + (b - a) * t; }
+  function ease(t) { t = clamp(t, 0, 1); return t * t * (3 - 2 * t); }
+  function hash(x, z) { var s = Math.sin(x * 127.1 + z * 311.7) * 43758.5453; return s - Math.floor(s); }
+  function vnoise(x, z) {
+    var xi = Math.floor(x), zi = Math.floor(z), xf = x - xi, zf = z - zi;
+    var a = hash(xi, zi), b = hash(xi + 1, zi), c = hash(xi, zi + 1), d = hash(xi + 1, zi + 1);
+    var u = xf * xf * (3 - 2 * xf), v = zf * zf * (3 - 2 * zf);
+    return lerp(lerp(a, b, u), lerp(c, d, u), v);
+  }
+  function fbm(x, z) { return vnoise(x, z) * 0.6 + vnoise(x * 2.1, z * 2.1) * 0.3 + vnoise(x * 4.3, z * 4.3) * 0.1; }
+  function norm(v) { var l = Math.hypot(v[0], v[1], v[2]) || 1; return [v[0] / l, v[1] / l, v[2] / l]; }
+  function mix3(a, b, t) { return [lerp(a[0], b[0], t), lerp(a[1], b[1], t), lerp(a[2], b[2], t)]; }
+  function shade(c, f) { return [c[0] * f, c[1] * f, c[2] * f]; }
+
+  /* ---------- coarse hand-drawn world (lon, lat) ---------- */
+  var LAND = [
+    [[-168,66],[-162,70],[-140,70],[-125,72],[-95,72],[-82,73],[-62,67],[-64,60],[-56,52],[-66,45],[-70,42],[-76,38],[-80,32],[-81,25],[-83,29],[-90,30],[-97,27],[-97,21],[-92,18],[-87,21],[-88,15],[-83,9],[-79,9],[-80,7],[-86,12],[-92,15],[-105,20],[-110,24],[-115,30],[-117,33],[-121,35],[-124,40],[-124,48],[-132,55],[-140,60],[-150,60],[-158,57],[-165,60]],
+    [[-73,78],[-60,82],[-30,83],[-20,78],[-22,70],[-40,65],[-44,60],[-52,64],[-55,70],[-68,76]],
+    [[-80,8],[-72,12],[-62,10],[-52,5],[-50,0],[-44,-3],[-35,-6],[-38,-13],[-40,-22],[-48,-26],[-53,-34],[-58,-38],[-62,-41],[-65,-46],[-68,-52],[-72,-54],[-75,-48],[-73,-38],[-71,-30],[-70,-18],[-76,-14],[-81,-5],[-80,0],[-78,3]],
+    [[-10,36],[-9,43],[-2,44],[-5,48],[2,51],[8,54],[10,57],[12,56],[18,60],[22,65],[17,69],[25,71],[40,68],[45,68],[60,70],[70,73],[100,77],[120,73],[140,72],[160,70],[179,68],[179,65],[172,60],[163,58],[160,52],[156,51],[142,59],[136,54],[141,47],[135,43],[130,42],[127,38],[126,35],[121,32],[122,28],[117,23],[110,21],[107,17],[109,12],[105,9],[103,10],[100,13],[100,8],[103,1],[100,3],[98,10],[94,16],[92,22],[88,22],[85,20],[80,15],[78,8],[76,10],[73,17],[72,21],[67,24],[60,25],[57,26],[52,28],[48,30],[50,26],[56,25],[59,22],[55,17],[44,12],[43,15],[38,22],[34,28],[33,31],[35,36],[30,36],[26,39],[28,41],[22,40],[20,40],[15,40],[18,41],[13,45],[12,44],[16,39],[12,38],[8,44],[3,43],[0,39],[-5,36]],
+    [[-17,21],[-16,28],[-10,30],[-6,36],[10,37],[11,33],[20,31],[25,32],[32,31],[34,28],[39,18],[43,12],[51,12],[48,5],[41,-2],[40,-10],[40,-15],[35,-24],[32,-29],[27,-34],[20,-35],[18,-31],[12,-17],[13,-11],[9,-1],[9,4],[3,6],[-5,5],[-12,8],[-17,14]],
+    [[44,-25],[47,-25],[50,-15],[49,-12],[44,-16]],
+    [[114,-22],[122,-18],[130,-12],[136,-12],[137,-16],[142,-11],[146,-19],[153,-26],[150,-37],[141,-38],[135,-35],[130,-32],[115,-34],[113,-26]],
+    [[95,5],[104,-3],[106,-6],[101,-3]],
+    [[109,1],[117,7],[119,1],[116,-4],[110,-3]],
+    [[105,-6],[114,-8],[115,-9],[106,-7.5]],
+    [[131,-1],[141,-3],[150,-10],[143,-9],[138,-8]],
+    [[130,31],[135,34],[141,36],[141,41],[145,44],[141,45],[139,38],[132,34]],
+    [[-5,50],[1,51],[0,53],[-2,57],[-5,58],[-6,55],[-3,54]],
+    [[172,-34],[178,-38],[174,-41],[171,-46],[167,-46],[172,-41]],
+    [[120,18],[122,18],[126,7],[122,7]],
+    [[80,10],[82,7],[80,6]]
+  ];
+  function pip(lon, lat, poly) {
+    var inside = false;
+    for (var i = 0, j = poly.length - 1; i < poly.length; j = i++) {
+      var xi = poly[i][0], yi = poly[i][1], xj = poly[j][0], yj = poly[j][1];
+      if (((yi > lat) !== (yj > lat)) && (lon < (xj - xi) * (lat - yi) / (yj - yi) + xi)) inside = !inside;
+    }
+    return inside;
+  }
+  function isLand(lon, lat) { for (var k = 0; k < LAND.length; k++) if (pip(lon, lat, LAND[k])) return true; return false; }
+
+  var R = 1, W = Math.sqrt(3) * R, NC = 100, NR = 48, CL = 55, LAT0 = 78, LAT1 = -58;
+  var TW = NC * W, TH = (NR - 1) * 1.5 * R;
+  function ll2w(lon, lat) { var s = ((lon - CL + 540) % 360) - 180; return [s / 360 * TW, (LAT0 - lat) / (LAT0 - LAT1) * TH - TH / 2]; }
+  function w2ll(x, z) { var s = x / TW * 360; var lon = ((s + CL + 540) % 360) - 180; var lat = LAT0 - (z + TH / 2) / TH * (LAT0 - LAT1); return [lon, lat]; }
+
+  /* ---------- styles ---------- */
+  var STYLES = {
+    glass: {
+      bg: [0.025, 0.05, 0.095], deep: [0.035, 0.09, 0.17], shallow: [0.06, 0.22, 0.3],
+      water: [0.08, 0.36, 0.52], sky: [0.35, 0.65, 0.85], waterA: 0.6,
+      low: [0.12, 0.42, 0.40], high: [0.30, 0.55, 0.50], mount: [0.62, 0.70, 0.76], dry: [0.55, 0.38, 0.20],
+      tree: [0.10, 0.48, 0.38], trunk: [0.30, 0.24, 0.22], wall: [0.78, 0.84, 0.88], roof: [0.95, 0.45, 0.38], crop: [0.62, 0.72, 0.30], mud: [0.30, 0.22, 0.16],
+      glow: [0.35, 0.95, 0.92], glowAmt: 0.75, landA: 0.9, fogK: 0.34, amb: 0.42, light: [-0.5, 0.85, 0.35],
+      storm: [0.80, 0.88, 0.95], stormAdd: false, rainA: 0.55, spec: 0.7, boat: [0.95, 0.85, 0.6], flashes: false
+    },
+    storm: {
+      bg: [0.075, 0.07, 0.09], deep: [0.04, 0.065, 0.075], shallow: [0.08, 0.14, 0.14],
+      water: [0.10, 0.24, 0.26], sky: [0.40, 0.42, 0.45], waterA: 0.74,
+      low: [0.26, 0.32, 0.19], high: [0.44, 0.40, 0.25], mount: [0.50, 0.47, 0.43], dry: [0.50, 0.33, 0.17],
+      tree: [0.16, 0.30, 0.17], trunk: [0.28, 0.20, 0.14], wall: [0.66, 0.60, 0.52], roof: [0.66, 0.30, 0.20], crop: [0.58, 0.56, 0.24], mud: [0.27, 0.19, 0.12],
+      glow: [1.0, 0.62, 0.30], glowAmt: 0.22, landA: 1.0, fogK: 0.42, amb: 0.42, light: [0.55, 0.7, -0.25],
+      storm: [0.36, 0.38, 0.42], stormAdd: false, rainA: 0.45, spec: 0.3, boat: [0.85, 0.62, 0.35], flashes: true
+    }
+  };
+
+  /* ---------- mesh builder (13 floats / vertex) ---------- */
+  function Mesh() { this.d = []; }
+  Mesh.prototype.v = function (p, n, c, e, k, h, t) { this.d.push(p[0], p[1], p[2], n[0], n[1], n[2], c[0], c[1], c[2], e, k, h, t); };
+  Mesh.prototype.tri = function (a, b, c, ea, eb, ec, ta, tb, tc, n, col, k, h) {
+    var ux = b[0] - a[0], uy = b[1] - a[1], uz = b[2] - a[2], vx = c[0] - a[0], vy = c[1] - a[1], vz = c[2] - a[2];
+    var cx = uy * vz - uz * vy, cy = uz * vx - ux * vz, cz = ux * vy - uy * vx;
+    if (cx * n[0] + cy * n[1] + cz * n[2] < 0) { this.v(a, n, col, ea, k, h, ta); this.v(c, n, col, ec, k, h, tc); this.v(b, n, col, eb, k, h, tb); }
+    else { this.v(a, n, col, ea, k, h, ta); this.v(b, n, col, eb, k, h, tb); this.v(c, n, col, ec, k, h, tc); }
+  };
+  Mesh.prototype.triAuto = function (a, b, c, ctr, col, k, h, ta, tb, tc) {
+    var ux = b[0] - a[0], uy = b[1] - a[1], uz = b[2] - a[2], vx = c[0] - a[0], vy = c[1] - a[1], vz = c[2] - a[2];
+    var n = norm([uy * vz - uz * vy, uz * vx - ux * vz, ux * vy - uy * vx]);
+    var mx = (a[0] + b[0] + c[0]) / 3 - ctr[0], my = (a[1] + b[1] + c[1]) / 3 - ctr[1], mz = (a[2] + b[2] + c[2]) / 3 - ctr[2];
+    if (n[0] * mx + n[1] * my + n[2] * mz < 0) n = [-n[0], -n[1], -n[2]];
+    this.tri(a, b, c, 0.5, 0.5, 0.5, ta || 0, tb || 0, tc || 0, n, col, k, h);
+  };
+  Mesh.prototype.quad = function (a, b, c, d, n, col, k, h, ta, tb, tc, td) {
+    this.tri(a, b, c, 0.5, 0.5, 0.5, ta, tb, tc, n, col, k, h);
+    this.tri(a, c, d, 0.5, 0.5, 0.5, ta, tc, td, n, col, k, h);
+  };
+  function prism(m, cx, cz, r, y0, y1, ctop, cside, k) {
+    var vs = [], i;
+    for (i = 0; i < 6; i++) { var a = (60 * i - 30) * D2R; vs.push([cx + r * Math.cos(a), cz + r * Math.sin(a)]); }
+    var h = y1 - y0, up = [0, 1, 0], c = [cx, y1, cz];
+    for (i = 0; i < 6; i++) {
+      var p = vs[i], q = vs[(i + 1) % 6];
+      m.tri(c, [p[0], y1, p[1]], [q[0], y1, q[1]], 0, 1, 1, 1, 1, 1, up, ctop, k, h);
+    }
+    if (!cside) return;
+    for (i = 0; i < 6; i++) {
+      var p2 = vs[i], q2 = vs[(i + 1) % 6], mid = 60 * i * D2R, n = [Math.cos(mid), 0, Math.sin(mid)];
+      m.quad([p2[0], y1, p2[1]], [q2[0], y1, q2[1]], [q2[0], y0, q2[1]], [p2[0], y0, p2[1]], n, cside, k, h, 1, 1, 0, 0);
+    }
+  }
+  function cone(m, x, y, z, r, h, n, col, k, tb, mz) {
+    if (tb == null) tb = 0.35;
+    var apex = [x, y + h, z];
+    for (var i = 0; i < n; i++) {
+      var a = i / n * 2 * Math.PI, b = (i + 1) / n * 2 * Math.PI, am = (a + b) / 2;
+      var p1 = [x + r * Math.cos(a), y, z + r * Math.sin(a)], p2 = [x + r * Math.cos(b), y, z + r * Math.sin(b)];
+      var nn = norm([Math.cos(am) * h, r, Math.sin(am) * h]);
+      m.tri(apex, p1, p2, 0, 1, 1, 1, tb, tb, nn, shade(col, 0.85 + 0.3 * hash(i, x * 9)), k, mz == null ? h : mz);
+    }
+  }
+  function box(m, x, y, z, sx, sy, sz, col, k, topT, mz) {
+    var x0 = x - sx / 2, x1 = x + sx / 2, z0 = z - sz / 2, z1 = z + sz / 2, y0 = y, y1 = y + sy, t = topT == null ? 1 : topT; if (mz != null) sy = mz;
+    m.quad([x0, y1, z0], [x1, y1, z0], [x1, y1, z1], [x0, y1, z1], [0, 1, 0], col, k, sy, t, t, t, t);
+    m.quad([x1, y1, z0], [x1, y1, z1], [x1, y0, z1], [x1, y0, z0], [1, 0, 0], shade(col, 0.92), k, sy, t, t, 0, 0);
+    m.quad([x0, y1, z1], [x0, y1, z0], [x0, y0, z0], [x0, y0, z1], [-1, 0, 0], shade(col, 0.92), k, sy, t, t, 0, 0);
+    m.quad([x1, y1, z1], [x0, y1, z1], [x0, y0, z1], [x1, y0, z1], [0, 0, 1], shade(col, 0.85), k, sy, t, t, 0, 0);
+    m.quad([x0, y1, z0], [x1, y1, z0], [x1, y0, z0], [x0, y0, z0], [0, 0, -1], shade(col, 0.85), k, sy, t, t, 0, 0);
+  }
+  function roof(m, x, y, z, sx, sz, rh, col, k, mz) {
+    var a = [x - sx / 2, y, z - sz / 2], b = [x + sx / 2, y, z - sz / 2], c = [x + sx / 2, y, z + sz / 2], d = [x - sx / 2, y, z + sz / 2], ap = [x, y + rh, z], ctr = [x, y, z];
+    var hz = mz == null ? rh : mz; m.triAuto(ap, a, b, ctr, col, k, hz); m.triAuto(ap, b, c, ctr, shade(col, 0.82), k, hz);
+    m.triAuto(ap, c, d, ctr, shade(col, 0.9), k, hz); m.triAuto(ap, d, a, ctr, shade(col, 0.75), k, hz);
+  }
+  var WALLS = [[0.80, 0.85, 0.88], [0.88, 0.76, 0.58], [0.62, 0.80, 0.82], [0.92, 0.90, 0.82], [0.74, 0.66, 0.78]];
+  var ROOFS = [[0.95, 0.45, 0.38], [0.28, 0.56, 0.64], [0.88, 0.70, 0.32], [0.58, 0.30, 0.28], [0.40, 0.46, 0.52]];
+  var CLOTH = [[0.95, 0.55, 0.30], [0.30, 0.62, 0.85], [0.92, 0.85, 0.35], [0.85, 0.35, 0.45], [0.45, 0.80, 0.55], [0.95, 0.95, 0.92]];
+  var SKIN = [[0.55, 0.36, 0.24], [0.42, 0.27, 0.18], [0.66, 0.45, 0.31]];
+  function gable(m, x, y, z, sx, sz, rh, col, k, mz) {
+    var hz = mz == null ? rh : mz;
+    var x0 = x - sx / 2, x1 = x + sx / 2, z0 = z - sz / 2, z1 = z + sz / 2, ctr = [x, y, z];
+    var a = [x0, y, z0], b = [x1, y, z0], c = [x1, y, z1], d = [x0, y, z1], r0 = [x0, y + rh, z], r1 = [x1, y + rh, z];
+    m.triAuto(a, b, r1, ctr, col, k, hz); m.triAuto(a, r1, r0, ctr, col, k, hz);
+    m.triAuto(d, c, r1, ctr, shade(col, 0.8), k, hz); m.triAuto(d, r1, r0, ctr, shade(col, 0.8), k, hz);
+    m.triAuto(a, r0, d, ctr, shade(col, 0.9), k, hz); m.triAuto(b, r1, c, ctr, shade(col, 0.9), k, hz);
+  }
+  function house(m, x, y, z, s, S, seed) {
+    if (seed == null) seed = hash(x * 7.3, z * 3.1) * 50;
+    var v = Math.floor(hash(seed, 1) * 4), wc = WALLS[Math.floor(hash(seed, 2) * 5)], rc = ROOFS[Math.floor(hash(seed, 3) * 5)];
+    var w = 0.15 * s * (0.85 + 0.45 * hash(seed, 4)), d = 0.13 * s * (0.85 + 0.35 * hash(seed, 5)), rf = hash(seed, 6) < 0.6 ? 100 : 0;
+    if (v === 0) { box(m, x, y, z, w, 0.11 * s, d, wc, 5, 0); roof(m, x, y + 0.11 * s, z, w * 1.2, d * 1.2, 0.09 * s, rc, 6, rf); }
+    else if (v === 1) { box(m, x, y, z, w * 1.2, 0.1 * s, d, wc, 5, 0); gable(m, x, y + 0.1 * s, z, w * 1.3, d * 1.25, 0.08 * s, rc, 6, rf); }
+    else if (v === 2) { box(m, x, y, z, w * 0.9, 0.21 * s, d * 0.9, wc, 5, 0); box(m, x, y + 0.21 * s, z, w * 1.02, 0.025 * s, d * 1.02, rc, 6, 0, rf); box(m, x + w * 0.2, y + 0.235 * s, z, w * 0.25, 0.04 * s, d * 0.25, shade(wc, 0.8), 5, 0); }
+    else {
+      var px = w * 0.38, pz = d * 0.38, ph = 0.07 * s;
+      [[-1, -1], [1, -1], [1, 1], [-1, 1]].forEach(function (q) { box(m, x + q[0] * px, y, z + q[1] * pz, 0.018 * s, ph, 0.018 * s, S.trunk, 5, 0); });
+      box(m, x, y + ph, z, w, 0.09 * s, d, wc, 5, 0); gable(m, x, y + ph + 0.09 * s, z, w * 1.25, d * 1.25, 0.07 * s, rc, 6, rf);
+    }
+  }
+  function person(m, x, y, z, s, seed) {
+    var c = CLOTH[Math.floor(hash(seed, 7) * 6)], sk = SKIN[Math.floor(hash(seed, 8) * 3)], h = (0.85 + 0.3 * hash(seed, 9)) * s;
+    box(m, x, y, z, 0.05 * s, 0.1 * h, 0.035 * s, c, 5, 0);
+    box(m, x, y + 0.1 * h, z, 0.036 * s, 0.036 * s, 0.036 * s, sk, 5, 0);
+  }
+  function stalks(m, x, y, z, s, S) {
+    for (var i = 0; i < 3; i++) for (var j = 0; j < 2; j++) {
+      var ox = (i - 1) * 0.06 * s, oz = (j - 0.5) * 0.07 * s;
+      cone(m, x + ox, y, z + oz, 0.022 * s, 0.14 * s, 4, mix3(S.crop, [0.75, 0.82, 0.3], hash(i, j) * 0.4), 7, 0);
+    }
+  }
+  function pine(m, x, y, z, s, S) {
+    var bz = y + (hash(x * 3.7, z * 5.3) < 0.55 ? 100 : 0);
+    box(m, x, y, z, 0.03 * s, 0.06 * s, 0.03 * s, S.trunk, 4, 0, bz);
+    cone(m, x, y + 0.05 * s, z, 0.10 * s, 0.17 * s, 6, S.tree, 3, null, bz);
+    cone(m, x, y + 0.13 * s, z, 0.075 * s, 0.14 * s, 6, shade(S.tree, 1.12), 3, null, bz);
+  }
+  function palm(m, x, y, z, s, S, seed) {
+    var h = (0.2 + 0.08 * hash(seed, 3)) * s, lean = 0.03 * s, bz = y + (hash(seed, 11) < 0.5 ? 100 : 0);
+    box(m, x, y, z, 0.022 * s, h, 0.022 * s, S.trunk, 4, 0.6, bz);
+    var top = [x + lean, y + h, z];
+    for (var i = 0; i < 6; i++) {
+      var a = i / 6 * 2 * Math.PI + seed, b = a + 0.45;
+      var p1 = [top[0] + Math.cos(a) * 0.14 * s, top[1] - 0.05 * s, top[2] + Math.sin(a) * 0.14 * s];
+      var p2 = [top[0] + Math.cos(b) * 0.09 * s, top[1] - 0.01 * s, top[2] + Math.sin(b) * 0.09 * s];
+      m.triAuto(top, p1, p2, [top[0], top[1] - 1, top[2]], shade(S.tree, 0.9 + 0.25 * hash(i, seed)), 3, bz, 1, 1, 1);
+    }
+  }
+
+  /* ---------- sites (close-up dioramas) ---------- */
+  var SITES = {
+    fiji: { lon: 177.6, lat: -19.6, kind: 'island' },
+    madagascar: { lon: 46.6, lat: -19.5, kind: 'farm' },
+    maldives: { lon: 73.5, lat: 3.2, kind: 'atoll' },
+    tuvalu: { lon: 179.6, lat: -7.0, kind: 'atoll' }
+  };
+  var RS = 0.28, SN = 6, SS = RS / 0.17;
+  function siteTiles(fn) {
+    for (var q = -SN; q <= SN; q++) for (var r = -SN; r <= SN; r++) {
+      var s = -q - r; if (Math.abs(s) > SN) continue;
+      var x = W * RS * (q + r / 2), z = 1.5 * RS * r, ring = Math.max(Math.abs(q), Math.abs(r), Math.abs(s));
+      fn(x, z, ring, q, r);
+    }
+  }
+  function buildSite(m, key, S) {
+    var st = SITES[key], c = ll2w(st.lon, st.lat), cx = c[0], cz = c[1], seed = st.lon;
+    st.x = cx; st.z = cz;
+    if (st.kind === 'island') {
+      siteTiles(function (x, z, ring) {
+        var d = Math.hypot(x, z), n = fbm(x * 2.2 / SS + seed, z * 2.2 / SS);
+        var e = 1 - d / (1.75 * SS) + (n - 0.5) * 0.5; if (e < 0.08) return;
+        var top = 0.05 + e * 0.75 + (n > 0.6 ? 0.12 : 0);
+        var col = mix3(S.low, S.high, clamp(e * 1.3, 0, 1)); if (e < 0.2) col = mix3([0.85, 0.78, 0.55], S.low, e * 3);
+        if (e > 0.85) col = mix3(col, S.mount, 0.5);
+        prism(m, cx + x, cz + z, RS * 0.97, -0.5, top, shade(col, 0.95 + 0.1 * n), shade(col, 0.7), 2);
+        var hh = hash(x * 13 + seed, z * 7);
+        if (e > 0.22 && e < 0.75 && hh < 0.55) pine(m, cx + x + (hh - 0.3) * 0.06 * SS, top, cz + z, 1.3 * SS, S);
+        else if (e >= 0.12 && e < 0.32 && hh > 0.66) { house(m, cx + x, top, cz + z, 1.2 * SS, S); if (hh > 0.85) person(m, cx + x + RS * 0.45, top, cz + z + RS * 0.3, 1.4 * SS, hh * 31); }
+        else if (e < 0.2 && hh < 0.3) palm(m, cx + x, top, cz + z, 1.1 * SS, S, hh * 9);
+      });
+    } else if (st.kind === 'atoll') {
+      siteTiles(function (x, z, ring) {
+        var d = Math.hypot(x, z) / SS, n = fbm(x * 3 / SS + seed, z * 3 / SS);
+        var band = Math.abs(d - 1.15) < 0.32 + (n - 0.5) * 0.25 || (key === 'maldives' && d < 0.35);
+        if (!band) { if (d < 1.0) prism(m, cx + x, cz + z, RS * 0.97, -0.6, -0.12, S.shallow, null, 0); return; }
+        var top = 0.07 + n * 0.09;
+        var col = mix3([0.86, 0.80, 0.58], S.low, 0.35 + n * 0.5);
+        prism(m, cx + x, cz + z, RS * 0.97, -0.5, top, col, shade(col, 0.7), 2);
+        var hh = hash(x * 17 + seed, z * 11);
+        var ang = Math.atan2(z, x), crowd = key === 'tuvalu' ? Math.abs(ang - 2.2) < 0.55 : Math.abs(ang + 0.4) < 0.3;
+        if (crowd) { for (var pi = 0; pi < 3; pi++) person(m, cx + x + (hash(pi, x) - 0.5) * RS * 1.2, top, cz + z + (hash(z, pi) - 0.5) * RS * 1.2, 1.5 * SS, x * 9 + z * 5 + pi); return; }
+        if (hh < 0.4) palm(m, cx + x, top, cz + z, 1.1 * SS, S, hh * 7);
+        else if (hh > 0.7) house(m, cx + x, top, cz + z, 1.1 * SS, S);
+      });
+    } else if (st.kind === 'farm') {
+      siteTiles(function (x, z, ring, q, r) {
+        x /= SS; z /= SS; var d = Math.hypot(x, z), n = fbm(x * 2 + 7, z * 2);
+        var top = 0.42 + n * 0.12; var X = x * SS, Z = z * SS;
+        var col = mix3(S.low, S.high, n);
+        var isLake = Math.hypot(x + 0.55, z - 0.35) < 0.42;
+        var isCrop = !isLake && x > -0.2 && Math.abs(z + 0.25) < 0.75 && d < 1.5;
+        if (isLake) { prism(m, cx + X, cz + Z, RS * 0.97, -0.6, 0.38, S.mud, shade(S.mud, 0.7), 1); return; }
+        prism(m, cx + X, cz + Z, RS * 0.97, -0.6, top, col, shade(col, 0.7), 1);
+        var hh = hash(x * 19, z * 5);
+        if (isCrop) { prism(m, cx + X, cz + Z, RS * 0.8, top, top + 0.02, S.mud, shade(S.mud, 0.75), 1); stalks(m, cx + X, top + 0.02, cz + Z, SS, S); }
+        else if (hh < 0.35) pine(m, cx + X, top, cz + Z, 1.25 * SS, S);
+        else if (hh > 0.85) house(m, cx + X, top, cz + Z, 1.2 * SS, S);
+      });
+      var lc = [cx - 0.55 * SS, cz + 0.35 * SS];
+      // lake surface: a disc of hex tops, kind 8, edge attr = radial
+      var ly = 0.43, LR = 0.5 * SS;
+      for (var i = 0; i < 24; i++) {
+        var a = i / 24 * 2 * Math.PI, b = (i + 1) / 24 * 2 * Math.PI;
+        m.tri([lc[0], ly, lc[1]], [lc[0] + Math.cos(a) * LR, ly, lc[1] + Math.sin(a) * LR], [lc[0] + Math.cos(b) * LR, ly, lc[1] + Math.sin(b) * LR], 0, 1, 1, 0, 0, 0, [0, 1, 0], mix3(S.water, S.sky, 0.35), 8, 0);
+      }
+    }
+  }
+
+  /* ---------- world ---------- */
+  var MOUNT = [[-110, 45, 14], [-70, -20, 10], [85, 32, 16], [10, 46, 6], [40, -5, 8], [100, 60, 8]];
+  function buildWorld(S) {
+    var land = new Mesh(), sea = new Mesh(), grid = [], i, j;
+    for (j = 0; j < NR; j++) {
+      grid.push([]);
+      for (i = 0; i < NC; i++) {
+        var x = (i - NC / 2 + 0.5 * (j & 1)) * W, z = j * 1.5 * R - TH / 2, ll = w2ll(x, z);
+        grid[j].push({ x: x, z: z, lon: ll[0], lat: ll[1], land: isLand(ll[0], ll[1]) });
+      }
+    }
+    // distance to land (rings) for shallow water
+    function nb(i, j) { var o = (j & 1) ? [[1, 0], [-1, 0], [0, -1], [1, -1], [0, 1], [1, 1]] : [[1, 0], [-1, 0], [-1, -1], [0, -1], [-1, 1], [0, 1]]; return o.map(function (d) { return [i + d[0], j + d[1]]; }); }
+    for (j = 0; j < NR; j++) for (i = 0; i < NC; i++) grid[j][i].dl = grid[j][i].land ? 0 : 9;
+    for (var it = 1; it < 4; it++) for (j = 0; j < NR; j++) for (i = 0; i < NC; i++) {
+      var g = grid[j][i]; if (g.dl < 9) continue;
+      nb(i, j).forEach(function (p) { if (p[1] >= 0 && p[1] < NR && p[0] >= 0 && p[0] < NC && grid[p[1]][p[0]].dl === it - 1) g.dl = Math.min(g.dl, it); });
+    }
+    var siteXZ = Object.keys(SITES).map(function (k) { return ll2w(SITES[k].lon, SITES[k].lat); });
+    for (j = 0; j < NR; j++) for (i = 0; i < NC; i++) {
+      var t = grid[j][i], n = fbm(t.x * 0.18 + 3, t.z * 0.18);
+      var nearSite = siteXZ.some(function (s) { return Math.hypot(s[0] - t.x, s[1] - t.z) < 3.2; });
+      if (t.land && !nearSite) {
+        var mb = 0; MOUNT.forEach(function (mm) { var d = Math.hypot(t.lon - mm[0], (t.lat - mm[1]) * 1.3); mb = Math.max(mb, 1 - d / mm[2]); });
+        var hgt = 0.18 + n * 0.3 + Math.max(mb, 0) * 0.9 + (Math.abs(t.lat) > 62 ? 0.15 : 0);
+        var col = mix3(S.low, S.high, clamp(n * 1.2 - 0.1, 0, 1));
+        if (Math.abs(t.lat) < 30 && t.lon > -18 && t.lon < 60 && t.lat > 12) col = mix3(col, S.dry, 0.32);
+        if (mb > 0.35 || Math.abs(t.lat) > 62) col = mix3(col, S.mount, clamp(mb, 0.4, 0.9));
+        prism(land, t.x, t.z, R * 0.955, -0.6, hgt, shade(col, 0.92 + 0.16 * hash(i, j)), shade(col, 0.62), 1);
+      } else if (!t.land) {
+        var shallow = t.dl < 9 ? 1 - (t.dl - 1) / 3 : 0;
+        var top = -0.85 + shallow * 0.45 - n * 0.2;
+        var sc = mix3(S.deep, S.shallow, shallow * 0.9 + n * 0.15);
+        prism(sea, t.x, t.z, R * 0.955, -1.2, top, sc, null, 0);
+      }
+    }
+    // SIDS markers in the world grid (small glowing islets)
+    var isles = [[-77.3, 18.1], [-61.4, 15.4], [-59.5, 13.2], [177.5, -17.0], [179.2, -8.5], [173, 1.4], [73.5, 3.2], [55.5, -4.6], [57.5, -20.2], [43.3, -11.7], [-23.6, 15.1], [-60.8, 15.9], [168, -17.7], [-171.8, -13.8]];
+    isles.forEach(function (p) {
+      var w = ll2w(p[0], p[1]); var nearSite = siteXZ.some(function (s) { return Math.hypot(s[0] - w[0], s[1] - w[1]) < 3.4; }); if (nearSite) return;
+      prism(land, w[0], w[1], 0.42, -0.4, 0.14, mix3([0.86, 0.80, 0.58], S.low, 0.4), shade(S.low, 0.7), 2);
+    });
+    Object.keys(SITES).forEach(function (k) { buildSite(land, k, S); });
+    // bottom plane
+    var bp = new Mesh(), e = 260;
+    bp.quad([-e, -1.25, -e], [e, -1.25, -e], [e, -1.25, e], [-e, -1.25, e], [0, 1, 0], shade(S.deep, 0.55), 0, 0, 0, 0, 0, 0);
+    return { land: land, sea: sea, bottom: bp };
+  }
+  function buildWater(S) {
+    var m = new Mesh(), nx = 170, nz = 90, x0 = -TW / 2 - 70, x1 = TW / 2 + 70, z0 = -TH / 2 - 90, z1 = TH / 2 + 40;
+    for (var j = 0; j < nz; j++) for (var i = 0; i < nx; i++) {
+      var ax = lerp(x0, x1, i / nx), bx = lerp(x0, x1, (i + 1) / nx), az = lerp(z0, z1, j / nz), bz = lerp(z0, z1, (j + 1) / nz);
+      m.quad([ax, 0, az], [bx, 0, az], [bx, 0, bz], [ax, 0, bz], [0, 1, 0], S.water, 9, 0, 0, 0, 0, 0);
+    }
+    return m;
+  }
+  function buildDisc(S) {
+    var m = new Mesh(), rings = 12, seg = 40, RR = 3.3;
+    for (var r = 0; r < rings; r++) for (var s = 0; s < seg; s++) {
+      var r0 = r / rings * RR, r1 = (r + 1) / rings * RR, a0 = s / seg * 2 * Math.PI, a1 = (s + 1) / seg * 2 * Math.PI;
+      var p = function (rr, aa) { return [Math.cos(aa) * rr, 0, Math.sin(aa) * rr]; };
+      m.tri(p(r0, a0), p(r1, a0), p(r1, a1), r0 / RR, r1 / RR, r1 / RR, 0, 0, 0, [0, 1, 0], S.water, 9, 0);
+      m.tri(p(r0, a0), p(r1, a1), p(r0, a1), r0 / RR, r1 / RR, r0 / RR, 0, 0, 0, [0, 1, 0], S.water, 9, 0);
+    }
+    return m;
+  }
+  function buildStorm() {
+    var m = new Mesh(), arms = 3;
+    for (var a = 0; a < arms; a++) {
+      var segs = 40;
+      for (var s = 0; s < segs; s++) {
+        var u0 = s / segs, u1 = (s + 1) / segs;
+        var f = function (u, side) {
+          var r = 0.45 + u * 3.3, ang = a * Math.PI * 2 / 3 + u * 4.2, w = 0.1 + u * 0.55;
+          var rr = r + side * w; return [Math.cos(ang) * rr, 0.9 + u * 0.35 + side * 0.04, Math.sin(ang) * rr];
+        };
+        var al0 = Math.pow(Math.sin(u0 * Math.PI), 0.7) * (1 - u0 * 0.6), al1 = Math.pow(Math.sin(u1 * Math.PI), 0.7) * (1 - u1 * 0.6);
+        m.tri(f(u0, -1), f(u0, 1), f(u1, 1), al0 * 0.3, al0 * 0.3, al1 * 0.3, u0, u0, u1, [0, 1, 0], [1, 1, 1], a, 0);
+        m.tri(f(u0, -1), f(u1, 1), f(u1, -1), al0 * 0.3, al1 * 0.3, al1 * 0.3, u0, u1, u1, [0, 1, 0], [1, 1, 1], a, 0);
+      }
+    }
+    // eye wall ring
+    for (var i = 0; i < 32; i++) {
+      var p0 = i / 32 * 2 * Math.PI, p1 = (i + 1) / 32 * 2 * Math.PI, ri = 0.32, ro = 0.62;
+      var A = [Math.cos(p0) * ri, 1.0, Math.sin(p0) * ri], B = [Math.cos(p0) * ro, 1.15, Math.sin(p0) * ro], C = [Math.cos(p1) * ro, 1.15, Math.sin(p1) * ro], D = [Math.cos(p1) * ri, 1.0, Math.sin(p1) * ri];
+      m.tri(A, B, C, 0.4, 0.12, 0.12, 0, 0, 0, [0, 1, 0], [1, 1, 1], 9, 0); m.tri(A, C, D, 0.4, 0.12, 0.4, 0, 0, 0, [0, 1, 0], [1, 1, 1], 9, 0);
+    }
+    return m;
+  }
+  function buildRain() {
+    var m = [], n = 2600;
+    for (var i = 0; i < n; i++) {
+      var a = hash(i, 1) * 2 * Math.PI, r = Math.sqrt(hash(i, 2)) * 4.2, x = Math.cos(a) * r, z = Math.sin(a) * r, sd = hash(i, 3);
+      m.push(x, sd, z, 0, 0, 0, 1, 1, 1, 1, 0, 0, 0); m.push(x - 0.08, sd, z - 0.03, 0, 0, 0, 1, 1, 1, 0, 0, 0, 1);
+    }
+    return { d: m };
+  }
+  var ROLE_SPOTS = [
+    { id: 'pac', lon: 175, lat: -14, c: [0.31, 0.82, 0.77] },
+    { id: 'car', lon: -70, lat: 16, c: [0.96, 0.68, 0.33] },
+    { id: 'ind', lon: 62, lat: -9, c: [0.39, 0.70, 0.93] },
+    { id: 'sth', lon: 92, lat: 28, c: [0.96, 0.53, 0.70] },
+    { id: 'nth', lon: 6, lat: 49, c: [0.72, 0.58, 0.96] },
+    { id: 'mdb', lon: -4, lat: 6, c: [0.41, 0.83, 0.57] },
+    { id: 'risk', lon: -64.8, lat: 32.3, c: [0.99, 0.51, 0.51] },
+    { id: 'un', lon: -74, lat: 40.7, c: [0.98, 0.94, 0.54] }
+  ];
+  function buildBeams() {
+    var m = new Mesh();
+    ROLE_SPOTS.forEach(function (sp) {
+      var w = ll2w(sp.lon, sp.lat), x = w[0], z = w[1], r = 0.95, h = 24;
+      for (var k = 0; k < 2; k++) {
+        var dx = k ? r : 0, dz = k ? 0 : r;
+        m.tri([x - dx, 0.2, z - dz], [x + dx, 0.2, z + dz], [x + dx, h, z + dz], 1, 1, 0, 0, 0, 0, [0, 0, 1], sp.c, 0, 0);
+        m.tri([x - dx, 0.2, z - dz], [x + dx, h, z + dz], [x - dx, h, z - dz], 1, 0, 0, 0, 0, 0, [0, 0, 1], sp.c, 0, 0);
+      }
+      for (var i = 0; i < 24; i++) {
+        var a0 = i / 24 * 2 * Math.PI, a1 = (i + 1) / 24 * 2 * Math.PI, ro = 2.8;
+        m.tri([x, 0.25, z], [x + Math.cos(a0) * ro, 0.25, z + Math.sin(a0) * ro], [x + Math.cos(a1) * ro, 0.25, z + Math.sin(a1) * ro], 0.7, 0, 0, 0, 0, 0, [0, 1, 0], sp.c, 1, 0);
+      }
+    });
+    return m;
+  }
+  function arcPts(a, b, n, bend) {
+    var pts = [], mx = (a[0] + b[0]) / 2, mz = (a[1] + b[1]) / 2, dx = b[0] - a[0], dz = b[1] - a[1];
+    var cx = mx - dz * bend, cz = mz + dx * bend;
+    for (var i = 0; i <= n; i++) { var t = i / n, u = 1 - t; pts.push([u * u * a[0] + 2 * u * t * cx + t * t * b[0], u * u * a[1] + 2 * u * t * cz + t * t * b[1]]); }
+    return pts;
+  }
+  var ROUTES = [[179.6, -7.0, 172.5, -15.0, 0.25], [179.6, -7.0, 174.8, -36.9, -0.2], [179.6, -7.0, 153.1, -27.5, 0.18]];
+  function buildTrails() {
+    var m = new Mesh(), routes = [];
+    ROUTES.forEach(function (r) {
+      var a = ll2w(r[0], r[1]), b = ll2w(r[2], r[3]), dx0 = b[0] - a[0], dz0 = b[1] - a[1], l0 = Math.hypot(dx0, dz0); var pts = arcPts([a[0] + dx0 / l0 * 2.4, a[1] + dz0 / l0 * 2.4], b, 80, r[4]); routes.push(pts);
+      for (var i = 0; i < pts.length - 1; i += 2) {
+        var p = pts[i], q = pts[i + 1], dx = q[0] - p[0], dz = q[1] - p[1], l = Math.hypot(dx, dz) || 1, nx = -dz / l * 0.16, nz = dx / l * 0.16;
+        m.quad([p[0] - nx, 0.12, p[1] - nz], [p[0] + nx, 0.12, p[1] + nz], [q[0] + nx, 0.12, q[1] + nz], [q[0] - nx, 0.12, q[1] - nz], [0, 1, 0], [1, 0.85, 0.55], 0, 0, 0, 0, 0, 0);
+      }
+    });
+    // recolor alpha: use e=0.55
+    for (var k = 0; k < m.d.length; k += 13) m.d[k + 9] = 0.55;
+    return { mesh: m, routes: routes };
+  }
+
+  /* ---------- GL ---------- */
+  var VS_MAIN = [
+    'attribute vec3 aP;attribute vec3 aN;attribute vec3 aC;attribute vec4 aM;',
+    'uniform mat4 uVP;uniform float uT,uWind,uFxType,uFxAmt,uDmg;uniform vec3 uFxC;',
+    'varying vec3 vN,vC,vW;varying vec4 vM;',
+    'void main(){vec3 p=aP;float k=aM.y;float d=length(p.xz-uFxC.xy);float near=smoothstep(uFxC.z*1.4,uFxC.z*0.3,d);',
+    ' if(uFxType>0.5&&uFxType<1.5&&uDmg>0.0){float dm=uDmg*near;',
+ '  if(k>2.5&&k<4.5&&aM.z>50.0){float by=aM.z-100.0;float rel=p.y-by;float th=dm*1.4;vec2 dir=normalize(vec2(1.0,0.55));p.xz+=dir*sin(th)*rel;p.y=by+cos(th)*rel+0.01;}',
+ '  if(k>5.5&&k<6.5&&aM.z>50.0){p+=vec3(0.55*dm,0.45*sin(3.1416*min(dm,1.0))-0.16*dm,0.3*dm);}}',
+ ' if(k>2.5&&k<4.5){float s=uWind*near*aM.w*(1.0-uDmg*step(50.0,aM.z));p.x+=(sin(uT*7.0+p.x*9.0+p.z*5.0)*0.025+0.05)*s;p.z+=cos(uT*6.0+p.z*8.0)*0.02*s;}',
+    ' if(k>6.5&&k<7.5&&uFxType>1.5&&uFxType<2.5){p.y-=aM.w*aM.z*0.7*uFxAmt*near;}',
+    ' vW=p;vN=aN;vC=aC;vM=aM;gl_Position=uVP*vec4(p,1.0);}'
+  ].join('\n');
+  var FS_MAIN = [
+    '#ifdef GL_FRAGMENT_PRECISION_HIGH\nprecision highp float;\n#else\nprecision mediump float;\n#endif',
+    'uniform vec3 uLight,uFog,uEye,uGlow,uDry,uFxC;uniform float uSeaGlow,uFogD,uAlpha,uGlowAmt,uFxType,uFxAmt,uFlash,uAmb,uT;',
+    'varying vec3 vN,vC,vW;varying vec4 vM;',
+    'void main(){vec3 n=normalize(vN);float l=max(dot(n,normalize(uLight)),0.0);vec3 c=vC;float k=vM.y;',
+    ' float d=length(vW.xz-uFxC.xy);float inR=smoothstep(uFxC.z,uFxC.z*0.45,d);',
+    ' if(uFxType>1.5&&uFxType<2.5){float a=uFxAmt*inR;',
+    '  if((k>0.5&&k<3.5)||(k>6.5&&k<7.5)){float g=dot(c,vec3(0.33));c=mix(c,uDry*(0.75+0.5*g),a*0.85);}',
+    '  if(k>7.5&&k<8.5){if(vM.x>1.0-0.92*a)discard;}}',
+    ' vec3 col=c*(uAmb+0.85*l);',
+    ' float e=vM.x;if(n.y>0.9){if(k>0.5&&k<2.5)col+=uGlow*uGlowAmt*smoothstep(0.84,1.0,e)*0.9;else if(k<0.5)col+=uGlow*uGlowAmt*smoothstep(0.9,1.0,e)*0.22*uSeaGlow;}',
+    ' if(k>7.5&&k<8.5)col=c*0.9+uGlow*0.15*uGlowAmt;',
+    ' vec3 v=normalize(uEye-vW);float fr=pow(1.0-max(dot(n,v),0.0),3.0);col+=uGlow*fr*uGlowAmt*0.25;',
+    ' col+=vec3(0.75,0.8,1.0)*uFlash*0.35*(0.4+l);',
+    ' float dist=length(uEye-vW);float f=1.0-exp(-pow(dist*uFogD,1.5));col=mix(col,uFog,clamp(f,0.0,1.0));',
+    ' gl_FragColor=vec4(col,uAlpha);}'
+  ].join('\n');
+  var VS_WATER = [
+    'attribute vec3 aP;attribute vec4 aM;uniform mat4 uVP;uniform float uT,uRise,uChop;uniform vec3 uOff,uFxC;',
+    'varying vec3 vW,vN;varying float vR;',
+    'void main(){vec3 p=aP+uOff;float d=length(p.xz-uFxC.xy);float ch=uChop*smoothstep(uFxC.z*1.5,0.0,d);',
+    ' float a1=p.x*0.9+uT*1.2,a2=p.z*1.1-uT*0.9,a3=(p.x+p.z)*3.0+uT*4.0;float amp=0.035+ch*0.06;',
+    ' p.y+=uRise+amp*sin(a1)+0.03*sin(a2)+ch*0.05*sin(a3);',
+    ' vN=normalize(vec3(-amp*0.9*cos(a1)-ch*0.15*cos(a3),1.0,-0.033*cos(a2)-ch*0.15*cos(a3)));vW=p;vR=aM.x;gl_Position=uVP*vec4(p,1.0);}'
+  ].join('\n');
+  var FS_WATER = [
+    '#ifdef GL_FRAGMENT_PRECISION_HIGH\nprecision highp float;\n#else\nprecision mediump float;\n#endif',
+    'uniform vec3 uWater,uSky,uEye,uLight,uFog,uGlow;uniform float uA,uFogD,uDisc,uFlash,uGlowAmt,uSpec;',
+    'varying vec3 vW,vN;varying float vR;',
+    'void main(){vec3 n=normalize(vN);vec3 v=normalize(uEye-vW);float fr=pow(1.0-max(dot(n,v),0.0),2.5);',
+    ' vec3 L=normalize(uLight);float sp=pow(max(dot(reflect(-L,n),v),0.0),60.0);',
+    ' vec3 col=mix(uWater,uSky,fr*0.55)+sp*uSpec+uFlash*0.25;',
+    ' float a=uA+fr*0.25;if(uDisc>0.5){a*=1.0-smoothstep(0.7,1.0,vR);col+=uGlow*uGlowAmt*0.25*smoothstep(0.55,0.7,vR)*(1.0-smoothstep(0.7,0.85,vR));}',
+    ' float dist=length(uEye-vW);float f=1.0-exp(-pow(dist*uFogD,1.5));col=mix(col,uFog,clamp(f,0.0,1.0));',
+    ' gl_FragColor=vec4(col,a);}'
+  ].join('\n');
+  var VS_FX = [
+    'attribute vec3 aP;attribute vec3 aC;attribute vec4 aM;uniform mat4 uVP;uniform float uT,uSpin,uScale,uMode;uniform vec3 uPos;',
+    'varying vec3 vC;varying float vA;varying vec3 vW;',
+    'void main(){vec3 p=aP;',
+    ' if(uMode>0.5&&uMode<1.5){float r=length(p.xz);float ang=uT*uSpin+0.25*sin(uT*0.8)*r;float cs=cos(ang),sn=sin(ang);p.xz=vec2(cs*p.x-sn*p.z,sn*p.x+cs*p.z);p*=uScale;p+=uPos;}',
+    ' if(uMode>1.5&&uMode<2.5){float y=1.4-fract(p.y+uT*1.6)*1.6;p=vec3(p.x*uScale,y,p.z*uScale)+vec3(uPos.x,0.0,uPos.z)+vec3(-0.16*aM.w,-0.34*aM.w,-0.05*aM.w);}',
+    ' vC=aC;vA=aM.x;vW=p;gl_Position=uVP*vec4(p,1.0);}'
+  ].join('\n');
+  var FS_FX = [
+    '#ifdef GL_FRAGMENT_PRECISION_HIGH\nprecision highp float;\n#else\nprecision mediump float;\n#endif',
+    'uniform vec3 uTint,uEye,uFog;uniform float uA,uFogD,uUseTint;varying vec3 vC;varying float vA;varying vec3 vW;',
+    'void main(){vec3 c=uUseTint>0.5?uTint:vC;float dist=length(uEye-vW);float f=1.0-exp(-pow(dist*uFogD*0.6,1.5));gl_FragColor=vec4(c,vA*uA*(1.0-f*0.8));}'
+  ].join('\n');
+
+  function sh(gl, type, src) { var s = gl.createShader(type); gl.shaderSource(s, src); gl.compileShader(s); if (!gl.getShaderParameter(s, gl.COMPILE_STATUS)) throw new Error(gl.getShaderInfoLog(s)); return s; }
+  function prog(gl, vs, fs) {
+    var p = gl.createProgram(); gl.attachShader(p, sh(gl, gl.VERTEX_SHADER, vs)); gl.attachShader(p, sh(gl, gl.FRAGMENT_SHADER, fs)); gl.linkProgram(p);
+    if (!gl.getProgramParameter(p, gl.LINK_STATUS)) throw new Error(gl.getProgramInfoLog(p));
+    var u = {}, a = {}, i, nu = gl.getProgramParameter(p, gl.ACTIVE_UNIFORMS), na = gl.getProgramParameter(p, gl.ACTIVE_ATTRIBUTES);
+    for (i = 0; i < nu; i++) { var iu = gl.getActiveUniform(p, i); u[iu.name] = gl.getUniformLocation(p, iu.name); }
+    for (i = 0; i < na; i++) { var ia = gl.getActiveAttrib(p, i); a[ia.name] = gl.getAttribLocation(p, ia.name); }
+    return { p: p, u: u, a: a };
+  }
+  function buf(gl, d, dyn) { var b = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, b); gl.bufferData(gl.ARRAY_BUFFER, d instanceof Float32Array ? d : new Float32Array(d), dyn ? gl.DYNAMIC_DRAW : gl.STATIC_DRAW); return { b: b, n: d.length / 13 }; }
+  function bind(gl, P, B) {
+    gl.bindBuffer(gl.ARRAY_BUFFER, B.b);
+    var st = 52, map = { aP: 0, aN: 12, aC: 24, aM: 36 }, sz = { aP: 3, aN: 3, aC: 3, aM: 4 };
+    for (var k in map) if (P.a[k] !== undefined && P.a[k] >= 0) { gl.enableVertexAttribArray(P.a[k]); gl.vertexAttribPointer(P.a[k], sz[k], gl.FLOAT, false, st, map[k]); }
+  }
+  function unbind(gl, P) { for (var k in P.a) gl.disableVertexAttribArray(P.a[k]); }
+  function set(gl, P, name, v) {
+    var l = P.u[name]; if (l == null) return;
+    if (typeof v === 'number') gl.uniform1f(l, v); else if (v.length === 3) gl.uniform3fv(l, v); else if (v.length === 16) gl.uniformMatrix4fv(l, false, v); else if (v.length === 2) gl.uniform2fv(l, v);
+  }
+  function persp(fy, asp, n, f) { var t = 1 / Math.tan(fy / 2), nf = 1 / (n - f); return [t / asp, 0, 0, 0, 0, t, 0, 0, 0, 0, (f + n) * nf, -1, 0, 0, 2 * f * n * nf, 0]; }
+  function look(e, c, u) {
+    var z = norm([e[0] - c[0], e[1] - c[1], e[2] - c[2]]), x = norm([u[1] * z[2] - u[2] * z[1], u[2] * z[0] - u[0] * z[2], u[0] * z[1] - u[1] * z[0]]), y = [z[1] * x[2] - z[2] * x[1], z[2] * x[0] - z[0] * x[2], z[0] * x[1] - z[1] * x[0]];
+    return [x[0], y[0], z[0], 0, x[1], y[1], z[1], 0, x[2], y[2], z[2], 0, -(x[0] * e[0] + x[1] * e[1] + x[2] * e[2]), -(y[0] * e[0] + y[1] * e[1] + y[2] * e[2]), -(z[0] * e[0] + z[1] * e[1] + z[2] * e[2]), 1];
+  }
+  function mul(a, b) { var o = new Array(16); for (var c = 0; c < 4; c++) for (var r = 0; r < 4; r++) { var s = 0; for (var k = 0; k < 4; k++) s += a[k * 4 + r] * b[c * 4 + k]; o[c * 4 + r] = s; } return o; }
+
+  /* ---------- recorded clips: keyframe tracks, not video ---------- */
+  var OVERVIEW = { x: 0, z: 9, dist: 146, pitch: 40, yaw: 0 };
+  var CLIPS = [
+    { id: 'typhoon', site: 'fiji', label: 'Typhoon', where: 'Fiji · Pacific Islands', dur: 9, cam: { dist: 15, pitch: 36, yaw: -28 }, fx: 1, rad: 4.2,
+      status: [[0, 'A monster storm is heading for the islands', 'Category 5 tropical cyclone'], [0.38, 'Roofs torn off, trees flattened', 'Category 5 winds: above 250 km/h'], [0.58, 'The wind passes the alarm line', 'Parametric trigger crossed'], [0.76, 'The alarm rang: cash on phones in 72 hours', 'Pre-arranged payout from the regional risk pool']] },
+    { id: 'drought', site: 'madagascar', label: 'Drought · harvest halved', where: 'Madagascar · Indian Ocean', dur: 8, cam: { dist: 13, pitch: 42, yaw: 22 }, fx: 2, rad: 3.4,
+      status: [[0, 'The rains fail for a second season', 'Slow-onset drought'], [0.45, 'The lake shrinks and half the harvest is lost', 'Crop and water loss'], [0.7, 'The alarm stayed silent, but homes and fields were still wiped out', 'Basis risk: the rain index missed the real damage']] },
+    { id: 'sea', site: 'maldives', label: 'Rising sea · king tide', where: 'Maldives · Indian Ocean', dur: 8, cam: { dist: 12, pitch: 33, yaw: -12 }, fx: 3, rad: 3.4,
+      status: [[0, 'A king tide meets a higher sea', 'Sea-level rise plus extreme tide'], [0.45, 'Wells turn salty and homes are flooded', 'Saltwater intrusion'], [0.72, 'No umbrella covers a flood that never leaves: plan and save ahead', 'Slow-onset loss: pre-arranged finance, not insurance']] },
+    { id: 'move', site: 'tuvalu', label: 'Displacement', where: 'Tuvalu → Fiji · New Zealand · Australia', dur: 9, cam: { dist: 32, pitch: 48, yaw: -8, ox: -6, oz: 7 }, fx: 4, rad: 3.4,
+      status: [[0, 'Families leave an island that is losing ground', 'Climate-related displacement'], [0.5, 'The cash still goes to wallets back home', 'Residence-based payout registries'], [0.75, 'Money has to follow people to their new homes', 'Portable registries and mobility clauses']] }
+  ];
+  var FLY = 3.2, HOLD = 3;
+  function siteCam(c) { var s = SITES[c.site]; var w = ll2w(s.lon, s.lat); return { x: w[0] + (c.cam.ox || 0), z: w[1] + (c.cam.oz || 0), dist: c.cam.dist, pitch: c.cam.pitch, yaw: c.cam.yaw }; }
+  function camLerp(a, b, t) { t = ease(t); return { x: lerp(a.x, b.x, t), z: lerp(a.z, b.z, t), dist: Math.exp(lerp(Math.log(a.dist), Math.log(b.dist), t)), pitch: lerp(a.pitch, b.pitch, t), yaw: lerp(a.yaw, b.yaw, t) }; }
+  function timeline(sel) {
+    var list = sel === 'tour' ? CLIPS : CLIPS.filter(function (c) { return c.id === sel; });
+    var segs = [], t = 0, prev = OVERVIEW;
+    if (sel === 'tour') { segs.push({ t0: t, t1: t + HOLD, type: 'hold', cam: OVERVIEW }); t += HOLD; }
+    list.forEach(function (c) {
+      var sc = siteCam(c);
+      segs.push({ t0: t, t1: t + FLY, type: 'fly', from: prev, to: sc, clip: c }); t += FLY;
+      segs.push({ t0: t, t1: t + c.dur, type: 'clip', cam: sc, clip: c }); t += c.dur;
+      prev = sc;
+    });
+    segs.push({ t0: t, t1: t + FLY, type: 'fly', from: prev, to: OVERVIEW }); t += FLY;
+    return { segs: segs, len: t };
+  }
+
+  function create(canvas, opts) {
+    opts = opts || {};
+    var S = STYLES[opts.style] || STYLES.glass;
+    var gl = canvas.getContext('webgl', { antialias: true, alpha: false, premultipliedAlpha: false });
+    if (!gl) { if (opts.onStatus) opts.onStatus({ label: 'WebGL unavailable', where: '', status: '' }); return { destroy: function () {}, setClip: function () {}, renderAt: function () {}, pause: function () {}, resume: function () {}, timeline: function () { return { segs: [], len: 1 }; } }; }
+    var PM = prog(gl, VS_MAIN, FS_MAIN), PW = prog(gl, VS_WATER, FS_WATER), PF = prog(gl, VS_FX, FS_FX);
+    var world = buildWorld(S);
+    var B = {
+      land: buf(gl, world.land.d), sea: buf(gl, world.sea.d), bottom: buf(gl, world.bottom.d),
+      water: buf(gl, buildWater(S).d), disc: buf(gl, buildDisc(S).d), storm: buf(gl, buildStorm().d),
+      rain: buf(gl, buildRain().d), beams: buf(gl, buildBeams().d)
+    };
+    var trails = buildTrails(); B.trails = buf(gl, trails.mesh.d);
+    var BOATMAX = 13 * 6000, boatBuf = buf(gl, new Float32Array(BOATMAX), true), boatN = 0;
+    var paused = !!opts.paused; var tl = timeline(opts.clip || 'tour'), t0 = performance.now(), raf = 0, lastKey = '', dead = false, speed = opts.speed || 1, clock = 0, last = performance.now();
+    function resize() {
+      var dpr = Math.min(window.devicePixelRatio || 1, opts.maxDpr || 1.5), w = canvas.clientWidth || 800, h = canvas.clientHeight || 500;
+      if (canvas.width !== Math.round(w * dpr) || canvas.height !== Math.round(h * dpr)) { canvas.width = Math.round(w * dpr); canvas.height = Math.round(h * dpr); }
+      gl.viewport(0, 0, canvas.width, canvas.height);
+    }
+    function state(t) {
+      t = t % tl.len;
+      var sg = tl.segs.find(function (s) { return t >= s.t0 && t < s.t1; }) || tl.segs[0], u = (t - sg.t0) / (sg.t1 - sg.t0);
+      var st = { cam: sg.cam, fx: 0, amt: 0, wind: 0, rise: 0, storm: null, flash: 0, boats: 0, clip: null, status: '', u: u, seg: sg.type };
+      if (sg.type === 'fly') st.cam = camLerp(sg.from, sg.to, u);
+      if (sg.type === 'fly' && sg.clip) st.clip = sg.clip;
+      if (sg.type === 'clip') {
+        var c = sg.clip, s = SITES[c.site]; st.clip = c; st.fx = c.fx; st.cx = s.x; st.cz = s.z; st.rad = c.rad;
+        c.status.forEach(function (p) { if (u >= p[0]) { st.status = p[1]; st.term = p[2]; } });
+        if (c.fx === 1) {
+          st.wind = ease(u / 0.22) * ease((1 - u) / 0.12); st.amt = st.wind; st.dmg = ease((u - 0.34) / 0.22);
+          st.storm = [s.x + lerp(-6.5, 6.5, u), 0, s.z + lerp(-3.6, 3.0, u)];
+          if (S.flashes) { var fl = hash(Math.floor(t * 7), 5); st.flash = fl > 0.93 ? (fl - 0.93) * 12 * st.wind : 0; }
+        } else if (c.fx === 2) { st.amt = ease(u / 0.7); }
+        else if (c.fx === 3) { st.rise = 0.02 + 0.3 * ease(u / 0.75); st.amt = 1; }
+        else if (c.fx === 4) { st.boats = u; st.amt = 1; st.rise = 0.12; }
+      }
+      return st;
+    }
+    function frame() {
+      if (dead || paused) return;
+      raf = requestAnimationFrame(frame);
+      var now = performance.now(); clock += Math.min(now - last, 100) / 1000 * speed; last = now;
+      var t = (opts.startAt || 0) + clock, st = state(t);
+      var key = st.clip ? st.clip.id + '|' + st.status : 'overview';
+      if (key !== lastKey && opts.onStatus) { lastKey = key; opts.onStatus(st.clip ? { label: st.clip.label, where: st.clip.where, status: st.status || 'Flying in…', term: st.term || '', id: st.clip.id } : { label: 'World view', where: '8 player groups', status: 'Light beams mark each player group', term: '', id: 'overview' }); }
+      draw(st, t);
+    }
+    function draw(st, t) {
+      resize();
+      var c = st.cam, P = c.pitch * D2R, Y = c.yaw * D2R;
+      var tgt = [c.x, 0, c.z], eye = [c.x + c.dist * Math.cos(P) * Math.sin(Y), c.dist * Math.sin(P), c.z + c.dist * Math.cos(P) * Math.cos(Y)];
+      var asp = canvas.width / canvas.height, vp = mul(persp(34 * D2R, asp, Math.max(0.05, c.dist * 0.02), c.dist * 6 + 60), look(eye, tgt, [0, 1, 0]));
+      var fogD = S.fogK / Math.max(c.dist, 4);
+      var fxc = st.fx ? [st.cx, st.cz, st.rad] : [9999, 9999, 1];
+      gl.clearColor(S.bg[0], S.bg[1], S.bg[2], 1); gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
+      gl.enable(gl.DEPTH_TEST); gl.enable(gl.CULL_FACE); gl.depthMask(true); gl.disable(gl.BLEND);
+      gl.useProgram(PM.p);
+      var um = { uVP: vp, uT: t, uDmg: st.dmg || 0, uWind: st.wind, uFxType: st.fx, uFxAmt: st.amt, uFxC: fxc, uLight: S.light, uFog: S.bg, uEye: eye, uGlow: S.glow, uDry: S.dry, uFogD: fogD, uGlowAmt: S.glowAmt, uFlash: st.flash, uAmb: S.amb + st.flash * 0.3, uAlpha: 1, uSeaGlow: clamp((c.dist - 10) / 60, 0.08, 1) };
+      for (var k in um) set(gl, PM, k, um[k]);
+      [B.bottom, B.sea].forEach(function (b) { bind(gl, PM, b); gl.drawArrays(gl.TRIANGLES, 0, b.n); });
+      if (S.landA < 1) { gl.enable(gl.BLEND); gl.blendFunc(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA); }
+      set(gl, PM, 'uAlpha', S.landA);
+      bind(gl, PM, B.land); gl.drawArrays(gl.TRIANGLES, 0, B.land.n);
+      // boats
+      if (st.boats > 0) { buildBoats(st.boats); bind(gl, PM, boatBuf); set(gl, PM, 'uAlpha', 1); gl.disable(gl.BLEND); gl.drawArrays(gl.TRIANGLES, 0, boatN); }
+      unbind(gl, PM);
+      // water
+      gl.enable(gl.BLEND); gl.blendFunc(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA); gl.depthMask(false);
+      gl.useProgram(PW.p);
+      var uw = { uVP: vp, uT: t, uRise: 0, uChop: st.fx === 1 ? st.wind : 0, uOff: [0, 0, 0], uFxC: fxc, uWater: S.water, uSky: S.sky, uEye: eye, uLight: S.light, uFog: S.bg, uGlow: S.glow, uA: S.waterA, uFogD: fogD, uDisc: 0, uFlash: st.flash, uGlowAmt: S.glowAmt, uSpec: S.spec };
+      for (k in uw) set(gl, PW, k, uw[k]);
+      bind(gl, PW, B.water); gl.drawArrays(gl.TRIANGLES, 0, B.water.n);
+      if (st.rise > 0) {
+        set(gl, PW, 'uRise', st.rise); set(gl, PW, 'uOff', [st.cx, 0, st.cz]); set(gl, PW, 'uDisc', 1); set(gl, PW, 'uA', Math.min(0.85, S.waterA + 0.15));
+        bind(gl, PW, B.disc); gl.drawArrays(gl.TRIANGLES, 0, B.disc.n);
+      }
+      unbind(gl, PW);
+      // fx: beams, trails, storm, rain
+      gl.useProgram(PF.p); gl.disable(gl.CULL_FACE);
+      var uf = { uVP: vp, uT: t, uEye: eye, uFog: S.bg, uFogD: fogD, uMode: 0, uUseTint: 0, uSpin: 0, uScale: 1, uPos: [0, 0, 0], uA: 1, uTint: [1, 1, 1] };
+      for (k in uf) set(gl, PF, k, uf[k]);
+      var beamA = clamp((c.dist - 22) / 50, 0, 1) * (0.7 + 0.2 * Math.sin(t * 2.2));
+      if (beamA > 0.01) { gl.blendFunc(gl.SRC_ALPHA, gl.ONE); set(gl, PF, 'uA', beamA * (S.stormAdd ? 0.7 : 0.5)); bind(gl, PF, B.beams); gl.drawArrays(gl.TRIANGLES, 0, B.beams.n); }
+      if (st.boats > 0 || (st.clip && st.clip.id === 'move')) { gl.blendFunc(gl.SRC_ALPHA, gl.ONE); set(gl, PF, 'uA', 0.9); set(gl, PF, 'uUseTint', 1); set(gl, PF, 'uTint', S.boat); bind(gl, PF, B.trails); gl.drawArrays(gl.TRIANGLES, 0, B.trails.n); set(gl, PF, 'uUseTint', 0); }
+      if (st.storm) {
+        var sa = st.wind;
+        set(gl, PF, 'uMode', 1); set(gl, PF, 'uSpin', -2.2); set(gl, PF, 'uScale', 1.15); set(gl, PF, 'uPos', st.storm); set(gl, PF, 'uUseTint', 1); set(gl, PF, 'uTint', S.storm);
+        if (S.stormAdd) gl.blendFunc(gl.SRC_ALPHA, gl.ONE); else gl.blendFunc(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA);
+        set(gl, PF, 'uA', sa * (S.stormAdd ? 1.7 : 2.7)); bind(gl, PF, B.storm); gl.drawArrays(gl.TRIANGLES, 0, B.storm.n);
+        set(gl, PF, 'uMode', 2); set(gl, PF, 'uScale', 1.4); set(gl, PF, 'uA', sa * S.rainA); set(gl, PF, 'uTint', [0.75, 0.85, 0.95]); gl.blendFunc(gl.SRC_ALPHA, gl.ONE);
+        bind(gl, PF, B.rain); gl.drawArrays(gl.LINES, 0, B.rain.n);
+        set(gl, PF, 'uMode', 0); set(gl, PF, 'uUseTint', 0);
+      }
+      unbind(gl, PF);
+      gl.depthMask(true); gl.disable(gl.BLEND);
+    }
+    function buildBoats(u) {
+      var m = new Mesh(), n = 0;
+      trails.routes.forEach(function (pts, ri) {
+        for (var b = 0; b < 5; b++) {
+          var ph = (u * 1.3 - b * 0.16 - ri * 0.05); if (ph < 0 || ph > 1) continue;
+          var f = ph * (pts.length - 1), i = Math.floor(f), fr = f - i, p = pts[i], q = pts[Math.min(i + 1, pts.length - 1)];
+          var x = lerp(p[0], q[0], fr), z = lerp(p[1], q[1], fr), s = 6.5, top = 0.02 + 0.045 * s;
+          box(m, x, 0.02, z, 0.16 * s, 0.045 * s, 0.075 * s, S.boat, 5, 0);
+          box(m, x - 0.045 * s, top, z, 0.05 * s, 0.05 * s, 0.05 * s, S.wall, 5, 0);
+          for (var pp = 0; pp < 3; pp++) person(m, x + (pp * 0.035 - 0.005) * s, top, z + (pp % 2 ? 0.018 : -0.018) * s, s * 0.55, ri * 13 + b * 5 + pp);
+          n++;
+        }
+      });
+      var arr = new Float32Array(m.d), nn = Math.min(arr.length, BOATMAX); gl.bindBuffer(gl.ARRAY_BUFFER, boatBuf.b); gl.bufferSubData(gl.ARRAY_BUFFER, 0, arr.subarray(0, nn)); boatN = nn / 13;
+    }
+    if (!opts.paused) frame();
+    return {
+      destroy: function () { dead = true; cancelAnimationFrame(raf); var ext = gl.getExtension('WEBGL_lose_context'); if (ext) ext.loseContext(); },
+      setClip: function (id) { tl = timeline(id || 'tour'); clock = 0; lastKey = ''; },
+      renderAt: function (t) { draw(state(t), t); },
+      pause: function () { paused = true; if (raf) cancelAnimationFrame(raf); raf = 0; },
+      resume: function () { if (dead || !paused) return; paused = false; last = performance.now(); frame(); },
+      timeline: function () { return tl; }
+    };
+  }
+  return { create: create, CLIPS: CLIPS, ROLE_SPOTS: ROLE_SPOTS };
+})();

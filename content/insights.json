@@ -1,0 +1,217 @@
+{
+  "_note": "Content for insights.html. Paraphrased from the paper; 'refs' are note numbers in references.json. Keep quotes rare and short. five_moves[].terms = decision terms (roles.json) that count as making this move.",
+  "hero": {
+    "title": "Insights · the real research behind the game",
+    "lede": "Small island states often lose a large share of their economy in a single storm, yet most disasters are still paid for afterwards: emergency loans, moved budgets, slow aid. The paper asks how South-South and triangular cooperation could get the money in place before the storm, toward 2040."
+  },
+  "numbers": [
+    {
+      "value": "226%",
+      "label": "of Dominica’s GDP lost to Hurricane Maria (2017)",
+      "refs": [
+        1
+      ]
+    },
+    {
+      "value": "−23.1%",
+      "label": "fall in OECD aid in 2025, in real terms",
+      "refs": [
+        4
+      ]
+    },
+    {
+      "value": "~1.2%",
+      "label": "of partners’ crisis finance was pre-arranged (2023)",
+      "refs": [
+        7
+      ]
+    },
+    {
+      "value": "US$91.9M + US$150M",
+      "label": "paid to Jamaica after Hurricane Melissa by CCRIF and a World Bank cat bond",
+      "refs": [
+        8
+      ]
+    },
+    {
+      "value": "~8%",
+      "label": "of 36 key risk datasets in 16 island states fully open",
+      "refs": [
+        18
+      ]
+    },
+    {
+      "value": "~70%",
+      "label": "of SIDS above 40% debt-to-GDP",
+      "refs": [
+        26
+      ]
+    }
+  ],
+  "drivers": [
+    {
+      "name": "Climate hazard and losses",
+      "game": "The three disasters: typhoon, drought, rising sea",
+      "text": "Cyclones bring sudden shocks; atolls face slow, permanent threats. The direction is clear, the timing is not.",
+      "refs": [
+        1,
+        2
+      ]
+    },
+    {
+      "name": "South-South and international cooperation",
+      "game": "Map x-axis: shared money on the table",
+      "text": "Traditional aid is shrinking while new South-South funds (China-UN facility, India-UN fund) are growing.",
+      "refs": [
+        3,
+        4,
+        5,
+        6
+      ]
+    },
+    {
+      "name": "Financial architecture and private capital",
+      "game": "Risk Market and Development Banks roles",
+      "text": "Pools, contingent credit and cat bonds pay fast but rarely cover everything; reinsurance costs are rising.",
+      "refs": [
+        7,
+        8,
+        9,
+        10,
+        11
+      ]
+    },
+    {
+      "name": "Regional institutions and capacity",
+      "game": "The island gap bars",
+      "text": "CCRIF (2007) and PCRIC (2016) cover the Caribbean and Pacific; Atlantic, Indian Ocean and South China Sea islands still have no pool.",
+      "refs": [
+        12,
+        13,
+        14,
+        15,
+        16
+      ]
+    },
+    {
+      "name": "Technology and data",
+      "game": "Map y-axis: islands’ control of data and rules",
+      "text": "Better satellites and AI forecasts help, but who owns the model decides when the alarm rings. Mobile wallets can reach the last mile.",
+      "refs": [
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25
+      ]
+    },
+    {
+      "name": "Debt",
+      "game": "Loan ‘snooze buttons’ and swaps",
+      "text": "High debt leaves little room for premiums. Swaps and disaster clauses help, at different scales.",
+      "refs": [
+        26,
+        27,
+        28,
+        29,
+        30,
+        31,
+        32,
+        33,
+        34
+      ]
+    }
+  ],
+  "futures": [
+    {
+      "id": "tr",
+      "name": "Cooperative Resilience",
+      "from": "paper",
+      "text": "Shared money and island-owned data. A new pool for AIS islands, triangular know-how from CCRIF and PCRIC, payouts reaching families in days."
+    },
+    {
+      "id": "tl",
+      "name": "Fragmented Patchwork",
+      "from": "paper",
+      "text": "Islands build real skills, but money stays thin and uneven. Some regions covered, others waiting; the gap widens."
+    },
+    {
+      "id": "br",
+      "name": "Managed Dependency",
+      "from": "paper",
+      "text": "Plenty of money, on other people’s terms. Islands can’t check the models that decide their payouts."
+    },
+    {
+      "id": "bl",
+      "name": "Retrenchment & Exposure",
+      "from": "ours",
+      "text": "Our fourth future: money and capacity both erode. Disasters are paid for after the fact, and the protection gap widens."
+    }
+  ],
+  "wildcard": {
+    "name": "Habitability",
+    "text": "When an atoll becomes hard to live on, people move but finance tied to residence does not follow them. Tuvalu’s 2023 constitution and the Falepili Union with Australia, Kiribati’s land in Fiji and Maldives’ raised island Hulhumalé show early answers.",
+    "refs": [
+      38,
+      39,
+      40,
+      41,
+      42,
+      43,
+      44
+    ]
+  },
+  "five_moves": [
+    {
+      "t": "Build the capacity to negotiate, manage and audit disaster finance",
+      "game": "‘Train your own data team’, ‘Teach other islands’",
+      "terms": [
+        "SIDS-owned risk data and triggers",
+        "South-South knowledge exchange",
+        "South-South technology transfer",
+        "Triangular cooperation"
+      ]
+    },
+    {
+      "t": "Make sure islands own the risk data and models behind their triggers",
+      "game": "‘Open your model’, ‘Islands own the data’ rule",
+      "terms": [
+        "SIDS-owned risk data and triggers",
+        "Open methodology and local calibration",
+        "Data-sovereignty condition",
+        "South-South technology transfer"
+      ]
+    },
+    {
+      "t": "Deepen regional pooling and create one for AIS islands",
+      "game": "‘Start your own regional umbrella’, ‘Starter money for a new umbrella’",
+      "terms": [
+        "AIS regional risk pool",
+        "Anchor capital for an AIS pool",
+        "Regional risk-pool premium (PCRIC)",
+        "South-South co-financing of premiums"
+      ]
+    },
+    {
+      "t": "Bring in private capital through a governed interface",
+      "game": "Risk Market choices",
+      "terms": [
+        "Open methodology and local calibration",
+        "Parametric micro-insurance"
+      ]
+    },
+    {
+      "t": "Expand Global Alliance matchmaking, with UNOSSC as broker, not financier",
+      "game": "The Broker role",
+      "terms": [
+        "Global Alliance matchmaking",
+        "Triangular cooperation"
+      ]
+    }
+  ],
+  "key_message": "What separates a resilient 2040 from a fractured one is not the climate itself but the choices islands and their partners make about cooperation and capacity."
+}

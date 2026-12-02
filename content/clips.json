@@ -1,0 +1,39 @@
+{
+  "_note": "Recorded clips live in src/engine/hexworld.js (CLIPS). Each is a keyframe timeline driving shader uniforms on geometry built once. Do not regenerate geometry per clip.",
+  "clips": [
+    {
+      "id": "tour",
+      "label": "Tour",
+      "where": "World view",
+      "use": "between rounds"
+    },
+    {
+      "id": "typhoon",
+      "label": "Typhoon",
+      "where": "Fiji",
+      "use": "round 1",
+      "shows": "rain, roofs blown off, trees collapse, payout beams"
+    },
+    {
+      "id": "drought",
+      "label": "Drought",
+      "where": "Madagascar",
+      "use": "round 2",
+      "shows": "crops wilt, lake dries, basis risk"
+    },
+    {
+      "id": "sea",
+      "label": "Rising sea",
+      "where": "Maldives",
+      "use": "round 3",
+      "shows": "water rises over atoll"
+    },
+    {
+      "id": "move",
+      "label": "Displacement",
+      "where": "Tuvalu → Fiji · New Zealand · Australia",
+      "use": "wildcard + 2040 debrief",
+      "shows": "boats with people leaving"
+    }
+  ]
+}

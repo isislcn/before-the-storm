@@ -1,0 +1,639 @@
+{
+  "_note": "8 player groups. dx/dy = move on the future map (x = shared money & cooperation, y = islands' control of data & rules), multiplied by 2 in play. mara/mood = what Mara says after this pick.",
+  "roles": [
+    {
+      "id": "pac",
+      "name": "Pacific Islands",
+      "who": "Fiji · Tuvalu · Kiribati",
+      "color": "#4fd1c5",
+      "kind": "island",
+      "goal": "Keep people safe after disasters and stay in charge of your own risk data.",
+      "m": [
+        "People protected",
+        "Control of your data"
+      ],
+      "dec": [
+        {
+          "t": "Keep paying into the shared umbrella",
+          "d": "Your Pacific pool pays out days after a storm, not months.",
+          "term": "Regional risk-pool premium (PCRIC)",
+          "fx": [
+            {
+              "a": "↑",
+              "n": "People protected",
+              "g": 1
+            },
+            {
+              "a": "↑",
+              "n": "Island control",
+              "g": 1
+            },
+            {
+              "a": "↓",
+              "n": "Spare cash",
+              "g": 0
+            }
+          ],
+          "dx": 10,
+          "dy": 12,
+          "mara": "If the storm comes, the money comes too. I could fix the boat in a week.",
+          "mood": "happy"
+        },
+        {
+          "t": "Train your own data team",
+          "d": "Your own people measure the risks, so nobody else decides when the alarm rings.",
+          "term": "SIDS-owned risk data and triggers",
+          "fx": [
+            {
+              "a": "↑↑",
+              "n": "Island control",
+              "g": 1
+            },
+            {
+              "a": "↓",
+              "n": "Shared money",
+              "g": 0
+            }
+          ],
+          "dx": -6,
+          "dy": 24,
+          "mara": "My nephew now counts reef damage for the government. Feels like it’s our call.",
+          "mood": "happy"
+        },
+        {
+          "t": "Take the cheap InsurTech deal",
+          "d": "Cover is cheap today, but the company owns the model behind your alarm.",
+          "term": "Proprietary parametric model",
+          "fx": [
+            {
+              "a": "↑",
+              "n": "People protected",
+              "g": 1
+            },
+            {
+              "a": "↓↓",
+              "n": "Island control",
+              "g": 0
+            }
+          ],
+          "dx": 18,
+          "dy": -22,
+          "mara": "It’s cheaper, sure. But who decides when they pay us? Not us.",
+          "mood": "worried"
+        }
+      ],
+      "icon": "M5 12a7 7 0 1 0 14 0a7 7 0 1 0 -14 0M9 12a3 3 0 1 0 6 0a3 3 0 1 0 -6 0M3 20c2 1.3 4 1.3 6 0s4-1.3 6 0 4 1.3 6 0"
+    },
+    {
+      "id": "car",
+      "name": "Caribbean Islands",
+      "who": "Jamaica · Dominica · Barbados",
+      "color": "#f6ad55",
+      "kind": "island",
+      "goal": "Protect people while stopping debt from swallowing the budget.",
+      "m": [
+        "People protected",
+        "Room in the budget"
+      ],
+      "dec": [
+        {
+          "t": "Add a snooze button to your loans",
+          "d": "Loan payments pause on their own after a big storm.",
+          "term": "Climate-resilient debt clause",
+          "fx": [
+            {
+              "a": "↑",
+              "n": "Room in budget",
+              "g": 1
+            },
+            {
+              "a": "↑",
+              "n": "Shared money",
+              "g": 1
+            }
+          ],
+          "dx": 14,
+          "dy": 8,
+          "mara": "After the storm, the government didn’t have to choose between loans and our school.",
+          "mood": "happy"
+        },
+        {
+          "t": "Teach other islands how your pool works",
+          "d": "Share 19 years of know-how with Indian Ocean islands.",
+          "term": "South-South knowledge exchange",
+          "fx": [
+            {
+              "a": "↑↑",
+              "n": "Cooperation",
+              "g": 1
+            },
+            {
+              "a": "↑",
+              "n": "Island control",
+              "g": 1
+            }
+          ],
+          "dx": 8,
+          "dy": 16,
+          "mara": "Island people teaching island people. That’s how my grandfather learned to fish.",
+          "mood": "happy"
+        },
+        {
+          "t": "Borrow after disasters instead",
+          "d": "Keep the cash for roads now; take emergency loans later.",
+          "term": "Ex-post (after-the-fact) financing",
+          "fx": [
+            {
+              "a": "↑",
+              "n": "Spare cash now",
+              "g": 1
+            },
+            {
+              "a": "↓↓",
+              "n": "Debt later",
+              "g": 0
+            }
+          ],
+          "dx": -18,
+          "dy": -10,
+          "mara": "They promised a loan. Six months later, still nothing. We rebuilt with tarps.",
+          "mood": "worried"
+        }
+      ],
+      "icon": "M3 19h18M7 19c1-3 9-3 10 0M12 16V8M12 8c-2-2-5-2-6 0M12 8c2-2 5-2 6 0M12 8c-1-2 0-4 2-5"
+    },
+    {
+      "id": "ind",
+      "name": "Indian Ocean & AIS Islands",
+      "who": "Maldives · Seychelles · Comoros · Cabo Verde",
+      "color": "#63b3ed",
+      "kind": "island",
+      "goal": "Get an umbrella of your own before the next big disaster.",
+      "m": [
+        "People protected",
+        "Control of your data"
+      ],
+      "dec": [
+        {
+          "t": "Start your own regional umbrella",
+          "d": "Ask the Caribbean and Pacific pools to help you design one.",
+          "term": "AIS regional risk pool",
+          "fx": [
+            {
+              "a": "↑↑",
+              "n": "People protected",
+              "g": 1
+            },
+            {
+              "a": "↑",
+              "n": "Island control",
+              "g": 1
+            },
+            {
+              "a": "↓",
+              "n": "Spare cash",
+              "g": 0
+            }
+          ],
+          "dx": 12,
+          "dy": 18,
+          "mara": "My cousin in Comoros says their islands finally have an umbrella too.",
+          "mood": "happy"
+        },
+        {
+          "t": "Join the Caribbean pool as a guest",
+          "d": "Faster cover, but the rules were written for other islands’ storms.",
+          "term": "Associate pool membership",
+          "fx": [
+            {
+              "a": "↑",
+              "n": "People protected",
+              "g": 1
+            },
+            {
+              "a": "↓",
+              "n": "Island control",
+              "g": 0
+            }
+          ],
+          "dx": 10,
+          "dy": -8,
+          "mara": "Help came, but the rules fit somebody else’s storms.",
+          "mood": "neutral"
+        },
+        {
+          "t": "Go it alone with private insurers",
+          "d": "Quick deals, priced on the insurers’ own data.",
+          "term": "Bilateral commercial reinsurance",
+          "fx": [
+            {
+              "a": "↑",
+              "n": "Speed",
+              "g": 1
+            },
+            {
+              "a": "↓↓",
+              "n": "Island control",
+              "g": 0
+            }
+          ],
+          "dx": 6,
+          "dy": -20,
+          "mara": "The price went up twice this year. Nobody could tell us why.",
+          "mood": "worried"
+        }
+      ],
+      "icon": "M2 14c1.5-3 4.5-3 6 0M9 14c1.5-4 5.5-4 7 0M17 14c1-2 3-2 5 0M3 19c2 1.3 4 1.3 6 0s4-1.3 6 0 4 1.3 6 0"
+    },
+    {
+      "id": "sth",
+      "name": "Southern Partners",
+      "who": "China · India · Gulf states",
+      "color": "#f687b3",
+      "kind": "funder",
+      "goal": "Be a trusted new partner to island nations, and spend wisely.",
+      "m": [
+        "Trust from islands",
+        "Money spent wisely"
+      ],
+      "dec": [
+        {
+          "t": "Co-pay the islands’ umbrellas",
+          "d": "Help island countries afford their pool premiums.",
+          "term": "South-South co-financing of premiums",
+          "fx": [
+            {
+              "a": "↑↑",
+              "n": "Shared money",
+              "g": 1
+            },
+            {
+              "a": "↑",
+              "n": "People protected",
+              "g": 1
+            }
+          ],
+          "dx": 22,
+          "dy": 4,
+          "mara": "Somebody far away helped pay for our umbrella. Strange, but good.",
+          "mood": "happy"
+        },
+        {
+          "t": "Lend for big seawalls, on your terms",
+          "d": "Fast money, but your rules and your builders.",
+          "term": "Bilateral concessional lending",
+          "fx": [
+            {
+              "a": "↑",
+              "n": "Shared money",
+              "g": 1
+            },
+            {
+              "a": "↓",
+              "n": "Island control",
+              "g": 0
+            }
+          ],
+          "dx": 14,
+          "dy": -16,
+          "mara": "There’s a new wall. Nobody asked us where the fish run.",
+          "mood": "neutral"
+        },
+        {
+          "t": "Fund a shared island data platform",
+          "d": "Islands get the tools to measure risk themselves.",
+          "term": "South-South technology transfer",
+          "fx": [
+            {
+              "a": "↑↑",
+              "n": "Island control",
+              "g": 1
+            },
+            {
+              "a": "↑",
+              "n": "Cooperation",
+              "g": 1
+            }
+          ],
+          "dx": 6,
+          "dy": 22,
+          "mara": "Our own island maps now. The alarm listens to us.",
+          "mood": "happy"
+        }
+      ],
+      "icon": "M4 9h14l-3-3M20 15H6l3 3"
+    },
+    {
+      "id": "nth",
+      "name": "Northern Donors & Hosts",
+      "who": "EU · Portugal · Australia",
+      "color": "#b794f4",
+      "kind": "funder",
+      "goal": "Show results with a shrinking aid budget, and be ready to welcome people who move.",
+      "m": [
+        "Results shown",
+        "Budget left"
+      ],
+      "dec": [
+        {
+          "t": "Promise money for 5 years, not 1",
+          "d": "Islands can plan, because they know what’s coming.",
+          "term": "Multi-year predictable aid (ODA)",
+          "fx": [
+            {
+              "a": "↑↑",
+              "n": "Shared money",
+              "g": 1
+            },
+            {
+              "a": "↑",
+              "n": "Trust",
+              "g": 1
+            }
+          ],
+          "dx": 20,
+          "dy": 8,
+          "mara": "This time the help didn’t stop after the cameras left.",
+          "mood": "happy"
+        },
+        {
+          "t": "Fund one flashy project",
+          "d": "Great photos, but it ends when the grant ends.",
+          "term": "Project-based grant",
+          "fx": [
+            {
+              "a": "↑",
+              "n": "Visibility",
+              "g": 1
+            },
+            {
+              "a": "↓",
+              "n": "Long-term cover",
+              "g": 0
+            }
+          ],
+          "dx": -8,
+          "dy": -8,
+          "mara": "They opened a centre, then closed it two years later.",
+          "mood": "worried"
+        },
+        {
+          "t": "Open a safe path for people to move",
+          "d": "A set number of island families can resettle each year.",
+          "term": "Labour mobility and relocation pathway",
+          "fx": [
+            {
+              "a": "↑",
+              "n": "People protected",
+              "g": 1
+            },
+            {
+              "a": "↑",
+              "n": "Island control",
+              "g": 1
+            }
+          ],
+          "dx": 6,
+          "dy": 12,
+          "mara": "My sister can move to Auckland legally now, and still vote at home.",
+          "mood": "happy"
+        }
+      ],
+      "icon": "M3 11l9-7 9 7M6 9.5V20h12V9.5M10 20v-5h4v5"
+    },
+    {
+      "id": "mdb",
+      "name": "Development Banks",
+      "who": "World Bank · IDB · AfDB",
+      "color": "#68d391",
+      "kind": "funder",
+      "goal": "Lend safely, and see the money actually work.",
+      "m": [
+        "Loans repaid",
+        "Projects that work"
+      ],
+      "dec": [
+        {
+          "t": "Make loan snooze buttons standard",
+          "d": "Every loan pauses after a big disaster. No special talks needed.",
+          "term": "Standard climate-resilient debt clauses",
+          "fx": [
+            {
+              "a": "↑",
+              "n": "Room in budgets",
+              "g": 1
+            },
+            {
+              "a": "↑",
+              "n": "Shared money",
+              "g": 1
+            }
+          ],
+          "dx": 14,
+          "dy": 10,
+          "mara": "After the cyclone, no one came knocking for loan payments. Small mercy.",
+          "mood": "happy"
+        },
+        {
+          "t": "Put up starter money for a new umbrella",
+          "d": "Fund the first year of an Indian Ocean pool.",
+          "term": "Anchor capital for an AIS pool",
+          "fx": [
+            {
+              "a": "↑↑",
+              "n": "Shared money",
+              "g": 1
+            },
+            {
+              "a": "↑",
+              "n": "Island control",
+              "g": 1
+            }
+          ],
+          "dx": 20,
+          "dy": 10,
+          "mara": "Islands that had nothing now have an umbrella.",
+          "mood": "happy"
+        },
+        {
+          "t": "Lend at near-market rates",
+          "d": "Safer for your books, harder for the islands.",
+          "term": "Non-concessional lending",
+          "fx": [
+            {
+              "a": "↑",
+              "n": "Loans repaid",
+              "g": 1
+            },
+            {
+              "a": "↓↓",
+              "n": "Room in budgets",
+              "g": 0
+            }
+          ],
+          "dx": -20,
+          "dy": -8,
+          "mara": "The government is paying interest instead of fixing the clinic.",
+          "mood": "worried"
+        }
+      ],
+      "icon": "M3 9l9-5 9 5M5 10v8M9.7 10v8M14.3 10v8M19 10v8M3 21h18"
+    },
+    {
+      "id": "risk",
+      "name": "Risk Market",
+      "who": "Reinsurers · InsurTech firms",
+      "color": "#fc8181",
+      "kind": "market",
+      "goal": "Grow your business without taking risks you can’t price.",
+      "m": [
+        "Profit",
+        "Trust in your models"
+      ],
+      "dec": [
+        {
+          "t": "Open your model so islands can check it",
+          "d": "Islands can see why the alarm did or didn’t ring.",
+          "term": "Open methodology and local calibration",
+          "fx": [
+            {
+              "a": "↑↑",
+              "n": "Island control",
+              "g": 1
+            },
+            {
+              "a": "↓",
+              "n": "Your profit",
+              "g": 0
+            }
+          ],
+          "dx": 4,
+          "dy": 24,
+          "mara": "They showed us how the alarm works. Now we trust it.",
+          "mood": "happy"
+        },
+        {
+          "t": "Keep the model secret, charge more",
+          "d": "More profit, but islands can’t check your sums.",
+          "term": "Proprietary model, risk-based pricing",
+          "fx": [
+            {
+              "a": "↑",
+              "n": "Your profit",
+              "g": 1
+            },
+            {
+              "a": "↓↓",
+              "n": "Island control",
+              "g": 0
+            }
+          ],
+          "dx": 10,
+          "dy": -24,
+          "mara": "The alarm didn’t ring. The house was still flooded. Nobody could explain it.",
+          "mood": "worried"
+        },
+        {
+          "t": "Sell tiny policies through credit unions",
+          "d": "Fishers and farmers get their own small cover.",
+          "term": "Parametric micro-insurance",
+          "fx": [
+            {
+              "a": "↑↑",
+              "n": "People protected",
+              "g": 1
+            },
+            {
+              "a": "↑",
+              "n": "Shared money",
+              "g": 1
+            }
+          ],
+          "dx": 14,
+          "dy": 6,
+          "mara": "I have my own policy now, through the credit union. It pays my phone.",
+          "mood": "happy"
+        }
+      ],
+      "icon": "M3 12a9 9 0 0 1 18 0zM12 12v6a2 2 0 0 1-4 0"
+    },
+    {
+      "id": "un",
+      "name": "UNOSSC · The Broker",
+      "who": "UN Office for South-South Cooperation",
+      "color": "#faf089",
+      "kind": "broker",
+      "goal": "Connect islands with the right partners. You never hold the money.",
+      "m": [
+        "Deals made",
+        "Island ownership"
+      ],
+      "dec": [
+        {
+          "t": "Matchmake islands with funders",
+          "d": "Put the right partner in front of each island’s need.",
+          "term": "Global Alliance matchmaking",
+          "fx": [
+            {
+              "a": "↑↑",
+              "n": "Shared money",
+              "g": 1
+            },
+            {
+              "a": "↑",
+              "n": "Trust",
+              "g": 1
+            }
+          ],
+          "dx": 18,
+          "dy": 6,
+          "mara": "Somebody finally connected our co-op with people who could help.",
+          "mood": "happy"
+        },
+        {
+          "t": "Broker the Caribbean → Indian Ocean know-how swap",
+          "d": "Experienced pools coach the newcomers.",
+          "term": "Triangular cooperation",
+          "fx": [
+            {
+              "a": "↑",
+              "n": "Cooperation",
+              "g": 1
+            },
+            {
+              "a": "↑↑",
+              "n": "Island control",
+              "g": 1
+            }
+          ],
+          "dx": 8,
+          "dy": 18,
+          "mara": "Islands helping islands. That always works best here.",
+          "mood": "happy"
+        },
+        {
+          "t": "Make “islands own the data” a rule of every deal",
+          "d": "Partners must let islands keep and check their own data.",
+          "term": "Data-sovereignty condition",
+          "fx": [
+            {
+              "a": "↑↑",
+              "n": "Island control",
+              "g": 1
+            },
+            {
+              "a": "↓",
+              "n": "Speed of deals",
+              "g": 0
+            }
+          ],
+          "dx": -4,
+          "dy": 24,
+          "mara": "Our data stays ours. The alarm answers to us.",
+          "mood": "happy"
+        }
+      ],
+      "icon": "M3 12a5 5 0 1 0 10 0a5 5 0 1 0 -10 0M11 12a5 5 0 1 0 10 0a5 5 0 1 0 -10 0"
+    }
+  ]
+}

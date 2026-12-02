@@ -1,0 +1,59 @@
+/* how-to-play.html and insights.html */
+.doc{padding:28px 32px;max-width:760px;margin:0 auto}
+.doc h1{font-family:var(--head);font-weight:600;font-size:30px;margin:0 0 10px}
+.doc h3{font-family:var(--head);font-weight:600;font-size:18px;margin:22px 0 6px}
+.doc p,.doc li{font-size:15px;line-height:1.6}
+.doc ol{padding-left:22px}.doc li{margin:6px 0}
+.doc hr{border:0;border-top:1px solid rgba(255,255,255,.12);margin:28px 0}
+.doc strong{color:#fff}
+.doc .back{margin:20px 0 0}
+.btn{display:inline-flex;align-items:center;text-decoration:none}
+
+.insights{display:flex;flex-direction:column;gap:34px}
+.insights h2{font-size:24px;margin:0 0 12px}
+.insights h3{font-family:var(--head);font-weight:600;font-size:17px;margin:0 0 6px}
+.insights p{margin:0 0 8px;font-size:15px;line-height:1.55}
+.insights sup{font-size:10.5px;margin-left:2px}
+.insights sup a{text-decoration:none}
+.hero{padding:28px 32px}
+.hero h1{font-size:30px;margin:0 0 12px;line-height:1.15}
+.hero .lede{font-size:17px}
+.hero .key{font-size:16px;color:var(--warn);font-weight:600;margin:14px 0}
+.cite{font-size:12.5px!important;color:var(--muted2)}
+.nums{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.num{padding:18px;display:flex;flex-direction:column;gap:6px}
+.num .v{font-size:30px;color:var(--accent);line-height:1.1}
+.num .l{font-size:13.5px;color:var(--text)}
+.drivers{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.drv{padding:18px}
+.ingame{font-size:13px!important;color:var(--muted2)}
+.ingame span{color:var(--warn);font-weight:600}
+.futmap{display:flex;gap:8px}
+.futmap .yax{writing-mode:vertical-rl;transform:rotate(180deg);font-size:12px;color:var(--muted2);text-align:center}
+.futmap > div:last-child{flex:1}
+.futmap .xax{font-size:12px;color:var(--muted2);text-align:center;margin-top:6px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:2px;border-radius:14px;overflow:hidden;border:1px solid rgba(255,255,255,.14)}
+.fut{padding:18px;background:color-mix(in srgb,var(--c) 14%,rgba(7,22,40,.85));min-height:170px;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+.fut p{font-size:14px}
+.badge{display:inline-block;font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;padding:2px 8px;border-radius:99px;border:1px solid rgba(255,255,255,.25);color:var(--muted2);margin-bottom:8px}
+.badge.ours{border-color:var(--bad);color:#ffb7a3}
+.wildbox{padding:22px 24px;border-color:rgba(239,68,68,.55);background:rgba(46,8,8,.7)}
+.five{list-style:none;counter-reset:f;padding:0;margin:0;display:flex;flex-direction:column;gap:8px}
+.five li{counter-increment:f;padding:14px 16px 14px 52px;position:relative;display:flex;flex-direction:column;gap:4px;font-size:15px}
+.five li::before{content:counter(f);position:absolute;left:16px;top:14px;width:24px;height:24px;border-radius:50%;background:var(--accent);color:#04201d;font-weight:700;font-size:13px;display:flex;align-items:center;justify-content:center}
+.gloss{width:100%;border-collapse:separate;border-spacing:0;overflow:hidden}
+.gloss th,.gloss td{text-align:left;padding:10px 14px;border-bottom:1px solid rgba(255,255,255,.08);font-size:14px;vertical-align:top}
+.gloss th{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted2);font-weight:600}
+.gloss td:first-child{font-weight:600;font-size:15px}
+.gloss td:last-child{color:var(--muted2);font-size:13px}
+.refs{padding:24px 28px}
+.refs ol{padding-left:28px;margin:10px 0 18px}
+.refs li{font-size:13px;line-height:1.5;margin:6px 0;color:#cfe6e8;overflow-wrap:anywhere;scroll-margin-top:20px}
+.refs li:target{background:rgba(251,191,36,.14);border-radius:6px}
+@media (max-width:899px){
+  .nums{grid-template-columns:1fr 1fr}
+  .drivers{grid-template-columns:1fr}
+  .grid2{grid-template-columns:1fr}
+  .futmap .yax{display:none}
+  .doc,.hero,.refs{padding:20px}
+}

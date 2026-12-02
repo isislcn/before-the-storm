@@ -1,0 +1,51 @@
+{
+  "wildcards": [
+    {
+      "id": "habitability",
+      "title": "An atoll nation is losing its home. Half its people now live abroad.",
+      "body": "The disaster money still pays into wallets on the home island, so it can’t reach the families who moved.",
+      "term": "Habitability threshold · residence-based payouts",
+      "clip": "move",
+      "seconds": 25,
+      "trigger": "random: start of round 2 or round 3, once per game",
+      "paper_ref": [
+        38,
+        39,
+        40,
+        41,
+        42,
+        43,
+        44
+      ],
+      "options": [
+        {
+          "t": "Let the money follow people",
+          "d": "Payouts reach families wherever they move.",
+          "term": "Portable registries and mobility clauses",
+          "dx": 6,
+          "dy": 16,
+          "mara": "My sister in Auckland got the payment on her new phone. That’s how it should work.",
+          "mood": "happy"
+        },
+        {
+          "t": "Set up a moving fund with host countries",
+          "d": "Share the cost of resettling families with Fiji, Australia and New Zealand.",
+          "term": "Relocation fund and triangular burden-sharing",
+          "dx": 16,
+          "dy": 6,
+          "mara": "Families could move together, with homes ready when they arrived.",
+          "mood": "happy"
+        },
+        {
+          "t": "Wait and see",
+          "d": "Spend nothing now and hope the sea slows down.",
+          "term": "Inaction: the cost of having no plan",
+          "dx": -14,
+          "dy": -14,
+          "mara": "We waited. The well went salty first, then the school closed.",
+          "mood": "worried"
+        }
+      ]
+    }
+  ]
+}
