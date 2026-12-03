@@ -9,11 +9,11 @@ Claude Code: use these. Do not ask the owner.
 | 3D | `src/engine/hexworld.js`, style `glass` |
 | Players | v1: 1 human + 7 AI. v2: rooms via Firebase (prompt 10) |
 | Rounds | 3: 2026–30 (typhoon, Fiji), 2030–35 (flood, Maldives), 2035–40 (landslide, Fiji) |
-| Phase times | Climate News 0:08 · Deal window 1:30 · Decide 0:40 · Impact + debrief 0:40 ≈ 3 min per round; Skip button in single-player |
+| Phase times | Climate News 0:08 · Deal window 1:00 · Decide 0:40 · Impact + debrief 0:30 ≈ 2¼ min per round; Skip button in single-player |
 | Deals | In the deal window the player may take one AI offer per round; that AI is locked into its offer and its move counts 1× (not 0.25×) |
-| 3D background | No tour. Each round's disaster plays once for 8 s during Climate News, then the camera flies back to the flat world map and holds; a small typhoon spins over the western Pacific. The world view is framed so all 8 beams (with icon labels) sit between the side panels |
-| Wildcard display | Full-screen for 3 s, then a bar under the clip bar while the displacement clip (sea rising, boats leaving) plays behind it |
-| Wildcard | habitability, once, random at start of round 2 or 3, 0:20, default "Wait and see" on timeout |
+| 3D background | No tour. Each round's disaster plays once for 8 s during Climate News, then the camera flies back to the flat world map and holds; two small typhoons spin on the world map (western Pacific, east of the Caribbean). The world view is framed so all 8 beams (with icon labels) sit between the side panels |
+| Wildcard display | Full-screen for 4 s, then a thin bar under the clip bar; the camera then flies to Tuvalu: 3 s of sea rise, then boats leaving |
+| Wildcard | habitability, once, in round 2 or 3 (seeded): interrupts the deal window 15 s in (or as Decide starts if the deal window was cut short); deal timer pauses and resumes; 0:20; default "Wait and see" on timeout |
 | Map | x = shared money, y = islands' control, start (46, 44), move ×2, clamp 6–94 |
 | Futures | tr Cooperative Resilience · tl Fragmented Patchwork · br Managed Dependency · bl Retrenchment & Exposure |
 | Narrator | Mara, fisher on Kadavu, Fiji; 3 moods |

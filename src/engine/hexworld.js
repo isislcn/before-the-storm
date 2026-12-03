@@ -499,11 +499,11 @@ var HexWorld = (function () {
       status: [[0, 'Heavy rain and a king tide push the water inland', 'Coastal and pluvial flooding'], [0.45, 'Water fills homes up to the windows', 'Flood damage to housing'], [0.72, 'The alarm rang: cash reached families before the water went down', 'Parametric flood payout']] },
     { id: 'landslide', site: 'fiji', label: 'Landslide', where: 'Fiji · Pacific Islands', dur: 8, cam: { dist: 13, pitch: 40, yaw: -40 }, fx: 5, rad: 3.2,
       status: [[0, 'Weeks of rain soak the hillside', 'Extreme rainfall'], [0.35, 'The hill gives way onto the road and the homes below', 'Rainfall-triggered landslide'], [0.72, 'The alarm stayed silent, but homes on the slope were still destroyed', 'Basis risk: the rainfall index missed the local damage']] },
-    { id: 'move', site: 'tuvalu', label: 'Displacement', where: 'Tuvalu → Fiji · New Zealand · Australia', dur: 9, cam: { dist: 32, pitch: 48, yaw: -8, ox: -6, oz: 7 }, fx: 4, rad: 3.4,
-      status: [[0, 'Families leave an island that is losing ground', 'Climate-related displacement'], [0.5, 'The cash still goes to wallets back home', 'Residence-based payout registries'], [0.75, 'Money has to follow people to their new homes', 'Portable registries and mobility clauses']] }
+    { id: 'move', site: 'tuvalu', label: 'Displacement', where: 'Tuvalu → Fiji · New Zealand · Australia', dur: 12, cam: { dist: 32, pitch: 48, yaw: -8, ox: -6, oz: 3.4 }, fx: 4, rad: 3.4,
+      status: [[0, 'The sea rises over the atoll', 'Sea-level rise'], [0.25, 'Families leave an island that is losing ground', 'Climate-related displacement'], [0.6, 'The cash still goes to wallets back home', 'Residence-based payout registries'], [0.8, 'Money has to follow people to their new homes', 'Portable registries and mobility clauses']] }
   ];
   var FLY = 3.2, HOLD = 3;
-  var MINI = { lon: 140, lat: 14, scale: 2.4 }; // mini typhoon in the western Pacific on the world view
+  var MINI = [{ lon: 140, lat: 14, scale: 2.4, ph: 0 }, { lon: -52, lat: 17, scale: 1.9, ph: 2.1 }, { lon: 88, lat: 15, scale: 1.6, ph: 4.2 }]; // mini typhoons on the world view: western Pacific, east of the Caribbean, Bay of Bengal
   function siteCam(c) { var s = SITES[c.site]; var w = ll2w(s.lon, s.lat); return { x: w[0] + (c.cam.ox || 0), z: w[1] + (c.cam.oz || 0), dist: c.cam.dist, pitch: c.cam.pitch, yaw: c.cam.yaw }; }
   function camLerp(a, b, t) { t = ease(t); return { x: lerp(a.x, b.x, t), z: lerp(a.z, b.z, t), dist: Math.exp(lerp(Math.log(a.dist), Math.log(b.dist), t)), pitch: lerp(a.pitch, b.pitch, t), yaw: lerp(a.yaw, b.yaw, t) }; }
   function timeline(sel) {
@@ -555,7 +555,7 @@ var HexWorld = (function () {
           if (S.flashes) { var fl = hash(Math.floor(t * 7), 5); st.flash = fl > 0.93 ? (fl - 0.93) * 12 * st.wind : 0; }
         } else if (c.fx === 2) { st.amt = ease(u / 0.7); }
         else if (c.fx === 3) { st.rise = 0.02 + 0.19 * ease(u / 0.75); st.amt = 1; }
-        else if (c.fx === 4) { st.boats = u; st.amt = 1; st.rise = 0.04 + 0.2 * ease(u / 0.8); }
+        else if (c.fx === 4) { st.rise = 0.02 + 0.24 * ease(u / 0.25); st.boats = Math.max(0, (u - 0.25) / 0.75); st.amt = 1; } // 3 s of sea rise, then the boats
         else if (c.fx === 5) { st.amt = ease((u - 0.3) / 0.4); st.rain = ease(u / 0.15) * (1 - 0.7 * ease((u - 0.65) / 0.3)); st.rainAt = [s.x, 0, s.z]; }
       }
       return st;
@@ -623,9 +623,12 @@ var HexWorld = (function () {
       }
       var miniA = opts.miniStorm && !st.fx ? clamp((c.dist - 50) / 50, 0, 1) : 0;
       if (miniA > 0.01) {
-        var mp = ll2w(MINI.lon + 6 * Math.sin(t * 0.05), MINI.lat + 2 * Math.cos(t * 0.04));
-        set(gl, PF, 'uMode', 1); set(gl, PF, 'uSpin', -1.6); set(gl, PF, 'uScale', MINI.scale); set(gl, PF, 'uPos', [mp[0], 0.5, mp[1]]); set(gl, PF, 'uUseTint', 1); set(gl, PF, 'uTint', S.storm);
-        gl.blendFunc(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA); set(gl, PF, 'uA', miniA * 2.2); bind(gl, PF, B.storm); gl.drawArrays(gl.TRIANGLES, 0, B.storm.n);
+        set(gl, PF, 'uMode', 1); set(gl, PF, 'uSpin', -1.6); set(gl, PF, 'uUseTint', 1); set(gl, PF, 'uTint', S.storm);
+        gl.blendFunc(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA); set(gl, PF, 'uA', miniA * 2.2); bind(gl, PF, B.storm);
+        MINI.forEach(function (ms) {
+          var mp = ll2w(ms.lon + 6 * Math.sin(t * 0.05 + ms.ph), ms.lat + 2 * Math.cos(t * 0.04 + ms.ph));
+          set(gl, PF, 'uScale', ms.scale); set(gl, PF, 'uPos', [mp[0], 0.5, mp[1]]); gl.drawArrays(gl.TRIANGLES, 0, B.storm.n);
+        });
         set(gl, PF, 'uMode', 0); set(gl, PF, 'uUseTint', 0);
       }
       unbind(gl, PF);

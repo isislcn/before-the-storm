@@ -35,7 +35,7 @@ Dark ocean, translucent low-poly hex land, glowing light beams on the player gro
 
 - Full-screen WebGL canvas behind everything.
 - Header row (top 18 px): logo card · round pills · timer card · "How to play" · "Insights · the real research behind it".
-- Phase strip under the round pills: 4 pills (Climate News 0:08 · Deal window 1:30 · Decide 0:40 · Impact + debrief 0:40), current one amber.
+- Phase strip under the round pills: 4 pills (Climate News 0:08 · Deal window 1:00 · Decide 0:40 · Impact + debrief 0:30), current one amber.
 - Left column (24 px, 296 px wide): **You play** card (role, goal, 2 personal meters, Change role) and **AI players** list.
 - Right column (296 px): **Where is 2040 heading?** future map, **World meters**, **Island gap**.
 - Bottom centre: clip strip (REC CLIP badge, place, metaphor line, real-world term, clip buttons) and decision tray (round title, 3 decision cards, Lock-in button).

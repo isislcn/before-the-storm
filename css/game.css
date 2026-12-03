@@ -1,5 +1,12 @@
 /* Game screen layout (1440×900 target) */
-.game{--side:20px;--col:248px;--cl:calc(var(--side) + var(--col) + 20px);height:100vh;overflow:hidden;position:relative}
+/* Desktop: a grid. Left column sits above the decision tray; the tray spans under it; the right column runs full height. */
+.game{--side:20px;--col:248px;--gap:20px;--cl:calc(var(--side) + var(--col) + var(--gap));height:100vh;overflow:hidden;position:relative;box-sizing:border-box;
+  display:grid;grid-template-columns:var(--col) minmax(0,1fr) var(--col);grid-template-rows:auto auto minmax(0,1fr) auto;column-gap:var(--gap);row-gap:8px;padding:62px var(--side) 24px}
+#phase{grid-column:2;grid-row:1}
+#clip{grid-column:2;grid-row:2}
+#left{grid-column:1;grid-row:1 / 4}
+#right{grid-column:3;grid-row:1 / 5}
+#dock{grid-column:1 / 3;grid-row:4}
 #world{position:fixed;inset:0;width:100%;height:100%;display:block}
 .vignette{position:fixed;inset:0;pointer-events:none;background:radial-gradient(ellipse at 50% 46%,rgba(6,16,32,0) 52%,rgba(3,8,18,.7) 100%)}
 [hidden]{display:none!important}
@@ -25,16 +32,16 @@
 .timer.noskip{padding-right:14px}
 
 /* phase strip */
-.phase{position:absolute;top:62px;left:var(--cl);right:var(--cl);height:32px;display:flex;align-items:center;gap:4px;padding:0 4px;z-index:4;border-radius:11px}
+.phase{position:relative;height:32px;display:flex;align-items:center;gap:4px;padding:0 4px;z-index:4;border-radius:11px}
 .phase .p{flex:1;display:flex;align-items:center;justify-content:center;gap:6px;height:24px;border-radius:7px;font-size:11.5px;font-weight:600;white-space:nowrap;color:var(--muted2);min-width:0;overflow:hidden}
 .phase .p small{font-weight:500;opacity:.8;font-size:11.5px}
 .phase .p.done{background:rgba(94,234,212,.14);color:var(--accent)}
 .phase .p.on{background:var(--warn);color:#2a1a02}
 
 /* side columns */
-.col{position:absolute;top:62px;width:var(--col);display:flex;flex-direction:column;gap:10px;max-height:calc(100vh - 118px);overflow-y:auto;scrollbar-width:thin;z-index:3}
-.col.left{left:var(--side)}
-.col.right{right:var(--side)}
+.col{position:relative;min-height:0;display:flex;flex-direction:column;gap:10px;overflow-y:auto;scrollbar-width:thin;z-index:3}
+.col.left > .ai{flex:1 1 auto}
+.col.right > .meters{flex:1 1 auto}
 .icon{flex:none;border-radius:12px;display:flex;align-items:center;justify-content:center;border:1px solid}
 
 .me{padding:12px;display:flex;flex-direction:column;gap:8px}
@@ -107,9 +114,9 @@
 .gaps .range i{position:absolute;top:2px;height:10px;border-radius:3px;background:rgba(239,111,76,.4);border-left:2px solid #ef6f4c;border-right:2px solid #ef6f4c;transition:left 1.2s ease,width 1.2s ease}
 
 /* bottom centre */
-.dock{position:absolute;left:var(--cl);right:var(--cl);bottom:16px;display:flex;flex-direction:column;gap:10px;z-index:3;pointer-events:none}
+.dock{position:relative;display:flex;flex-direction:column;justify-content:flex-end;gap:10px;z-index:3;pointer-events:none}
 .dock > *{pointer-events:auto}
-.clip{position:absolute;top:100px;left:var(--cl);right:var(--cl);display:flex;align-items:center;gap:10px;padding:6px 6px 6px 12px;z-index:4;border-radius:11px}
+.clip{position:relative;display:flex;align-items:center;gap:10px;padding:6px 6px 6px 12px;z-index:4;border-radius:11px}
 .clip .txt{display:flex;flex-direction:column;gap:0;min-width:0;flex:1;line-height:1.3}
 .clip .lab{font-size:11.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .clip .st{font-size:13px;font-weight:600;color:var(--warn)}
@@ -195,24 +202,21 @@
 .wild .opts .d{font-size:12.5px;line-height:1.4;color:#ffd2c2}
 .wild .opts .r{font-size:11px;color:#ffb7a3}
 
-/* wildcard minimised to a bar under the clip bar */
+/* wildcard minimised to a thin bar under the clip bar */
 #wildcard.mini .wild-veil,#wildcard.mini .wild-frame{display:none}
 #wildcard.mini .wild-stripe{height:4px}
-#wildcard.mini .wild{left:var(--cl);right:var(--cl);top:156px;width:auto;max-width:none;max-height:none;border-radius:12px;animation:none;box-shadow:0 0 0 3px rgba(239,68,68,.25),0 12px 30px rgba(0,0,0,.5);transition:top .3s}
-#wildcard.mini .band{height:16px}
-#wildcard.mini .band span{font-size:9.5px;padding:0 8px}
-#wildcard.mini .in{padding:8px 10px;gap:12px;align-items:center}
-#wildcard.mini .ring{width:56px;height:56px}
-#wildcard.mini .ring svg{width:56px;height:56px}
-#wildcard.mini .ring .v{font-size:16px}
-#wildcard.mini .ring small,#wildcard.mini .vote,#wildcard.mini .bd,#wildcard.mini .opts .d{display:none}
-#wildcard.mini h2{font-size:15px;line-height:1.25}
-#wildcard.mini .main{gap:6px}
-#wildcard.mini .wterm{font-size:11px}
-#wildcard.mini .opts{margin-top:0;gap:6px}
-#wildcard.mini .opts button{padding:7px 9px;gap:2px;border-radius:9px}
-#wildcard.mini .opts .t{font-size:12.5px}
-#wildcard.mini .opts .r{font-size:10.5px}
+#wildcard.mini .wild{left:var(--cl);right:var(--cl);top:156px;width:auto;max-width:none;max-height:none;border-radius:11px;border-width:1px;animation:none;box-shadow:0 0 0 2px rgba(239,68,68,.25),0 10px 24px rgba(0,0,0,.45)}
+#wildcard.mini .band{height:5px}
+#wildcard.mini .band span,#wildcard.mini .vote,#wildcard.mini .ring small,#wildcard.mini .bd,#wildcard.mini .wterm,#wildcard.mini .opts .d,#wildcard.mini .opts .r{display:none}
+#wildcard.mini .in{padding:5px 8px;gap:10px;align-items:center}
+#wildcard.mini .ring,#wildcard.mini .ring svg{width:38px;height:38px}
+#wildcard.mini .ring .v{font-size:12px}
+#wildcard.mini .main{flex-direction:row;align-items:center;gap:10px}
+#wildcard.mini h2{font-size:12.5px;line-height:1.25;flex:0 1 230px}
+#wildcard.mini .opts{flex:1;margin-top:0;gap:6px}
+#wildcard.mini .opts button{padding:6px 8px;border-radius:8px;justify-content:center;min-height:36px}
+#wildcard.mini .opts .t{font-size:12px;line-height:1.2}
+@media (max-width:1150px){#wildcard.mini h2{display:none}}
 
 /* 2040 debrief */
 .end{position:absolute;left:var(--cl);right:var(--cl);top:102px;max-height:calc(100vh - 118px);overflow-y:auto;padding:16px 20px;display:flex;flex-direction:column;gap:8px;border-top-width:4px;animation:bts-in .5s ease-out;z-index:4}
@@ -235,7 +239,7 @@
 .end .acts{display:flex;gap:8px;margin-top:4px;flex-wrap:wrap}
 .end .acts a{display:flex;align-items:center;text-decoration:none}
 
-.game .foot{position:absolute;bottom:6px;left:var(--side);width:var(--col);padding:0;font-size:10px;line-height:1.3;text-align:left;z-index:2}
+.game .foot{position:absolute;bottom:5px;left:var(--side);right:calc(var(--side) + var(--col) + var(--gap));padding:0;font-size:10px;line-height:1.3;text-align:center;z-index:2}
 .fatal{position:absolute;top:140px;left:50%;transform:translateX(-50%);width:min(560px,calc(100vw - 32px));padding:20px;z-index:30}
 
 @keyframes bts-pulse{0%,100%{opacity:1}50%{opacity:.55}}
@@ -256,7 +260,7 @@
   .navlink{padding:0 14px}
 }
 @media (max-width:1299px){
-  .game{--side:14px;--col:228px;--cl:calc(var(--side) + var(--col) + 16px)}
+  .game{--side:14px;--col:228px;--gap:16px}
   .top{left:14px;right:14px;gap:6px}
   .rounds span{padding:6px 8px;font-size:11.5px}
   .phase .p small{display:none}
@@ -275,9 +279,23 @@
   .wild .opts{grid-template-columns:1fr}
 }
 @media (max-height:800px) and (min-width:900px){
+  .game{padding-top:58px;row-gap:6px}
+  .me{gap:6px;padding:10px 12px}
+  .me p,.ai .hd span:last-child{display:none}
+  .me .ident .icon{width:32px!important;height:32px!important}
+  .ai{padding:8px}
+  .ai button.r{padding:1px 6px}
+  .ai .n,.ai .s{line-height:1.2}
+  .ai{gap:0}
+  .ai .r .icon{width:24px!important;height:24px!important}
+  .map{padding:9px 12px;gap:5px}
+  .map .sq{height:118px}
+  .map .shift{padding:5px 8px}
+  .meters{padding:9px 12px;gap:5px}
+  .gaps{gap:3px}
   .card .d{display:none}
   .gained{max-height:150px}
-  .dock{bottom:12px;gap:8px}
+  .dock{gap:8px}
   .tray{padding:12px;gap:8px}
   .mara{padding:12px 14px}
   .mara .face svg{width:72px;height:72px}
@@ -285,6 +303,8 @@
 
 /* Stacked layout under 900 px: canvas on top (40vh), panels below, no side columns */
 @media (max-width:899px){
+  .game{padding:0 10px 10px}
+  #phase,#clip,#left,#right,#dock{grid-column:auto;grid-row:auto}
   .game{height:auto;overflow:visible;display:flex;flex-direction:column;gap:10px;padding:0 10px 10px}
   .game > *,.dock > *{position:static!important;left:auto!important;right:auto!important;width:auto!important;max-height:none!important;margin:0!important;transform:none!important}
   #world{order:2;height:40vh!important;border-radius:14px}

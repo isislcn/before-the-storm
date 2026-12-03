@@ -1,8 +1,9 @@
-// Wildcard emergency session: red frame, hazard stripes, 20 s ring, 3 options. Flashes 3 s, then becomes a bar. Focus is trapped.
+// Wildcard emergency session: red frame, hazard stripes, 20 s ring, 3 options. Flashes 4 s, then becomes a bar. Focus is trapped.
 import { esc, patch, termLine } from './dom.js';
 import { fmt } from '../timer.js';
 
-const CIRC = 314, FLASH_MS = 3000;
+const CIRC = 314;
+export const FLASH_MS = 4000;
 let trapped = null, miniT = 0;
 
 function trap(e) {
@@ -36,7 +37,7 @@ export function renderWildcard(el, C, visible) {
     `</div></div></section>`);
   if (fresh) {
     trapped = el.querySelector('.wild'); const b = el.querySelector('[data-act="wild"]'); if (b) b.focus();
-    // Flash full-screen for 3 s, then shrink to a bar under the clip bar so the sea and the boats stay visible.
+    // Flash full-screen for 4 s, then shrink to a bar under the clip bar so the sea and the boats stay visible.
     el.classList.remove('mini'); clearTimeout(miniT); miniT = setTimeout(() => el.classList.add('mini'), FLASH_MS);
   }
 }

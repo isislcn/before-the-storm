@@ -34,7 +34,7 @@
   "picker": {
     "step": "Step 1 of 1 · then the game starts",
     "title": "Pick your role",
-    "intro": "AI plays the other seven. Three rounds, about 3 minutes each. Watch out for a surprise wildcard.",
+    "intro": "AI plays the other seven. Three rounds, under 2½ minutes each. Watch out for a surprise wildcard.",
     "play_as": "Play as {name} →",
     "kinds": {
       "island": "Island nation",

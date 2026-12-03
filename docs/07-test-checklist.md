@@ -5,7 +5,7 @@ Run through this after prompt 08 and before every deploy.
 ## Game loop
 - [ ] Role picker shows 8 cards with icons, colours and goals; any role can be picked.
 - [ ] "Change role" mid-game asks to confirm, then restarts.
-- [ ] Phase strip highlights the current phase; timer counts down 0:08 → 1:30 → 0:40 → 0:40. One deal can be taken per round.
+- [ ] Phase strip highlights the current phase; timer counts down 0:08 → 1:00 → 0:40 → 0:30. One deal can be taken per round.
 - [ ] Skip ends a phase early. On Decide timeout, the highlighted card is locked in.
 - [ ] Lock-in plays the round's disaster clip; the map dot jumps clearly (≥ 15 % of width); trail shows S → 1 → 2 → 3.
 - [ ] Mara appears after picking and after the disaster, with the right mood.

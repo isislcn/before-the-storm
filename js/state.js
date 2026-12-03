@@ -174,11 +174,23 @@ export function whoGained(state, round = state.round) {
 /** Is the game over (all three rounds played)? */
 export function isLastRound(state) { return state.round >= C.rounds.length - 1; }
 
-/** Move to the next round (or the 2040 debrief). Wildcard fires at the start of its round. */
+/** Move to the next round (or the 2040 debrief). */
 export function nextRound(state, now) {
   let s = { ...closeMara(state), who: false, sel: null };
   if (isLastRound(s)) return { ...s, phase: 'debrief', phaseEndsAt: 0 };
-  s = { ...s, round: s.round + 1 };
-  if (s.round === s.wild.round && !s.wild.done) return startPhase(s, 'wildcard', now);
-  return startPhase(s, 'cartoon', now);
+  return startPhase({ ...s, round: s.round + 1 }, 'cartoon', now);
+}
+
+/** Is the wildcard due in this round (round 2 or 3, once per game)? It interrupts the deal window. */
+export function wildDue(state) { return state.round === state.wild.round && !state.wild.done; }
+
+/** Interrupt the current phase with the wildcard; remember where to resume and how much time was left. */
+export function startWildcard(state, resumePhase, leftMs, now) {
+  return { ...startPhase(state, 'wildcard', now), wildResume: { phase: resumePhase, left: Math.max(1000, leftMs) } };
+}
+
+/** After the vote: go back to the interrupted phase with the time it had left. */
+export function resumeAfterWildcard(state, now) {
+  const r = state.wildResume || { phase: 'deal', left: phaseSeconds('deal') * 1000 };
+  return { ...closeMara(state), phase: r.phase, phaseEndsAt: now + r.left, wildResume: null };
 }

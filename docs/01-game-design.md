@@ -9,12 +9,12 @@ How can South-South and triangular cooperation (SSTrC) help Small Island Develop
 | Phase | Time | What happens |
 |---|---|---|
 | Climate News | 0:08 | The round's disaster plays (typhoon → flood → landslide), then the camera returns to the flat map. One-line news (`rounds.json → news`). |
-| Deal window | 1:30 | Player reads AI offers in the AI list ("offering you a deal", "wants a pool with you"), reads their 3 decision cards. Can click an AI player to see its offer. The player may take **one** offer per round ("Take this deal"): that AI is locked into its offer and its move counts 1× instead of 0.25×. |
+| Deal window | 1:00 | Player reads AI offers in the AI list ("offering you a deal", "wants a pool with you"), reads their 3 decision cards. Can click an AI player to see its offer. The player may take **one** offer per round ("Take this deal"): that AI is locked into its offer and its move counts 1× instead of 0.25×. |
 | Decide | 0:40 | Player picks 1 of 3 decision cards and presses **Lock in my move**. If time runs out, the highlighted card is locked in. |
-| Impact + debrief | 0:40 | The future-map dot jumps. Mara reacts. World meters and island gap update. Short "who gained what" list. Then **Next round →**. |
-| **Round total** | **2:58** | |
+| Impact + debrief | 0:30 | The future-map dot jumps. Mara reacts. World meters and island gap update. Short "who gained what" list. Then **Next round →**. |
+| **Round total** | **2:18** | |
 
-Wildcard (once per game, random at the start of round 2 or 3): an **emergency session** interrupts with a **0:20** countdown. See below.
+Wildcard (once per game, during the deal window of round 2 or 3): an **emergency session** interrupts with a **0:20** countdown. See below.
 
 After round 3: **See 2040 →** opens the debrief with the final future, Mara in 2040, and a recap of the player's 3 moves.
 
@@ -99,7 +99,7 @@ She is a card in the centre of the map (520 px wide), with "Got it" to close. Sh
 
 ## The wildcard (habitability) — `content/wildcards.json`
 
-- Once per game, at random: start of round 2 or round 3 (50/50).
+- Once per game, in round 2 or round 3 (50/50, from the seed): it interrupts the deal window 15 s in (or as Decide starts if the deal window was cut short). The deal timer pauses and resumes after the vote.
 - Full-screen takeover: red pulsing frame, dark red veil, yellow-black hazard stripes, the card shakes once on entry.
 - Big headline, one line of context, real-world term.
 - **0:20** ring countdown. 3 choices; each moves the map dot by `2 * (dx, dy)` and opens Mara.

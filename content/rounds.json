@@ -2,9 +2,9 @@
   "_note": "ai = per-round drift [dx,dy] applied by the AI world. clip = the disaster shown in Climate News before the round. mara = [line if the round moved toward Cooperative Resilience, line otherwise].",
   "timing_seconds": {
     "cartoon": 8,
-    "deal": 90,
+    "deal": 60,
     "decide": 40,
-    "disaster_debrief": 40,
+    "disaster_debrief": 30,
     "wildcard": 20
   },
   "rounds": [
