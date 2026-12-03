@@ -1,5 +1,5 @@
 // Game state and pure update functions. No DOM. Every function returns a new state.
-import { aiPick } from './ai.js';
+import { aiPick, leanIndex } from './ai.js';
 
 let C = null; // content: { roles, rounds, timing, wildcard, outcomes }
 
@@ -30,7 +30,7 @@ export function createGame({ role, seed, wildRound }) {
   const st = C.outcomes.start;
   return {
     v: 1, seed, role, round: 0, phase: 'cartoon', phaseEndsAt: 0, pausedLeft: 0,
-    sel: null, picks: [], aiPicks: [], hist: [{ x: st.x, y: st.y, k: 'S' }],
+    sel: null, picks: [], aiPicks: [], deals: [], hist: [{ x: st.x, y: st.y, k: 'S' }],
     pool: { ais: false, tri: false }, poolBonus: 0,
     wild: { round: wr, done: false, choice: null },
     mara: { open: false, line: '', mood: 'neutral', tag: '' },
@@ -46,6 +46,15 @@ export function phaseSeconds(phase) {
 export function startPhase(state, phase, now) {
   return { ...state, phase, phaseEndsAt: now + phaseSeconds(phase) * 1000, pausedLeft: 0 };
 }
+
+/** Take one AI player's offer this round (one deal per round). */
+export function takeDeal(state, roleId) {
+  const deals = (state.deals || []).slice();
+  if (deals[state.round] != null || roleId === state.role) return state;
+  deals[state.round] = roleId;
+  return { ...state, deals };
+}
+export const dealOf = (state, round = state.round) => (state.deals || [])[round] ?? null;
 
 /** Highlight a card (not locked yet). */
 export function selectCard(state, idx) { return { ...state, sel: idx }; }
@@ -68,7 +77,8 @@ export function applyAiPicks(state, rng) {
   const pos = last(state);
   C.roles.forEach(r => {
     if (r.id === state.role) return;
-    const i = aiPick(r, pos, rng);
+    let i = aiPick(r, pos, rng);
+    if (dealOf(state) === r.id) i = leanIndex(r); // a deal locks the AI into the offer it made
     picks[r.id] = i;
     pool = poolFrom(pool, r.dec[i].term);
   });
@@ -76,13 +86,14 @@ export function applyAiPicks(state, rng) {
   return withPool({ ...state, aiPicks }, pool);
 }
 
-/** Move the world: 2× player move + round drift + 0.25× each AI move. */
+/** Move the world: 2× player move + round drift + 0.25× each AI move (1× for the AI you made a deal with). */
 export function applyRoundDrift(state) {
   const R = roleById(state.role), rd = C.rounds[state.round], m = C.outcomes.move_multiplier;
   const d = R.dec[state.picks[state.round] ?? 0];
   let ax = 0, ay = 0;
   const ai = state.aiPicks[state.round] || {};
-  Object.keys(ai).forEach(id => { const x = roleById(id).dec[ai[id]]; ax += x.dx; ay += x.dy; });
+  const deal = dealOf(state);
+  Object.keys(ai).forEach(id => { const x = roleById(id).dec[ai[id]], wgt = id === deal ? 4 : 1; ax += wgt * x.dx; ay += wgt * x.dy; });
   const p = last(state);
   const np = { x: clamp(p.x + m * d.dx + rd.ai[0] + 0.25 * ax), y: clamp(p.y + m * d.dy + rd.ai[1] + 0.25 * ay), k: String(state.round + 1) };
   return withPool({ ...state, hist: state.hist.concat([np]) }, poolFrom(state.pool, d.term));

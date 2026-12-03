@@ -13,12 +13,11 @@
   },
   "round_pill": "Round {n} · {years}",
   "debrief_pill": "2040 debrief",
-  "round_len": "This round ≈ 4¾ min",
   "phases": {
-    "cartoon": "News cartoon",
+    "cartoon": "Climate News",
     "deal": "Deal window",
     "decide": "Decide",
-    "disaster": "Disaster + debrief",
+    "disaster": "Impact + debrief",
     "wildcard": "Wildcard",
     "debrief": "Debrief"
   },
@@ -35,7 +34,7 @@
   "picker": {
     "step": "Step 1 of 1 · then the game starts",
     "title": "Pick your role",
-    "intro": "AI plays the other seven. Three rounds, under 5 minutes each. Watch out for a surprise wildcard.",
+    "intro": "AI plays the other seven. Three rounds, about 3 minutes each. Watch out for a surprise wildcard.",
     "play_as": "Play as {name} →",
     "kinds": {
       "island": "Island nation",
@@ -55,7 +54,12 @@
     "locked": "AI · locked in",
     "picked": "AI · picked",
     "offer_kicker": "{name} is likely to…",
-    "close": "Close"
+    "close": "Close",
+    "take": "Take this deal",
+    "taken": "Deal taken ✓",
+    "one_deal": "You already took a deal this round.",
+    "deal_status": "AI · deal with you",
+    "deal_hint": "Its move counts in full on the map this round."
   },
   "map": {
     "title": "Where is 2040 heading?",
@@ -98,8 +102,6 @@
     "gap": "Gap"
   },
   "clip": {
-    "badge": "REC CLIP",
-    "term": "Real-world term:",
     "group": "Play a clip",
     "overview": {
       "id": "overview",
@@ -109,14 +111,13 @@
       "term": ""
     }
   },
-  "term_prefix": "Real-world term:",
   "tray": {
     "title": "Round {n} · {years} · your move as {name}",
-    "news": "News: {news}",
-    "deal_note": "Deal window: read the AI offers on the left. Pick a card when you’re ready.",
+    "news": "Climate News: {news}",
+    "deal_note": "Deal window: click an AI player to see its offer. You can take one deal per round.",
     "decide_note": "Decide: pick one card, then lock it in.",
-    "locked_note": "Locked in. Watch the disaster and how Mara fares.",
-    "lock": "Lock in & play the disaster",
+    "locked_note": "Locked in. See how it landed, and how Mara fares.",
+    "lock": "Lock in my move",
     "next": "Next round →",
     "see2040": "See 2040 →"
   },
@@ -130,7 +131,8 @@
     "cost": "cost",
     "nothing": "Nothing new this round",
     "ai_title": "What the AI players did",
-    "ai_row": "{name} → {t}"
+    "ai_row": "{name} → {t}",
+    "deal": "your deal"
   },
   "mara": {
     "name": "Mara, a fisher on Kadavu, Fiji",
@@ -147,9 +149,10 @@
       "pick": "After your move",
       "typhoon": "After the typhoon",
       "drought": "After the drought",
-      "sea": "After the rising sea",
+      "sea": "After the flood",
       "wild": "Wildcard · after your vote",
-      "end": "2040"
+      "end": "2040",
+      "landslide": "After the landslide"
     }
   },
   "wild": {
@@ -169,7 +172,8 @@
     "five": "Five moves that hold up in every future",
     "five_sub": "From the paper. ✓ = you made this move.",
     "again": "Play again",
-    "insights": "Insights · the real research behind it"
+    "insights": "Insights · the real research behind it",
+    "deal": "Deal"
   },
   "howto": {
     "back": "Back to the game"
@@ -188,7 +192,7 @@
     "glossary": "Glossary",
     "glossary_sub": "Big words are the story; small words are the real-world term.",
     "metaphor": "Metaphor",
-    "term": "Real-world term",
+    "term": "Professional term",
     "refs": "References",
     "refs_sub": "All 44 notes from the paper, numbered as in the paper.",
     "cite": "Cite the paper",

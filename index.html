@@ -18,8 +18,10 @@
 <body class="game">
 <canvas id="world" role="img"></canvas>
 <div class="vignette" aria-hidden="true"></div>
+<div class="beams" id="beams" aria-hidden="true"></div>
 <header class="top" id="header"></header>
 <div class="phase panel" id="phase" hidden></div>
+<section class="panel clip" id="clip" hidden></section>
 <aside class="col left" id="left" hidden>
   <section class="panel me" id="rolePanel"></section>
   <section class="panel ai" id="aiList"></section>
@@ -28,9 +30,8 @@
   <section class="panel map" id="futureMap"></section>
   <section class="panel meters" id="meters"></section>
 </aside>
+<section class="mara" id="mara" aria-live="polite" hidden></section>
 <div class="dock" id="dock">
-  <section class="mara" id="mara" aria-live="polite" hidden></section>
-  <section class="panel clip" id="clip" hidden></section>
   <section class="panel tray" id="tray" hidden></section>
 </div>
 <section class="panel picker" id="picker" hidden></section>

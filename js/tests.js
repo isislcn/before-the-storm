@@ -69,6 +69,19 @@ export function playSkipGame(C, role, seed, pickFn = () => 0, wildOpt = 2) {
   s = G.applyPick(s, 0); s = G.applyRoundDrift(s);
   ok(s.poolBonus >= 15, 'an AIS pool pick adds the pool bonus');
 
+  // Deals: one per round, the partner plays its offer and counts in full
+  let dg = G.createGame({ role: 'pac', seed: 21 });
+  dg = G.takeDeal(dg, 'sth'); const dg2 = G.takeDeal(dg, 'nth');
+  ok(G.dealOf(dg2) === 'sth', 'only one deal per round (a second deal is ignored)');
+  const sth = C.roles.find(r => r.id === 'sth');
+  dg = G.applyAiPicks(G.applyPick(dg, 0), G.rngFor(21, 0));
+  ok(dg.aiPicks[0].sth === leanIndex(sth), 'the deal partner plays the offer it made');
+  const noDeal = G.applyRoundDrift(G.applyAiPicks(G.applyPick(G.createGame({ role: 'pac', seed: 21 }), 0), G.rngFor(21, 0)));
+  const withDeal = G.applyRoundDrift(dg);
+  const off = sth.dec[leanIndex(sth)];
+  const want = G.clamp(noDeal.hist[1].x - 0.25 * sth.dec[noDeal.aiPicks[0].sth].dx + off.dx);
+  ok(Math.abs(withDeal.hist[1].x - want) < 1e-9, 'the deal partner\'s move counts 1× instead of 0.25×');
+
   // Seeded full games
   const q1 = G.outcome(playSkipGame(C, 'pac', 42)), q2 = G.outcome(playSkipGame(C, 'pac', 42));
   ok(q1 === q2, `seed 42 (Pacific, Skip-only) always ends in the same quadrant: ${q1} · ${C.outcomes.outcomes[q1].name}`);

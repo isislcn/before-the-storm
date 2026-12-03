@@ -1,9 +1,9 @@
-// Wildcard emergency session: red frame, hazard stripes, 25 s ring, 3 options. Focus is trapped.
+// Wildcard emergency session: red frame, hazard stripes, 20 s ring, 3 options. Flashes 3 s, then becomes a bar. Focus is trapped.
 import { esc, patch, termLine } from './dom.js';
 import { fmt } from '../timer.js';
 
-const CIRC = 314;
-let trapped = null;
+const CIRC = 314, FLASH_MS = 3000;
+let trapped = null, miniT = 0;
 
 function trap(e) {
   if (!trapped) return;
@@ -20,7 +20,7 @@ document.addEventListener('keydown', trap, true);
 export function renderWildcard(el, C, visible) {
   const ui = C.ui.wild, w = C.wildcard;
   el.hidden = !visible;
-  if (!visible) { el._html = null; el.innerHTML = ''; trapped = null; return; }
+  if (!visible) { el._html = null; el.innerHTML = ''; trapped = null; clearTimeout(miniT); miniT = 0; el.classList.remove('mini'); return; }
   const fresh = patch(el, `<div class="wild-veil"></div><div class="wild-frame" aria-hidden="true"></div><div class="wild-stripe" aria-hidden="true"></div>` +
     `<section class="wild" role="alertdialog" aria-modal="true" aria-labelledby="wildH" aria-describedby="wildB">` +
     `<div class="band" aria-hidden="true"><span>${esc(ui.banner)}</span></div>` +
@@ -30,11 +30,15 @@ export function renderWildcard(el, C, visible) {
     `<div class="c"><span class="v" id="wildTime">${fmt(w.seconds)}</span><small>${esc(ui.to_decide)}</small></div></div>` +
     `<span class="vote">${esc(ui.vote)}</span></div>` +
     `<div class="main"><span class="sr-only">${esc(ui.banner)}</span><h2 id="wildH">${esc(w.title)}</h2>` +
-    `<div class="bd" id="wildB">${esc(w.body)} ${termLine(C.ui, w.term, '')}</div>` +
+    `<div class="bd" id="wildB">${esc(w.body)}</div>${termLine(w.term, 'wterm')}` +
     `<div class="opts">${w.options.map((o, i) => `<button type="button" data-act="wild" data-i="${i}" data-k="wild-${i}">` +
-      `<span class="t">${esc(o.t)}</span><span class="d">${esc(o.d)}</span><span class="r">${esc(C.ui.term_prefix)} ${esc(o.term)}</span></button>`).join('')}</div>` +
+      `<span class="t">${esc(o.t)}</span><span class="d">${esc(o.d)}</span><span class="r">${esc(o.term)}</span></button>`).join('')}</div>` +
     `</div></div></section>`);
-  if (fresh) { trapped = el.querySelector('.wild'); const b = el.querySelector('[data-act="wild"]'); if (b) b.focus(); }
+  if (fresh) {
+    trapped = el.querySelector('.wild'); const b = el.querySelector('[data-act="wild"]'); if (b) b.focus();
+    // Flash full-screen for 3 s, then shrink to a bar under the clip bar so the sea and the boats stay visible.
+    el.classList.remove('mini'); clearTimeout(miniT); miniT = setTimeout(() => el.classList.add('mini'), FLASH_MS);
+  }
 }
 
 export function setWildTime(left, total) {

@@ -1,9 +1,10 @@
 {
-  "_note": "8 player groups. dx/dy = move on the future map (x = shared money & cooperation, y = islands' control of data & rules), multiplied by 2 in play. mara/mood = what Mara says after this pick.",
+  "_note": "8 player groups. dx/dy = move on the future map (x = shared money & cooperation, y = islands' control of data & rules), multiplied by 2 in play. mara/mood = what Mara says after this pick. short = label on the 3D light beam.",
   "roles": [
     {
       "id": "pac",
       "name": "Pacific Islands",
+      "short": "Pacific",
       "who": "Fiji · Tuvalu · Kiribati",
       "color": "#4fd1c5",
       "kind": "island",
@@ -87,6 +88,7 @@
     {
       "id": "car",
       "name": "Caribbean Islands",
+      "short": "Caribbean",
       "who": "Jamaica · Dominica · Barbados",
       "color": "#f6ad55",
       "kind": "island",
@@ -165,6 +167,7 @@
     {
       "id": "ind",
       "name": "Indian Ocean & AIS Islands",
+      "short": "Indian Ocean",
       "who": "Maldives · Seychelles · Comoros · Cabo Verde",
       "color": "#63b3ed",
       "kind": "island",
@@ -248,6 +251,7 @@
     {
       "id": "sth",
       "name": "Southern Partners",
+      "short": "Southern Partners",
       "who": "China · India · Gulf states",
       "color": "#f687b3",
       "kind": "funder",
@@ -326,6 +330,7 @@
     {
       "id": "nth",
       "name": "Northern Donors & Hosts",
+      "short": "Northern Donors",
       "who": "EU · Portugal · Australia",
       "color": "#b794f4",
       "kind": "funder",
@@ -404,6 +409,7 @@
     {
       "id": "mdb",
       "name": "Development Banks",
+      "short": "Dev. Banks",
       "who": "World Bank · IDB · AfDB",
       "color": "#68d391",
       "kind": "funder",
@@ -482,6 +488,7 @@
     {
       "id": "risk",
       "name": "Risk Market",
+      "short": "Risk Market",
       "who": "Reinsurers · InsurTech firms",
       "color": "#fc8181",
       "kind": "market",
@@ -560,6 +567,7 @@
     {
       "id": "un",
       "name": "UNOSSC · The Broker",
+      "short": "UNOSSC",
       "who": "UN Office for South-South Cooperation",
       "color": "#faf089",
       "kind": "broker",

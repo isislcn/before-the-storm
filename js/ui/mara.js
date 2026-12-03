@@ -23,7 +23,7 @@ export function renderMara(el, C, state, visible) {
   const ui = C.ui.mara, m = state.mara;
   el.hidden = !visible;
   if (!visible) { el._html = null; return; }
-  const changed = patch(el, `<div class="face">${face(m.mood)}<span>${esc(ui.moods[m.mood] || ui.moods.neutral)}</span></div>` +
+  const changed = patch(el, `<div class="face">${face(m.mood, 76)}<span>${esc(ui.moods[m.mood] || ui.moods.neutral)}</span></div>` +
     `<div class="body"><span class="tag">${esc(m.tag)}</span><span class="h nm">${esc(ui.name)}</span>` +
     `<p>“${esc(m.line)}”</p><div class="act"><button type="button" data-act="mara-close" data-k="mara">${esc(ui.got_it)}</button></div></div>`);
   if (changed) { el.style.animation = 'none'; void el.offsetWidth; el.style.animation = ''; }

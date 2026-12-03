@@ -398,20 +398,24 @@ var HexWorld = (function () {
   var VS_MAIN = [
     'attribute vec3 aP;attribute vec3 aN;attribute vec3 aC;attribute vec4 aM;',
     'uniform mat4 uVP;uniform float uT,uWind,uFxType,uFxAmt,uDmg;uniform vec3 uFxC;',
-    'varying vec3 vN,vC,vW;varying vec4 vM;',
-    'void main(){vec3 p=aP;float k=aM.y;float d=length(p.xz-uFxC.xy);float near=smoothstep(uFxC.z*1.4,uFxC.z*0.3,d);',
+    'varying vec3 vN,vC,vW;varying vec4 vM;varying float vS;',
+    'void main(){vec3 p=aP;float k=aM.y;vS=0.0;float d=length(p.xz-uFxC.xy);float near=smoothstep(uFxC.z*1.4,uFxC.z*0.3,d);',
     ' if(uFxType>0.5&&uFxType<1.5&&uDmg>0.0){float dm=uDmg*near;',
  '  if(k>2.5&&k<4.5&&aM.z>50.0){float by=aM.z-100.0;float rel=p.y-by;float th=dm*1.4;vec2 dir=normalize(vec2(1.0,0.55));p.xz+=dir*sin(th)*rel;p.y=by+cos(th)*rel+0.01;}',
  '  if(k>5.5&&k<6.5&&aM.z>50.0){p+=vec3(0.55*dm,0.45*sin(3.1416*min(dm,1.0))-0.16*dm,0.3*dm);}}',
  ' if(k>2.5&&k<4.5){float s=uWind*near*aM.w*(1.0-uDmg*step(50.0,aM.z));p.x+=(sin(uT*7.0+p.x*9.0+p.z*5.0)*0.025+0.05)*s;p.z+=cos(uT*6.0+p.z*8.0)*0.02*s;}',
     ' if(k>6.5&&k<7.5&&uFxType>1.5&&uFxType<2.5){p.y-=aM.w*aM.z*0.7*uFxAmt*near;}',
+    ' if(uFxType>4.5&&uFxType<5.5&&k>1.5&&k<6.5){vec2 q=p.xz-uFxC.xy;vec2 dir=normalize(vec2(0.75,0.66));vec2 pr=vec2(-dir.y,dir.x);float al=dot(q,dir),ac=dot(q,pr);',
+    '  float w=smoothstep(1.6,0.7,abs(ac+0.3*sin(al*2.0)))*smoothstep(-1.2,-0.4,al)*smoothstep(3.6,2.4,al);float a=uFxAmt*w;vS=a;',
+    '  float j=0.65+0.35*sin(aP.x*7.0+aP.z*5.0);p.xz+=dir*a*1.7*j;p.y-=a*max(p.y-0.04,0.0)*0.9;if(k>2.5)p.xz+=dir*a*0.8*max(p.y,0.0);}',
     ' vW=p;vN=aN;vC=aC;vM=aM;gl_Position=uVP*vec4(p,1.0);}'
   ].join('\n');
   var FS_MAIN = [
     '#ifdef GL_FRAGMENT_PRECISION_HIGH\nprecision highp float;\n#else\nprecision mediump float;\n#endif',
     'uniform vec3 uLight,uFog,uEye,uGlow,uDry,uFxC;uniform float uSeaGlow,uFogD,uAlpha,uGlowAmt,uFxType,uFxAmt,uFlash,uAmb,uT;',
-    'varying vec3 vN,vC,vW;varying vec4 vM;',
+    'varying vec3 vN,vC,vW;varying vec4 vM;varying float vS;',
     'void main(){vec3 n=normalize(vN);float l=max(dot(n,normalize(uLight)),0.0);vec3 c=vC;float k=vM.y;',
+    ' if(vS>0.0)c=mix(c,vec3(0.40,0.28,0.17)*(0.85+0.3*fract(sin(dot(vW.xz,vec2(12.9,78.2)))*43758.5)),clamp(vS*1.3,0.0,1.0)*0.95);',
     ' float d=length(vW.xz-uFxC.xy);float inR=smoothstep(uFxC.z,uFxC.z*0.45,d);',
     ' if(uFxType>1.5&&uFxType<2.5){float a=uFxAmt*inR;',
     '  if((k>0.5&&k<3.5)||(k>6.5&&k<7.5)){float g=dot(c,vec3(0.33));c=mix(c,uDry*(0.75+0.5*g),a*0.85);}',
@@ -485,18 +489,21 @@ var HexWorld = (function () {
   function mul(a, b) { var o = new Array(16); for (var c = 0; c < 4; c++) for (var r = 0; r < 4; r++) { var s = 0; for (var k = 0; k < 4; k++) s += a[k * 4 + r] * b[c * 4 + k]; o[c * 4 + r] = s; } return o; }
 
   /* ---------- recorded clips: keyframe tracks, not video ---------- */
-  var OVERVIEW = { x: 0, z: 9, dist: 146, pitch: 40, yaw: 0 };
+  var OVERVIEW = { x: 0, z: 9, dist: 220, pitch: 40, yaw: 0 }; // framed so all 8 beams sit between the side panels
   var CLIPS = [
     { id: 'typhoon', site: 'fiji', label: 'Typhoon', where: 'Fiji · Pacific Islands', dur: 9, cam: { dist: 15, pitch: 36, yaw: -28 }, fx: 1, rad: 4.2,
       status: [[0, 'A monster storm is heading for the islands', 'Category 5 tropical cyclone'], [0.38, 'Roofs torn off, trees flattened', 'Category 5 winds: above 250 km/h'], [0.58, 'The wind passes the alarm line', 'Parametric trigger crossed'], [0.76, 'The alarm rang: cash on phones in 72 hours', 'Pre-arranged payout from the regional risk pool']] },
     { id: 'drought', site: 'madagascar', label: 'Drought · harvest halved', where: 'Madagascar · Indian Ocean', dur: 8, cam: { dist: 13, pitch: 42, yaw: 22 }, fx: 2, rad: 3.4,
       status: [[0, 'The rains fail for a second season', 'Slow-onset drought'], [0.45, 'The lake shrinks and half the harvest is lost', 'Crop and water loss'], [0.7, 'The alarm stayed silent, but homes and fields were still wiped out', 'Basis risk: the rain index missed the real damage']] },
-    { id: 'sea', site: 'maldives', label: 'Rising sea · king tide', where: 'Maldives · Indian Ocean', dur: 8, cam: { dist: 12, pitch: 33, yaw: -12 }, fx: 3, rad: 3.4,
-      status: [[0, 'A king tide meets a higher sea', 'Sea-level rise plus extreme tide'], [0.45, 'Wells turn salty and homes are flooded', 'Saltwater intrusion'], [0.72, 'No umbrella covers a flood that never leaves: plan and save ahead', 'Slow-onset loss: pre-arranged finance, not insurance']] },
+    { id: 'sea', site: 'maldives', label: 'Flood', where: 'Maldives · Indian Ocean', dur: 8, cam: { dist: 12, pitch: 33, yaw: -12 }, fx: 3, rad: 3.4,
+      status: [[0, 'Heavy rain and a king tide push the water inland', 'Coastal and pluvial flooding'], [0.45, 'Water fills homes up to the windows', 'Flood damage to housing'], [0.72, 'The alarm rang: cash reached families before the water went down', 'Parametric flood payout']] },
+    { id: 'landslide', site: 'fiji', label: 'Landslide', where: 'Fiji · Pacific Islands', dur: 8, cam: { dist: 13, pitch: 40, yaw: -40 }, fx: 5, rad: 3.2,
+      status: [[0, 'Weeks of rain soak the hillside', 'Extreme rainfall'], [0.35, 'The hill gives way onto the road and the homes below', 'Rainfall-triggered landslide'], [0.72, 'The alarm stayed silent, but homes on the slope were still destroyed', 'Basis risk: the rainfall index missed the local damage']] },
     { id: 'move', site: 'tuvalu', label: 'Displacement', where: 'Tuvalu → Fiji · New Zealand · Australia', dur: 9, cam: { dist: 32, pitch: 48, yaw: -8, ox: -6, oz: 7 }, fx: 4, rad: 3.4,
       status: [[0, 'Families leave an island that is losing ground', 'Climate-related displacement'], [0.5, 'The cash still goes to wallets back home', 'Residence-based payout registries'], [0.75, 'Money has to follow people to their new homes', 'Portable registries and mobility clauses']] }
   ];
   var FLY = 3.2, HOLD = 3;
+  var MINI = { lon: 140, lat: 14, scale: 2.4 }; // mini typhoon in the western Pacific on the world view
   function siteCam(c) { var s = SITES[c.site]; var w = ll2w(s.lon, s.lat); return { x: w[0] + (c.cam.ox || 0), z: w[1] + (c.cam.oz || 0), dist: c.cam.dist, pitch: c.cam.pitch, yaw: c.cam.yaw }; }
   function camLerp(a, b, t) { t = ease(t); return { x: lerp(a.x, b.x, t), z: lerp(a.z, b.z, t), dist: Math.exp(lerp(Math.log(a.dist), Math.log(b.dist), t)), pitch: lerp(a.pitch, b.pitch, t), yaw: lerp(a.yaw, b.yaw, t) }; }
   function timeline(sel) {
@@ -517,7 +524,7 @@ var HexWorld = (function () {
     opts = opts || {};
     var S = STYLES[opts.style] || STYLES.glass;
     var gl = canvas.getContext('webgl', { antialias: true, alpha: false, premultipliedAlpha: false });
-    if (!gl) { if (opts.onStatus) opts.onStatus({ label: 'WebGL unavailable', where: '', status: '' }); return { destroy: function () {}, setClip: function () {}, renderAt: function () {}, pause: function () {}, resume: function () {}, timeline: function () { return { segs: [], len: 1 }; } }; }
+    if (!gl) { if (opts.onStatus) opts.onStatus({ label: 'WebGL unavailable', where: '', status: '' }); return { destroy: function () {}, setClip: function () {}, renderAt: function () {}, pause: function () {}, resume: function () {}, timeline: function () { return { segs: [], len: 1 }; }, spots: function () { return []; } }; }
     var PM = prog(gl, VS_MAIN, FS_MAIN), PW = prog(gl, VS_WATER, FS_WATER), PF = prog(gl, VS_FX, FS_FX);
     var world = buildWorld(S);
     var B = {
@@ -527,7 +534,7 @@ var HexWorld = (function () {
     };
     var trails = buildTrails(); B.trails = buf(gl, trails.mesh.d);
     var BOATMAX = 13 * 6000, boatBuf = buf(gl, new Float32Array(BOATMAX), true), boatN = 0;
-    var paused = !!opts.paused; var tl = timeline(opts.clip || 'tour'), t0 = performance.now(), raf = 0, lastKey = '', dead = false, speed = opts.speed || 1, clock = 0, last = performance.now();
+    var paused = !!opts.paused, lastVP = null, lastBeamA = 0; var tl = timeline(opts.clip || 'tour'), t0 = performance.now(), raf = 0, lastKey = '', dead = false, speed = opts.speed || 1, clock = 0, last = performance.now();
     function resize() {
       var dpr = Math.min(window.devicePixelRatio || 1, opts.maxDpr || 1.5), w = canvas.clientWidth || 800, h = canvas.clientHeight || 500;
       if (canvas.width !== Math.round(w * dpr) || canvas.height !== Math.round(h * dpr)) { canvas.width = Math.round(w * dpr); canvas.height = Math.round(h * dpr); }
@@ -547,8 +554,9 @@ var HexWorld = (function () {
           st.storm = [s.x + lerp(-6.5, 6.5, u), 0, s.z + lerp(-3.6, 3.0, u)];
           if (S.flashes) { var fl = hash(Math.floor(t * 7), 5); st.flash = fl > 0.93 ? (fl - 0.93) * 12 * st.wind : 0; }
         } else if (c.fx === 2) { st.amt = ease(u / 0.7); }
-        else if (c.fx === 3) { st.rise = 0.02 + 0.3 * ease(u / 0.75); st.amt = 1; }
-        else if (c.fx === 4) { st.boats = u; st.amt = 1; st.rise = 0.12; }
+        else if (c.fx === 3) { st.rise = 0.02 + 0.19 * ease(u / 0.75); st.amt = 1; }
+        else if (c.fx === 4) { st.boats = u; st.amt = 1; st.rise = 0.04 + 0.2 * ease(u / 0.8); }
+        else if (c.fx === 5) { st.amt = ease((u - 0.3) / 0.4); st.rain = ease(u / 0.15) * (1 - 0.7 * ease((u - 0.65) / 0.3)); st.rainAt = [s.x, 0, s.z]; }
       }
       return st;
     }
@@ -566,6 +574,7 @@ var HexWorld = (function () {
       var c = st.cam, P = c.pitch * D2R, Y = c.yaw * D2R;
       var tgt = [c.x, 0, c.z], eye = [c.x + c.dist * Math.cos(P) * Math.sin(Y), c.dist * Math.sin(P), c.z + c.dist * Math.cos(P) * Math.cos(Y)];
       var asp = canvas.width / canvas.height, vp = mul(persp(34 * D2R, asp, Math.max(0.05, c.dist * 0.02), c.dist * 6 + 60), look(eye, tgt, [0, 1, 0]));
+      lastVP = vp; lastBeamA = clamp((c.dist - 22) / 50, 0, 1);
       var fogD = S.fogK / Math.max(c.dist, 4);
       var fxc = st.fx ? [st.cx, st.cz, st.rad] : [9999, 9999, 1];
       gl.clearColor(S.bg[0], S.bg[1], S.bg[2], 1); gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
@@ -607,6 +616,18 @@ var HexWorld = (function () {
         bind(gl, PF, B.rain); gl.drawArrays(gl.LINES, 0, B.rain.n);
         set(gl, PF, 'uMode', 0); set(gl, PF, 'uUseTint', 0);
       }
+      if (st.rain > 0) {
+        set(gl, PF, 'uMode', 2); set(gl, PF, 'uScale', 1.2); set(gl, PF, 'uPos', st.rainAt); set(gl, PF, 'uUseTint', 1); set(gl, PF, 'uTint', [0.75, 0.85, 0.95]);
+        set(gl, PF, 'uA', st.rain * S.rainA * 1.2); gl.blendFunc(gl.SRC_ALPHA, gl.ONE); bind(gl, PF, B.rain); gl.drawArrays(gl.LINES, 0, B.rain.n);
+        set(gl, PF, 'uMode', 0); set(gl, PF, 'uUseTint', 0);
+      }
+      var miniA = opts.miniStorm && !st.fx ? clamp((c.dist - 50) / 50, 0, 1) : 0;
+      if (miniA > 0.01) {
+        var mp = ll2w(MINI.lon + 6 * Math.sin(t * 0.05), MINI.lat + 2 * Math.cos(t * 0.04));
+        set(gl, PF, 'uMode', 1); set(gl, PF, 'uSpin', -1.6); set(gl, PF, 'uScale', MINI.scale); set(gl, PF, 'uPos', [mp[0], 0.5, mp[1]]); set(gl, PF, 'uUseTint', 1); set(gl, PF, 'uTint', S.storm);
+        gl.blendFunc(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA); set(gl, PF, 'uA', miniA * 2.2); bind(gl, PF, B.storm); gl.drawArrays(gl.TRIANGLES, 0, B.storm.n);
+        set(gl, PF, 'uMode', 0); set(gl, PF, 'uUseTint', 0);
+      }
       unbind(gl, PF);
       gl.depthMask(true); gl.disable(gl.BLEND);
     }
@@ -629,8 +650,19 @@ var HexWorld = (function () {
     return {
       destroy: function () { dead = true; cancelAnimationFrame(raf); var ext = gl.getExtension('WEBGL_lose_context'); if (ext) ext.loseContext(); },
       setClip: function (id) { tl = timeline(id || 'tour'); clock = 0; lastKey = ''; },
-      renderAt: function (t) { draw(state(t), t); },
+      renderAt: function (t, animT) { draw(state(t), animT == null ? t : animT); },
       pause: function () { paused = true; if (raf) cancelAnimationFrame(raf); raf = 0; },
+      /* Screen position (CSS px) of each player beam at height h (default: its base) in the last drawn frame; a = beam opacity. */
+      spots: function (h) {
+        if (!lastVP) return [];
+        var W = canvas.clientWidth, H = canvas.clientHeight, m = lastVP;
+        return ROLE_SPOTS.map(function (sp) {
+          var w = ll2w(sp.lon, sp.lat), x = w[0], y = h || 0.3, z = w[1];
+          var cx = m[0] * x + m[4] * y + m[8] * z + m[12], cy = m[1] * x + m[5] * y + m[9] * z + m[13], cw = m[3] * x + m[7] * y + m[11] * z + m[15];
+          var on = cw > 0.01;
+          return { id: sp.id, x: on ? (cx / cw + 1) / 2 * W : -1, y: on ? (1 - cy / cw) / 2 * H : -1, a: on ? lastBeamA : 0 };
+        });
+      },
       resume: function () { if (dead || !paused) return; paused = false; last = performance.now(); frame(); },
       timeline: function () { return tl; }
     };

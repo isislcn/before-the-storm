@@ -18,13 +18,14 @@ import { renderMara } from './ui/mara.js';
 import { renderWildcard, setWildTime } from './ui/wildcard.js';
 import { renderDebrief } from './ui/debrief.js';
 import { renderPicker } from './ui/picker.js';
+import { renderBeams } from './ui/beams.js';
 
 const $ = id => document.getElementById(id);
 const params = new URLSearchParams(location.search);
 const urlSeed = /^\d+$/.test(params.get('seed') || '') ? Number(params.get('seed')) >>> 0 : null;
 const urlWild = { 2: 1, 3: 2 }[params.get('wild')];
 
-let C, S = null, world, timer, clipSt, aiOpen = null, momentT = 0, fallbackT = 0, lastSpoken = -1;
+let C, S = null, world, timer, clipSt, aiOpen = null, momentT = 0, lastSpoken = -1, lastSpots = [];
 let nextSeed = urlSeed ?? (Date.now() >>> 0);
 
 function set(s) { S = s; save(S); render(); }
@@ -33,6 +34,7 @@ function render() {
   const inGame = !!S, ph = S && S.phase;
   renderHeader($('header'), C, { pill: !S ? -1 : ph === 'debrief' ? 3 : S.round });
   renderPicker($('picker'), C, !S);
+  renderBeams($('beams'), C, lastSpots, S && S.role);
   ['phase', 'left', 'right'].forEach(id => { $(id).hidden = !inGame; });
   $('clip').hidden = $('tray').hidden = !inGame || ph === 'debrief';
   renderMara($('mara'), C, S || {}, inGame && S.mara.open && ph !== 'wildcard' && ph !== 'debrief');
@@ -51,13 +53,15 @@ function render() {
 
 /* ---------- phase side effects ---------- */
 function afterPhaseStart() {
-  clearTimeout(momentT); clearTimeout(fallbackT); momentT = 0;
+  clearTimeout(momentT); momentT = 0;
   const ph = S.phase, rd = C.rounds[S.round];
-  if (ph === 'cartoon') world.play('tour');
-  if (ph === 'disaster') { world.play(rd.clip); if (!S.who) fallbackT = setTimeout(revealMoment, 22000); }
-  if (ph === 'wildcard') world.play(C.wildcard.clip);
-  if (ph === 'debrief') { timer.stop(); world.play(/^b/.test(G.outcome(S)) ? 'move' : 'tour'); render(); return; }
-  if (ph === 'deal' || ph === 'decide') { /* keep the current clip */ }
+  // Climate News plays this round's disaster once (10 s); the rest of the round holds its last frame.
+  if (ph === 'cartoon') world.play(rd.clip, showPendingMara);
+  if (ph === 'deal') showPendingMara();
+  if ((ph === 'deal' || ph === 'decide' || ph === 'disaster') && world.current() === 'overview') world.show(rd.clip);
+  if (ph === 'disaster' && !S.who) momentT = setTimeout(revealMoment, reducedMotion() ? 300 : 1200);
+  if (ph === 'wildcard') world.play(C.wildcard.clip, null, { seconds: 12, hold: true }); // sea rising + boats, held behind the bar
+  if (ph === 'debrief') { timer.stop(); if (/^b/.test(G.outcome(S))) world.play('move'); else world.show('overview'); render(); return; }
   lastSpoken = -1;
   announce(fill(C.ui.timer.announce_phase, { phase: C.ui.phases[ph], time: fmt(G.phaseSeconds(ph)) }));
   timer.run(S.phaseEndsAt);
@@ -99,9 +103,16 @@ function pickRole(id) {
   const R = C.roles.find(r => r.id === id);
   let s = G.createGame({ role: id, seed: nextSeed, wildRound: urlWild });
   nextSeed = Date.now() >>> 0;
-  s = G.openMara(s, fill(C.ui.mara.intro, { name: R.name }), 'neutral', C.ui.mara.tags.intro);
+  s = { ...s, maraNext: { line: fill(C.ui.mara.intro, { name: R.name }), mood: 'neutral', tag: C.ui.mara.tags.intro } };
   aiOpen = null;
   enter('cartoon', s);
+  refocus();
+}
+/** Mara waits until the Climate News clip has finished, so she never covers the disaster. */
+function showPendingMara() {
+  if (!S || !S.maraNext) return;
+  const m = S.maraNext;
+  set(G.openMara({ ...S, maraNext: null }, m.line, m.mood, m.tag));
   refocus('#mara button');
 }
 function choose(i) {
@@ -120,7 +131,7 @@ function lockIn(i) {
   enter('disaster', s);
 }
 function revealMoment() {
-  clearTimeout(momentT); clearTimeout(fallbackT);
+  clearTimeout(momentT); momentT = 0;
   if (!S || S.phase !== 'disaster' || S.who) return;
   const rd = C.rounds[S.round], up = G.movedUp(S);
   set(G.openMara({ ...S, who: true }, rd.mara[up ? 0 : 1], up ? 'happy' : 'worried', C.ui.mara.tags[rd.clip]));
@@ -137,9 +148,9 @@ function wildChoose(i) {
   timer.stop();
   const o = C.wildcard.options[i];
   let s = G.applyWildcard(S, i);
-  s = G.openMara(s, o.mara, o.mood, C.ui.mara.tags.wild);
+  s = { ...s, maraNext: { line: o.mara, mood: o.mood, tag: C.ui.mara.tags.wild } };
   enter('cartoon', s);
-  refocus('#mara button');
+  refocus();
 }
 function skip() { if (S && S.phase !== 'debrief') { timer.stop(); onEnd(); } }
 function changeRole() {
@@ -147,8 +158,8 @@ function changeRole() {
   toPicker();
 }
 function toPicker() {
-  timer.stop(); clearTimeout(momentT); clearTimeout(fallbackT);
-  S = null; save(null); aiOpen = null; world.play('tour'); render();
+  timer.stop(); clearTimeout(momentT); momentT = 0;
+  S = null; save(null); aiOpen = null; world.show('overview'); render();
   const b = document.querySelector('.rolecard'); if (b) b.focus();
 }
 
@@ -156,11 +167,6 @@ function onStatus(st) {
   clipSt = st;
   if (!S || S.phase === 'debrief') return;
   renderClipStrip($('clip'), C, clipSt, world.current());
-  if (S.phase !== 'disaster' || S.who || momentT) return;
-  const rd = C.rounds[S.round], clip = window.HexWorld.CLIPS.find(c => c.id === rd.clip);
-  const lastLine = clip && clip.status[clip.status.length - 1][1];
-  // After the payout / basis-risk moment, let it sink in, then show Mara and "who gained what".
-  if (st.id === rd.clip && st.status === lastLine) momentT = setTimeout(revealMoment, reducedMotion() ? 800 : 2600);
 }
 
 function bind() {
@@ -176,6 +182,7 @@ function bind() {
     else if (a === 'mara-close') closeMaraNow();
     else if (a === 'change-role') changeRole();
     else if (a === 'again') toPicker();
+    else if (a === 'deal') { if (S && S.phase === 'deal') { set(G.takeDeal(S, b.dataset.id)); refocus(); } }
     else if (a === 'ai') { aiOpen = aiOpen === b.dataset.id ? null : b.dataset.id; render(); }
     else if (a === 'clip') { world.play(b.dataset.id); renderClipStrip($('clip'), C, clipSt, world.current()); }
   });
@@ -197,7 +204,7 @@ async function boot() {
   $('world').setAttribute('aria-label', C.ui.canvas_aria);
   $('foot').innerHTML = inline(C.ui.footer);
   clipSt = C.ui.clip.overview;
-  world = createWorld($('world'), { onStatus, overview: C.ui.clip.overview });
+  world = createWorld($('world'), { onStatus, overview: C.ui.clip.overview, onSpots: sp => { lastSpots = sp; renderBeams($('beams'), C, sp, S && S.role); } });
   timer = createTimer({ onTick, onEnd });
   bind();
   const saved = load();

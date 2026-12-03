@@ -35,7 +35,7 @@ Dark ocean, translucent low-poly hex land, glowing light beams on the player gro
 
 - Full-screen WebGL canvas behind everything.
 - Header row (top 18 px): logo card · round pills · timer card · "How to play" · "Insights · the real research behind it".
-- Phase strip under the round pills: "This round ≈ 4¾ min" then 4 pills (News cartoon 0:15 · Deal window 2:00 · Decide 0:45 · Disaster + debrief 1:45), current one amber.
+- Phase strip under the round pills: 4 pills (Climate News 0:08 · Deal window 1:30 · Decide 0:40 · Impact + debrief 0:40), current one amber.
 - Left column (24 px, 296 px wide): **You play** card (role, goal, 2 personal meters, Change role) and **AI players** list.
 - Right column (296 px): **Where is 2040 heading?** future map, **World meters**, **Island gap**.
 - Bottom centre: clip strip (REC CLIP badge, place, metaphor line, real-world term, clip buttons) and decision tray (round title, 3 decision cards, Lock-in button).
@@ -50,18 +50,18 @@ const world = HexWorld.create(canvas, {
   maxDpr: 1.5,
   onStatus: s => {}        // {id,label,where,status,term} — status is the metaphor, term the real-world term
 });
-world.setClip('typhoon');  // 'tour' | 'typhoon' | 'drought' | 'sea' | 'move'
+world.setClip('typhoon');  // 'tour' | 'typhoon' | 'drought' | 'sea' (Flood) | 'landslide' | 'move'
 world.destroy();
 ```
 
 - Flat (not globe) hex map of the world, centred on the Indian/Pacific Ocean, with fictional close-up islands at real places (Fiji, Madagascar, Maldives, Tuvalu).
 - Light beams mark the 8 player groups (tall, wide, pulsing).
-- Clips (each a few KB of keyframes): typhoon with heavy rain, roofs blown off and trees collapsing; drought with crops wilting and a lake drying; rising sea over an atoll; displacement with boats full of people.
+- Clips (each a few KB of keyframes): typhoon with heavy rain, roofs blown off and trees collapsing; drought with crops wilting and a lake drying; flood over an atoll (water to mid-house); landslide on a Fiji hillside; displacement with boats full of people.
 - `onStatus` fires when a clip's caption changes: use `status` as the big line and `term` as the small "Real-world term" line in the clip strip.
 
 ## Motion
 
 - Map dot moves with a 600 ms ease; trail draws in.
 - Mara card fades/slides up 200 ms.
-- Wildcard: red frame pulse 0.9 s, hazard stripes scroll, card shakes twice on entry, countdown ring empties over 25 s.
+- Wildcard: red frame pulse 0.9 s, hazard stripes scroll, card shakes twice on entry, countdown ring empties over 20 s.
 - `prefers-reduced-motion`: no shake, no stripe scroll, no camera fly (cut instead).

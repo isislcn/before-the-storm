@@ -5,13 +5,13 @@ Run through this after prompt 08 and before every deploy.
 ## Game loop
 - [ ] Role picker shows 8 cards with icons, colours and goals; any role can be picked.
 - [ ] "Change role" mid-game asks to confirm, then restarts.
-- [ ] Phase strip highlights the current phase; timer counts down 0:15 → 2:00 → 0:45 → 1:45.
+- [ ] Phase strip highlights the current phase; timer counts down 0:08 → 1:30 → 0:40 → 0:40. One deal can be taken per round.
 - [ ] Skip ends a phase early. On Decide timeout, the highlighted card is locked in.
 - [ ] Lock-in plays the round's disaster clip; the map dot jumps clearly (≥ 15 % of width); trail shows S → 1 → 2 → 3.
 - [ ] Mara appears after picking and after the disaster, with the right mood.
 - [ ] World meters and island gap update; all meters say "/ 100".
 - [ ] "Who gained what" lists islands / funders / market, plus each AI pick.
-- [ ] Wildcard appears exactly once, in round 2 or 3: red frame, stripes, 0:25 ring, 3 choices. Timeout = "Wait and see".
+- [ ] Wildcard appears exactly once, in round 2 or 3: red frame, stripes, 0:20 ring, 3 choices. Timeout = "Wait and see".
 - [ ] After round 3, "See 2040 →" shows the right future for the dot's quadrant.
 - [ ] Play again works without reloading. Refresh mid-game resumes.
 - [ ] `?seed=42` gives the same AI picks and wildcard round every time.

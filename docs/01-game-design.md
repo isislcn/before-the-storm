@@ -8,13 +8,13 @@ How can South-South and triangular cooperation (SSTrC) help Small Island Develop
 
 | Phase | Time | What happens |
 |---|---|---|
-| News cartoon | 0:15 | Camera tour of the world, one-line news for the round (`rounds.json → news`). |
-| Deal window | 2:00 | Player reads AI offers in the AI list ("offering you a deal", "wants a pool with you"), reads their 3 decision cards. Can click an AI player to see its offer. |
-| Decide | 0:45 | Player picks 1 of 3 decision cards and presses **Lock in & play the disaster**. If time runs out, the highlighted card is locked in. |
-| Disaster + debrief | 1:45 | Round disaster clip plays (typhoon → drought → rising sea). The future-map dot jumps. Mara reacts. World meters and island gap update. Short "who gained what" list. Then **Next round →**. |
-| **Round total** | **4:45** | |
+| Climate News | 0:08 | The round's disaster plays (typhoon → flood → landslide), then the camera returns to the flat map. One-line news (`rounds.json → news`). |
+| Deal window | 1:30 | Player reads AI offers in the AI list ("offering you a deal", "wants a pool with you"), reads their 3 decision cards. Can click an AI player to see its offer. The player may take **one** offer per round ("Take this deal"): that AI is locked into its offer and its move counts 1× instead of 0.25×. |
+| Decide | 0:40 | Player picks 1 of 3 decision cards and presses **Lock in my move**. If time runs out, the highlighted card is locked in. |
+| Impact + debrief | 0:40 | The future-map dot jumps. Mara reacts. World meters and island gap update. Short "who gained what" list. Then **Next round →**. |
+| **Round total** | **2:58** | |
 
-Wildcard (once per game, random at the start of round 2 or 3): an **emergency session** interrupts with a **0:25** countdown. See below.
+Wildcard (once per game, random at the start of round 2 or 3): an **emergency session** interrupts with a **0:20** countdown. See below.
 
 After round 3: **See 2040 →** opens the debrief with the final future, Mara in 2040, and a recap of the player's 3 moves.
 
@@ -102,7 +102,7 @@ She is a card in the centre of the map (520 px wide), with "Got it" to close. Sh
 - Once per game, at random: start of round 2 or round 3 (50/50).
 - Full-screen takeover: red pulsing frame, dark red veil, yellow-black hazard stripes, the card shakes once on entry.
 - Big headline, one line of context, real-world term.
-- **0:25** ring countdown. 3 choices; each moves the map dot by `2 * (dx, dy)` and opens Mara.
+- **0:20** ring countdown. 3 choices; each moves the map dot by `2 * (dx, dy)` and opens Mara.
 - If time runs out: "Wait and see" is applied automatically.
 - The camera plays the `move` clip (boats with people leaving Tuvalu for Fiji, New Zealand, Australia) behind the alert.
 

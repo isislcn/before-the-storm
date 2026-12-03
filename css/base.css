@@ -28,8 +28,7 @@ button{font-family:inherit;color:inherit}
 .h{font-family:var(--head);font-weight:600}
 .kicker{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted2)}
 .muted{color:var(--muted2)}
-.term{font-size:11.5px;color:var(--muted2)}
-.term b{color:#e6f4f7;font-weight:400}
+.term{font-size:11.5px;color:#a9cdd4}
 
 .btn{border:0;border-radius:10px;padding:0 18px;height:44px;font-size:14px;font-weight:700;cursor:pointer;background:var(--warn);color:#2a1a02;white-space:nowrap}
 .btn:disabled{opacity:.4;cursor:not-allowed}
@@ -42,13 +41,16 @@ button{font-family:inherit;color:inherit}
 .chip{font-size:12px;padding:5px 10px;border-radius:99px;border:1px solid rgba(110,231,220,.25);color:var(--muted2)}
 
 /* Header (all pages) */
-.top{position:absolute;top:18px;left:24px;right:24px;height:58px;display:flex;align-items:center;justify-content:space-between;gap:16px;z-index:5}
-.logo{display:flex;align-items:center;gap:12px;padding:8px 18px 8px 12px;height:58px;text-decoration:none;color:var(--text)}
-.logo .t{font-family:var(--head);font-weight:600;font-size:19px;line-height:1.1}
-.logo .s{font-size:12px;color:var(--muted2)}
-.logo span{display:block;white-space:nowrap}
-.toplinks{display:flex;align-items:center;gap:8px}
-.navlink{white-space:nowrap;display:flex;flex-direction:column;justify-content:center;height:58px;padding:0 16px;text-decoration:none;color:#e6f4f7;font-weight:600;font-size:13px}
+.top{position:absolute;top:14px;left:24px;right:24px;height:40px;display:flex;align-items:center;justify-content:space-between;gap:12px;z-index:5}
+.logo{display:flex;align-items:center;gap:9px;padding:0 14px 0 10px;height:40px;text-decoration:none;color:var(--text);border-radius:11px}
+.logo svg{width:22px;height:22px}
+.logo > span{display:flex;align-items:baseline;gap:8px}
+.logo .t{font-family:var(--head);font-weight:600;font-size:15px;line-height:1}
+.logo .s{font-size:11px;color:var(--muted2)}
+.logo span{white-space:nowrap}
+.toplinks{display:flex;align-items:center;gap:6px}
+.navlink{white-space:nowrap;display:flex;align-items:baseline;gap:6px;height:40px;line-height:40px;padding:0 14px;text-decoration:none;color:#e6f4f7;font-weight:600;font-size:12.5px;border-radius:11px}
+.navlink:hover{border-color:rgba(110,231,220,.45)}
 .navlink .a{color:var(--accent)}
 .navlink .b{font-size:11px;color:var(--muted2);font-weight:400}
 
@@ -59,13 +61,13 @@ button{font-family:inherit;color:inherit}
 .page{min-height:100vh;position:relative}
 .page .bgcanvas{position:fixed;inset:0;width:100%;height:100%;display:block;z-index:0}
 .page .vignette{position:fixed;inset:0;pointer-events:none;background:radial-gradient(ellipse at 50% 46%,rgba(6,16,32,.35) 40%,rgba(3,8,18,.85) 100%);z-index:1}
-.page main{position:relative;z-index:2;max-width:980px;margin:0 auto;padding:110px 24px 24px}
+.page main{position:relative;z-index:2;max-width:980px;margin:0 auto;padding:80px 24px 24px}
 .page .top{position:absolute}
 .page .foot{position:relative;z-index:2}
 
 @media (max-width:899px){
   .top{position:relative;top:auto;left:auto;right:auto;height:auto;flex-wrap:wrap;padding:12px;gap:8px}
-  .logo,.navlink{height:48px}
+  .logo,.navlink{height:40px}
   .page main{padding-top:12px}
 }
 @media (prefers-reduced-motion:reduce){

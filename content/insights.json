@@ -51,7 +51,7 @@
   "drivers": [
     {
       "name": "Climate hazard and losses",
-      "game": "The three disasters: typhoon, drought, rising sea",
+      "game": "The three disasters: typhoon, flood, landslide",
       "text": "Cyclones bring sudden shocks; atolls face slow, permanent threats. The direction is clear, the timing is not.",
       "refs": [
         1,

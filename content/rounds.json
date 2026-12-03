@@ -1,11 +1,11 @@
 {
-  "_note": "ai = per-round drift [dx,dy] applied by the AI world. mara = [line if the player's move pushed toward Cooperative Resilience, line otherwise].",
+  "_note": "ai = per-round drift [dx,dy] applied by the AI world. clip = the disaster shown in Climate News before the round. mara = [line if the round moved toward Cooperative Resilience, line otherwise].",
   "timing_seconds": {
-    "cartoon": 15,
-    "deal": 120,
-    "decide": 45,
-    "disaster_debrief": 105,
-    "wildcard": 25
+    "cartoon": 8,
+    "deal": 90,
+    "decide": 40,
+    "disaster_debrief": 40,
+    "wildcard": 20
   },
   "rounds": [
     {
@@ -32,15 +32,15 @@
     },
     {
       "years": "2030–35",
-      "clip": "drought",
-      "news": "Two dry seasons in a row. Debt costs keep rising.",
+      "clip": "sea",
+      "news": "Heavy rains and a king tide flood low-lying towns. Debt costs keep rising.",
       "ai": [
         -6,
         -8
       ],
       "mara": [
-        "Our own team saw the dry season coming. The payout came before the harvest failed.",
-        "The alarm stayed silent. The model said we were fine, but my cousin’s field was dust."
+        "Our own team saw the flood coming. The payout reached us before the water went down.",
+        "The alarm stayed silent. The model said the rain was normal, but our house was flooded to the windows."
       ],
       "ai_status": [
         "AI · offering you a deal",
@@ -54,15 +54,15 @@
     },
     {
       "years": "2035–40",
-      "clip": "sea",
-      "news": "King tides reach the capital islets. Families start to move.",
+      "clip": "landslide",
+      "news": "Weeks of rain loosen the hillsides. Families start to move.",
       "ai": [
         -4,
         -6
       ],
       "mara": [
-        "We planned the move together. Our payouts follow us, wherever we live.",
-        "The sea came into the well. Nobody had planned for a flood that never leaves."
+        "We had mapped the slope and moved the school in time. When the hill came down, the payout followed us.",
+        "The hill came down on the road to the school. Nobody had planned for it, and we waited months for help."
       ],
       "ai_status": [
         "AI · thinking…",

@@ -8,10 +8,14 @@ export function renderDebrief(el, C, state, visible) {
   if (!visible) { el._html = null; return; }
   const ui = C.ui.end, q = outcome(state), O = C.outcomes.outcomes[q], R = C.roles.find(r => r.id === state.role);
   const made = new Set(state.picks.map(i => R.dec[i].term));
-  const moves = state.picks.map((i, r) => `<li class="mv"><b>${esc(ui.round.replace('{n}', r + 1))}</b><span>${esc(R.dec[i].t)}<span class="term">${esc(C.ui.term_prefix)} <b>${esc(R.dec[i].term)}</b></span></span></li>`);
+  const dealLine = r => {
+    const id = (state.deals || [])[r], ap = state.aiPicks[r] || {}, role = C.roles.find(x => x.id === id);
+    return role && ap[id] != null ? `<span class="term">${esc(ui.deal)}: ${esc(role.name)} → ${esc(role.dec[ap[id]].t)}</span>` : '';
+  };
+  const moves = state.picks.map((i, r) => `<li class="mv"><b>${esc(ui.round.replace('{n}', r + 1))}</b><span>${esc(R.dec[i].t)}<span class="term">${esc(R.dec[i].term)}</span>${dealLine(r)}</span></li>`);
   if (state.wild.choice != null) {
     const o = C.wildcard.options[state.wild.choice];
-    moves.splice(state.wild.round, 0, `<li class="mv"><b style="color:#ffb7a3">${esc(ui.wild)}</b><span>${esc(o.t)}<span class="term">${esc(C.ui.term_prefix)} <b>${esc(o.term)}</b></span></span></li>`);
+    moves.splice(state.wild.round, 0, `<li class="mv"><b style="color:#ffb7a3">${esc(ui.wild)}</b><span>${esc(o.t)}<span class="term">${esc(o.term)}</span></span></li>`);
   }
   const five = C.insights.five_moves.map(m => {
     const on = (m.terms || []).some(t => made.has(t));
@@ -20,9 +24,9 @@ export function renderDebrief(el, C, state, visible) {
   const changed = patch(el, `<span class="kicker">${esc(ui.kicker)}</span>` +
     `<h2 class="h name" style="color:${O.color}">${esc(O.name)}</h2><p>${esc(O.text)}</p>` +
     `<span class="term">${esc(q === 'bl' ? ui.note_ours : ui.note_paper)}</span>` +
-    `<div class="mbox">${face(q === 'tr' || q === 'tl' ? 'happy' : 'worried', 64)}<div><span class="tag">${esc(ui.mara)}</span><q>${esc(O.mara)}</q></div></div>` +
-    `<h3>${esc(ui.moves)}</h3><ol>${moves.join('')}</ol>` +
-    `<h3>${esc(ui.five)}</h3><span class="term">${esc(ui.five_sub)}</span><ul class="five">${five}</ul>` +
+    `<div class="mbox">${face(q === 'tr' || q === 'tl' ? 'happy' : 'worried', 52)}<div><span class="tag">${esc(ui.mara)}</span><q>${esc(O.mara)}</q></div></div>` +
+    `<div class="cols"><div><h3>${esc(ui.moves)}</h3><ol>${moves.join('')}</ol></div>` +
+    `<div><h3>${esc(ui.five)}</h3><span class="term">${esc(ui.five_sub)}</span><ul class="five">${five}</ul></div></div>` +
     `<div class="acts"><button type="button" class="btn teal" data-act="again" data-k="again">${esc(ui.again)}</button>` +
     `<a class="btn2 lg" href="insights.html">${esc(ui.insights)}</a></div>`);
   el.style.borderTop = `4px solid ${O.color}`;

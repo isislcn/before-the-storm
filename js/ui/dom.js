@@ -36,4 +36,4 @@ export function patch(el, html) {
 }
 
 export const pills = fx => fx.map(f => `<span class="pill ${f.g ? 'g' : 'b'}">${esc(f.a)} ${esc(f.n)}</span>`).join('');
-export const termLine = (ui, t, cls = 'term') => `<span class="${cls}">${esc(ui.term_prefix)} <b>${esc(t)}</b></span>`;
+export const termLine = (t, cls = 'term') => `<span class="${cls}">${esc(t)}</span>`;
