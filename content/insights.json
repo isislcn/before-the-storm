@@ -632,7 +632,9 @@
   ],
   "key_message": "What separates a resilient 2040 from a fractured one is not the climate itself, but the choices SIDS and their partners make about cooperation and capacity.",
   "bridge": {
-    "title": "From six drivers to four futures",
+    "title": "How the scenarios are built",
+    "left": "Drivers",
+    "right": "Futures",
     "groups": [
       {
         "axis": "trend",

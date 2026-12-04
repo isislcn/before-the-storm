@@ -24,10 +24,10 @@ export function bridgeHTML(I, O, L) {
     return `<button type="button" class="q ${id}${f.avoid ? ' avoid' : ''}" data-go="${id}" style="--c:${o.color}"><small>${esc(f.n)}</small>${esc(o.name)}</button>`;
   };
   return `<section id="bridge" class="slide"><h2 class="h">${esc(B.title)}</h2>
-    <div class="bridge"><div class="groups">${groups}</div>
-      <div class="map">${axis('ylab', B.y)}
+    <div class="bridge"><div><h3 class="bsub">${esc(B.left)}</h3><div class="groups">${groups}</div></div>
+      <div><h3 class="bsub">${esc(B.right)}</h3><div class="map">${axis('ylab', B.y)}
         <div class="grid">${['tl', 'tr', 'bl', 'br'].map(quad).join('')}</div>
-        ${axis('xlab', B.x)}<p class="hint muted qhint">${esc(B.hint)}</p></div></div></section>`;
+        ${axis('xlab', B.x)}</div></div></div></section>`;
 }
 
 export function matrixHTML(I, O, L) {

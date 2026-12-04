@@ -53,9 +53,9 @@ function linkify(text, urls) {
     </div>
   </section>
 
-  ${driversHTML(I, L, sup)}
-
   ${bridgeHTML(I, O, L)}
+
+  ${driversHTML(I, L, sup)}
 
   ${scenariosHTML(I, O, L, sup)}
 
