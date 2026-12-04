@@ -15,7 +15,7 @@
       ],
       "dec": [
         {
-          "t": "Keep paying into the shared umbrella",
+          "t": "Keep paying into the joint regional insurance pool",
           "d": "Your Pacific pool pays out days after a storm, not months.",
           "term": "Regional risk-pool premium (PCRIC)",
           "fx": [
@@ -42,7 +42,7 @@
         },
         {
           "t": "Train your own data team",
-          "d": "Your own people measure the risks, so nobody else decides when the alarm rings.",
+          "d": "Your own people measure the risks, so nobody else decides when the insurance pays out.",
           "term": "SIDS-owned risk data and triggers",
           "fx": [
             {
@@ -63,7 +63,7 @@
         },
         {
           "t": "Take the cheap InsurTech deal",
-          "d": "Cover is cheap today, but the company owns the model behind your alarm.",
+          "d": "Cover is cheap today, but the company owns the model that decides your payout.",
           "term": "Proprietary parametric model",
           "fx": [
             {
@@ -171,14 +171,14 @@
       "who": "Maldives · Seychelles · Comoros · Cabo Verde",
       "color": "#63b3ed",
       "kind": "island",
-      "goal": "Get an umbrella of your own before the next big disaster.",
+      "goal": "Get a joint regional insurance pool of your own before the next big disaster.",
       "m": [
         "People protected",
         "Control of your data"
       ],
       "dec": [
         {
-          "t": "Start your own regional umbrella",
+          "t": "Start your own joint regional insurance pool",
           "d": "Ask the Caribbean and Pacific pools to help you design one.",
           "term": "AIS regional risk pool",
           "fx": [
@@ -200,7 +200,7 @@
           ],
           "dx": 12,
           "dy": 18,
-          "mara": "My cousin in Comoros says their islands finally have an umbrella too.",
+          "mara": "My cousin in Comoros says their islands finally have a regional insurance pool of their own too.",
           "mood": "happy"
         },
         {
@@ -262,7 +262,7 @@
       ],
       "dec": [
         {
-          "t": "Co-pay the islands’ umbrellas",
+          "t": "Co-pay premiums into the islands’ regional insurance pools",
           "d": "Help island countries afford their pool premiums.",
           "term": "South-South co-financing of premiums",
           "fx": [
@@ -279,7 +279,7 @@
           ],
           "dx": 22,
           "dy": 4,
-          "mara": "Somebody far away helped pay for our umbrella. Strange, but good.",
+          "mara": "Somebody far away helped pay into our regional insurance pool. Strange, but good.",
           "mood": "happy"
         },
         {
@@ -321,7 +321,7 @@
           ],
           "dx": 6,
           "dy": 22,
-          "mara": "Our own island maps now. The alarm listens to us.",
+          "mara": "Our own island maps now. The insurance pays on our numbers.",
           "mood": "happy"
         }
       ],
@@ -441,7 +441,7 @@
           "mood": "happy"
         },
         {
-          "t": "Put up starter money for a new umbrella",
+          "t": "Put up starter money for a new joint regional insurance pool",
           "d": "Fund the first year of an Indian Ocean pool.",
           "term": "Anchor capital for an AIS pool",
           "fx": [
@@ -458,7 +458,7 @@
           ],
           "dx": 20,
           "dy": 10,
-          "mara": "Islands that had nothing now have an umbrella.",
+          "mara": "Islands that had no cover now share a regional insurance pool.",
           "mood": "happy"
         },
         {
@@ -500,7 +500,7 @@
       "dec": [
         {
           "t": "Open your model so islands can check it",
-          "d": "Islands can see why the alarm did or didn’t ring.",
+          "d": "Islands can see why the insurance did or didn’t pay out.",
           "term": "Open methodology and local calibration",
           "fx": [
             {
@@ -516,7 +516,7 @@
           ],
           "dx": 4,
           "dy": 24,
-          "mara": "They showed us how the alarm works. Now we trust it.",
+          "mara": "They showed us how the payout rule works. Now we trust it.",
           "mood": "happy"
         },
         {
@@ -537,7 +537,7 @@
           ],
           "dx": 10,
           "dy": -24,
-          "mara": "The alarm didn’t ring. The house was still flooded. Nobody could explain it.",
+          "mara": "The insurance didn’t pay out. The house was still flooded. Nobody could explain it.",
           "mood": "worried"
         },
         {
@@ -637,7 +637,7 @@
           ],
           "dx": -4,
           "dy": 24,
-          "mara": "Our data stays ours. The alarm answers to us.",
+          "mara": "Our data stays ours. The payout rule answers to us.",
           "mood": "happy"
         }
       ],

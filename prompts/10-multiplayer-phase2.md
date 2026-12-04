@@ -7,7 +7,7 @@ Only run this once the single-player version is live and you're happy with it. Y
 Implement phase 2 from `docs/04-architecture.md`:
 
 - `js/net/room.js` adapter over Firebase Realtime Database (load the Firebase modular SDK from the official gstatic CDN; this is the one allowed exception to the no-CDN rule).
-- Lobby: "Create a room" → 4-letter code + share link `index.html?room=CODE`; joiners see the 8 roles with who has claimed them and claim one; host presses Start. Empty roles are AI.
+- Lobby: "Create a room" → 4-letter code + share link `play.html?room=CODE`; joiners see the 8 roles with who has claimed them and claim one; host presses Start. Empty roles are AI.
 - The host's browser runs `state.js` and writes the shared state; players write only their pick and wildcard vote. If the host leaves, the next player becomes host.
 - Timers come from the host's clock (`phaseEndsAt`), never local. No Skip for players; host has Skip.
 - Wildcard: everyone votes in 25 s; majority wins, ties → "Wait and see".

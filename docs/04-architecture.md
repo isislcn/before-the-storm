@@ -3,7 +3,7 @@
 ## Phase 1 (build now): one player + 7 AI, fully static
 
 ```
-index.html
+play.html   (game; index.html is the Insights landing page)
  ├─ <script src="src/engine/hexworld.js">        global HexWorld
  └─ <script type="module" src="js/main.js">
        ├─ loads content/*.json with fetch()
@@ -36,6 +36,6 @@ index.html
 - Same static site, plus a tiny realtime backend: **Firebase Realtime Database** (free tier, no server to run).
 - `js/net/room.js` adapter: `createRoom()`, `joinRoom(code)`, `claimRole(id)`, `submitPick()`, `onState(cb)`.
 - The host's browser is the referee: it runs `state.js` and writes the state; others write only their picks. AI fills any role nobody claims when the Decide timer ends.
-- Room link: `index.html?room=ABCD`. Lobby shows the 8 roles with who has claimed them.
+- Room link: `play.html?room=ABCD`. Lobby shows the 8 roles with who has claimed them.
 - Facilitator mode `?host=1`: big timer, Skip phase, force wildcard, show all picks.
 - Firebase config goes in `js/net/firebase-config.js` (public keys are fine for Firebase; lock the database with rules that only allow writes under `rooms/<code>`; rooms expire after 24 h).

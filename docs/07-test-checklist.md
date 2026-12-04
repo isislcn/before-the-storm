@@ -30,6 +30,6 @@ Run through this after prompt 08 and before every deploy.
 - [ ] Site < 1 MB excluding fonts; no console errors.
 
 ## Pages
-- [ ] how-to-play.html: 5 steps + about, readable in 1 minute.
-- [ ] insights.html: 4 futures, drivers, five moves, glossary, and all 44 references with working links.
+- [ ] how-to-play.html: 5 steps + about in two columns, no scroll at 1440×900 or 1280×720; no "How to play" link in its own header.
+- [ ] index.html (Insights landing; insights.html redirects here keeping #anchors): hero with paper intro, citation block and a translucent "Run the scenario simulation" button that opens play.html, all on one screen; no "Insights" link in its own header. Order is drivers → bridge → scenarios → wildcard → five moves → matrix. The six driver cards, the wildcard card and the five-moves table each fit one 1440×900 screen (drivers also fit 1280×720); clicking a bridge quadrant opens that scenario card. Each presentation section (paper box → five moves) fills at least one screen, so the next one never shows at the bottom; side ↑ ↓ Top buttons step through them. 4 scenario cards (← → arrows, tabs, arrow keys, swipe; #future-tr etc. opens that card; the 4th is marked "The scenario to avoid"), drivers, five moves, glossary, and all 44 references with working links.
 - [ ] Works on GitHub Pages URL (no absolute paths).

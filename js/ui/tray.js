@@ -1,6 +1,7 @@
 // Decision tray: round title, news/phase note, 3 decision cards (or "who gained what"), main button.
 import { esc, fill, patch, pills, termLine } from './dom.js';
-import { whoGained, isLastRound } from '../state.js';
+import { whoGained, isLastRound, dealOf } from '../state.js';
+import { dealOffers } from './aiList.js';
 
 function whoHtml(C, state) {
   const ui = C.ui.who, w = whoGained(state), picks = state.aiPicks[state.round] || {};
@@ -14,6 +15,19 @@ function whoHtml(C, state) {
   return `<div class="gained" aria-label="${esc(ui.title)}"><span class="kicker">${esc(ui.title)}</span>` +
     ['islands', 'funders', 'market'].map(row).join('') +
     `<details data-k="who-ai"><summary>${esc(ui.ai_title)}</summary><ul>${ai}</ul></details></div>`;
+}
+
+/** Deal window: the open offers as big buttons (or the deal you took). */
+function dealStrip(C, state) {
+  const ui = C.ui.tray, taken = dealOf(state);
+  if (taken != null) {
+    const r = C.roles.find(x => x.id === taken);
+    return `<div class="deals done"><span class="pill g">${esc(fill(ui.deal_taken, { name: r.name }))}</span><span class="muted">${esc(C.ui.ai.deal_hint)}</span></div>`;
+  }
+  const offers = dealOffers(C, state);
+  return `<div class="deals"><span class="lbl">${esc(ui.deal_lbl)}</span>` +
+    offers.map(r => `<button type="button" class="dchip" data-act="ai" data-id="${r.id}" data-k="dchip-${r.id}" style="--c:${r.color}">${esc(r.short || r.name)} →</button>`).join('') +
+    `<span class="muted">${esc(ui.deal_more)}</span></div>`;
 }
 
 export function renderTray(el, C, state) {
@@ -32,6 +46,6 @@ export function renderTray(el, C, state) {
         `<span class="rt">${esc(d.term)}</span><span class="fx">${pills(d.fx)}</span></button>`;
     }).join('') + `</div>`;
   const changed = patch(el, `<div class="hd"><div><div class="h">${esc(fill(ui.title, { n: state.round + 1, years: rd.years, name: R.name }))}</div>` +
-    `<div class="note">${esc(note)}</div></div>${btn}</div>${body}`);
+    (ph === 'deal' ? dealStrip(C, state) : `<div class="note">${esc(note)}</div>`) + `</div>${btn}</div>${body}`);
   if (changed && open) { const d = el.querySelector('details'); if (d) d.open = true; }
 }

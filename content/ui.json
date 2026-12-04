@@ -1,14 +1,12 @@
 {
   "_note": "Button labels and short UI strings. {name}-style placeholders are filled in by the code. *text* = italic, **text** = bold.",
   "title": "Before the Storm",
-  "subtitle": "A foresight game · toward 2040",
+  "subtitle": "A scenario simulation · Toward 2040",
   "footer": "Based on *Financing Resilience Toward 2040*, NYU Center for Global Affairs × UNOSSC, November 2026",
   "load_error": "The game content could not load. Open this folder through a web server (VS Code Live Server, or python3 -m http.server) rather than double-clicking the file.",
   "nav": {
     "howto": "How to play",
     "insights": "Insights",
-    "insights_sub": "the real research behind it",
-    "insights_full": "Insights · the real research behind it",
     "game": "Back to the game"
   },
   "round_pill": "Round {n} · {years}",
@@ -32,16 +30,23 @@
     "announce_phase": "{phase} has started. {time} left."
   },
   "picker": {
-    "step": "Step 1 of 1 · then the game starts",
     "title": "Pick your role",
-    "intro": "AI plays the other seven. Three rounds, under 2½ minutes each. Watch out for a surprise wildcard.",
     "play_as": "Play as {name} →",
     "kinds": {
       "island": "Island nation",
       "funder": "Funder",
       "market": "Private market",
       "broker": "Broker"
-    }
+    },
+    "kicker": "A foresight game · 2026 → 2040",
+    "headline": "Can disaster money reach islands before the storm?",
+    "context": [
+      "Small island developing states (SIDS) face some of the world’s highest disaster losses relative to the size of their economies: Hurricane Maria cost Dominica 226% of its GDP in 2017. Yet most disaster response is still financed after the event, through emergency borrowing, reallocated budgets and humanitarian appeals. Only about 1% of crisis finance is arranged in advance, international aid fell 23% in 2025, and most SIDS carry high debt.",
+      "Pre-arranged insurance and financing can reach governments and households within days, but only where the agreements, funding and data are already in place. Over three rounds, you and seven AI players decide how funds are shared, how far islands build their own data and expertise, and which of four futures emerges by 2040."
+    ],
+    "roles_line": "**8 players:** 3 island regions facing the storms · 3 funders holding the money · the Risk Market selling cover · UNOSSC, the broker connecting them.",
+    "mara_title": "Meet Mara",
+    "mara": "A fisher on Kadavu, Fiji. Whatever role you play, after each round she tells you how your choices landed on her boat, her roof and her phone."
   },
   "role": {
     "you_play": "You play",
@@ -59,7 +64,8 @@
     "taken": "Deal taken ✓",
     "one_deal": "You already took a deal this round.",
     "deal_status": "AI · deal with you",
-    "deal_hint": "Its move counts in full on the map this round."
+    "deal_hint": "Its move counts in full on the map this round.",
+    "offer_badge": "Deal offer"
   },
   "map": {
     "title": "Where is 2040 heading?",
@@ -119,7 +125,10 @@
     "locked_note": "Locked in. See how it landed, and how Mara fares.",
     "lock": "Lock in my move",
     "next": "Next round →",
-    "see2040": "See 2040 →"
+    "see2040": "See 2040 →",
+    "deal_lbl": "🤝 Deal offers:",
+    "deal_more": "Or click any AI player. One deal per round.",
+    "deal_taken": "🤝 Deal with {name} ✓"
   },
   "who": {
     "title": "Who gained what",
@@ -176,27 +185,54 @@
     "deal": "Deal"
   },
   "howto": {
-    "back": "Back to the game"
+    "back": "Run the scenario simulation →"
   },
   "insights_page": {
-    "numbers": "The numbers behind the game",
-    "drivers": "Six drivers of the future",
-    "in_game": "In the game:",
+    "drivers": "Six drivers of change",
     "futures": "Four futures for 2040",
-    "from_paper": "From the paper",
-    "ours": "Our addition",
     "x_axis": "Shared money on the table →",
     "y_axis": "Islands’ control ↑",
-    "wildcard": "The wildcard",
+    "wildcard": "The Wildcard",
     "five": "Five moves that work in every future",
-    "glossary": "Glossary",
-    "glossary_sub": "Big words are the story; small words are the real-world term.",
-    "metaphor": "Metaphor",
-    "term": "Professional term",
+    "glossary": "Glossary: simulation terms",
+    "metaphor": "Term used in the simulation",
+    "term": "Technical equivalent",
     "refs": "References",
-    "refs_sub": "All 44 notes from the paper, numbered as in the paper.",
     "cite": "Cite the paper",
-    "play": "Play the game"
+    "play": "Run the scenario simulation →",
+    "prev": "Previous scenario",
+    "next": "Next scenario",
+    "count": "{n} of {total}",
+    "deck": "Scenario cards",
+    "looks": "2040 looks like",
+    "path": "How it happens",
+    "watch": "Watch for",
+    "illus": "Illustrative",
+    "avoid": "The scenario to avoid",
+    "nav_hint": "Use ← → to move between cards",
+    "now": "Now",
+    "q": "Key uncertainty",
+    "axes": {
+      "trend": "Certain trend",
+      "x": "Axis 1",
+      "y": "Axis 2",
+      "constraint": "Ceiling"
+    },
+    "act_scn": "Shift toward Scenario 1",
+    "bridge": "From drivers to scenarios",
+    "ask": "For discussion",
+    "shock": "The shock",
+    "wild_tag": "Stress test",
+    "secnav": {
+      "label": "Section navigation",
+      "prev": "Previous section",
+      "next": "Next section",
+      "top": "Back to top",
+      "top_short": "Top"
+    },
+    "tokens": "Built with Claude Code (Claude Opus 5.5) · about 91.3 million tokens processed (89.0M re-read cached context, 2.3M new input and output) · about US$41 at Anthropic API list prices · as of 4 December 2026",
+    "glossary_show": "Show the {n} terms",
+    "refs_show": "Show all {n} notes and how to cite the paper"
   },
   "canvas_aria": "3D hex map of the world. The camera flies to island states and plays recorded climate disasters: a typhoon in Fiji, drought in Madagascar, rising sea in the Maldives, and families leaving Tuvalu by boat."
 }

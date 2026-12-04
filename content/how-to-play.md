@@ -1,32 +1,28 @@
 # How to play
 
-**Before the Storm** is an 8-minute game about paying for disasters *before* they happen. You lead one group of countries or institutions. AI players run the other seven.
+**Before the Storm** is a scenario simulation, about eight minutes long, on financing disasters before they happen. You represent one group of countries or institutions; AI players represent the other seven.
 
-1. **Pick your role.** Island groups want people protected and control of their own data. Funders want their money to work. The Risk Market wants a market. The Broker matches them up.
-2. **Climate News (0:08).** Each round jumps five years (2026–30, 2030–35, 2035–40) and opens with the disaster that is coming: a typhoon, a flood, then a landslide.
-3. **Make deals (1:00).** Click an AI player to see its offer. You can take **one deal per round**: that player's move then counts in full on the map. Look at your three moves too: each shows what it helps (↑) and what it costs (↓).
-4. **Decide (0:40).** Pick one move and press **Lock in my move**.
-5. **See what happens (0:30).** The dot on the map shows which 2040 the world is heading for. Mara, a fisher in Fiji, tells you how it went for her family.
+1. **Choose a role.** Island nations seek protection for their people and control of their own risk data. Funders want their money to be used well. The Risk Market wants a viable market. The Broker connects them.
+2. **Climate News (0:08).** Each round covers five years (2026–30, 2030–35, 2035–40) and opens with the hazard ahead: a typhoon, a flood, then a landslide.
+3. **Deal window (1:00).** Players with an offer for you appear under *Deal offers*. You may accept **one deal per round**; that player's move then carries full weight. Each of your options shows what it improves (↑) and what it costs (↓).
+4. **Decide (0:40).** Select one option and press **Lock in my move**.
+5. **Impact (0:30).** The map shows which 2040 future the system is moving toward. Mara, a fisher in Fiji, describes how the round affected her household.
 
-**Watch out:** once a game, an emergency **wildcard** interrupts while the sea rises and families leave by boat. You get 20 seconds to answer.
+**Wildcard:** once per game, a sudden crisis interrupts the round. You have 20 seconds to respond.
 
-**Winning:** there is no single winner. Together, the eight players steer the world toward one of four futures for 2040. Aim for the top-right corner: **Cooperative Resilience**.
+**Outcome:** there is no single winner. Together, the eight players move the system toward one of four futures for 2040. The goal is the top-right corner, **Cooperative Resilience**.
 
-### The map
+### Reading the map
 
-- **Right →** more shared money on the table.
-- **Up ↑** more control for islands over their data and rules.
-
-### Words you'll see
-
-Big words are the story; small words are the professional term. "The alarm rang" = *parametric trigger*. "The shared umbrella" = *regional risk pool*. "The alarm stayed silent, but homes were still destroyed" = *basis risk*.
+- **Right →** more international cooperation and finance.
+- **Up ↑** more island ownership of data, institutions and rules.
 
 ---
 
 # About
 
-This game is based on the foresight paper ***Financing Resilience Toward 2040*** by Angela Akumiah, Axel Bjallerstedt, Jasmine Cintron, Allyana Geronimo, Apurva Joshi, Isis Li and Yago Rocha (NYU Center for Global Affairs × UN Office for South-South Cooperation, November 2026).
+The simulation is based on the foresight paper ***Financing Resilience Toward 2040*** by Angela Akumiah, Axel Bjallerstedt, Jasmine Cintron, Allyana Geronimo, Apurva Joshi, Isis Li, Yago Rocha, advised by Dr. Olajumoke Ayandele (NYU Center for Global Affairs × UN Office for South-South Cooperation, November 2026).
 
-The paper builds three futures (Cooperative Resilience, Fragmented Patchwork, Managed Dependency) and a habitability wildcard. We added a fourth, **Retrenchment & Exposure**, where money and capacity both erode. Islands in close-ups and the character Mara are fictional; the places and figures on the Insights page are real and sourced.
+The paper develops three futures (Cooperative Resilience, Fragmented Patchwork and Managed Dependency) and a habitability wildcard. The simulation adds a fourth, **Retrenchment & Exposure**, in which both finance and capacity decline.
 
-It is a learning game, not a forecast. Read **Insights** for the research behind it.
+The islands shown in close-up and the character Mara are illustrative; the figures on the Insights page are real and sourced. The simulation is a learning tool, not a forecast.

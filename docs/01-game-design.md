@@ -9,10 +9,12 @@ How can South-South and triangular cooperation (SSTrC) help Small Island Develop
 | Phase | Time | What happens |
 |---|---|---|
 | Climate News | 0:08 | The round's disaster plays (typhoon → flood → landslide), then the camera returns to the flat map. One-line news (`rounds.json → news`). |
-| Deal window | 1:00 | Player reads AI offers in the AI list ("offering you a deal", "wants a pool with you"), reads their 3 decision cards. Can click an AI player to see its offer. The player may take **one** offer per round ("Take this deal"): that AI is locked into its offer and its move counts 1× instead of 0.25×. |
+| Deal window | 1:00 | Player reads AI offers in the AI list ("offering you a deal", "wants a pool with you"), reads their 3 decision cards. AI players whose status is a deal get a pulsing "Deal offer" badge, the tray shows them as "🤝 Deal offers" buttons, and the first offer opens automatically. Any AI player can be clicked to see its offer. The player may take **one** offer per round ("Take this deal"): that AI is locked into its offer and its move counts 1× instead of 0.25×. |
 | Decide | 0:40 | Player picks 1 of 3 decision cards and presses **Lock in my move**. If time runs out, the highlighted card is locked in. |
 | Impact + debrief | 0:30 | The future-map dot jumps. Mara reacts. World meters and island gap update. Short "who gained what" list. Then **Next round →**. |
 | **Round total** | **2:18** | |
+
+Landing (role picker): a headline, two short context paragraphs (the current state of disaster finance, then what the game asks), a one-line summary of the 8 players, a "Meet Mara" card, then the 8 role cards. Text in `ui.json → picker`.
 
 Wildcard (once per game, during the deal window of round 2 or 3): an **emergency session** interrupts with a **0:20** countdown. See below.
 
@@ -83,7 +85,7 @@ Three bars: Caribbean, Pacific, Indian Ocean (0–100 "covered"). Caribbean star
 car = clamp(60 + 0.4*(x-50) + 0.1*(y-50))
 pac = clamp(50 + 0.4*(x-50) + 0.2*(y-50))
 ind = clamp(30 + 0.5*(x-50) + 0.3*(y-50) + poolBonus)   // poolBonus +15 once any player (human or AI) picks a decision whose term contains "AIS"
-                                                          // (ind: Start your own regional umbrella; mdb: Put up starter money), +8 for "Triangular cooperation"
+                                                          // (ind: Start your own joint regional insurance pool; mdb: Put up starter money), +8 for "Triangular cooperation"
 ```
 
 ## Mara

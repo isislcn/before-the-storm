@@ -1,9 +1,24 @@
-// insights.html: the paper, visualised, with all 44 references.
+// index.html (landing): the paper, visualised, with all 44 references.
 import { loadContent } from '../content.js';
-import { esc } from '../ui/dom.js';
+import { esc, fill } from '../ui/dom.js';
 import { frame } from './common.js';
+import { scenariosHTML, bindScenarios } from './scenarios.js';
+import { driversHTML, bridgeHTML, matrixHTML } from './drivers.js';
+import { wildcardHTML } from './wildcard.js';
+import { fiveHTML } from './fivemoves.js';
+import { sectionNav } from './sectionNav.js';
 
-const sup = refs => (refs && refs.length ? `<sup>${refs.map(n => `<a href="#ref-${n}" aria-label="Note ${n}">${n}</a>`).join(', ')}</sup>` : '');
+const note = n => `<a href="#ref-${n}" aria-label="Note ${n}">${n}</a>`;
+/** Footnote numbers; runs of 3+ consecutive notes collapse to "26–34". */
+const sup = refs => {
+  if (!refs || !refs.length) return '';
+  const out = [];
+  for (let i = 0; i < refs.length; i++) {
+    let j = i; while (j + 1 < refs.length && refs[j + 1] === refs[j] + 1) j++;
+    if (j - i >= 2) { out.push(`${note(refs[i])}–${note(refs[j])}`); i = j; } else out.push(note(refs[i]));
+  }
+  return `<sup>${out.join(', ')}</sup>`;
+};
 
 /** Escape a note and turn each of its URLs into a link. */
 function linkify(text, urls) {
@@ -18,53 +33,59 @@ function linkify(text, urls) {
 
 (async () => {
   const C = await loadContent(['ui', 'insights', 'glossary', 'references', 'outcomes']);
-  frame(C);
-  const I = C.insights, L = C.ui.insights_page, O = C.outcomes.outcomes;
+  frame(C, 'insights');
+  const I = C.insights, L = C.ui.insights_page, O = C.outcomes.outcomes, P = C.refs.paper;
   const cite = `<p class="cite">${esc(C.refs.source)}</p>`;
-  const futures = Object.fromEntries(I.futures.map(f => [f.id, f]));
-  const cell = q => {
-    const f = futures[q], o = O[q];
-    return `<div class="fut ${q}" style="--c:${o.color}"><span class="badge${f.from === 'ours' ? ' ours' : ''}">${esc(f.from === 'ours' ? L.ours : L.from_paper)}</span>` +
-      `<h3 style="color:${o.color}">${esc(f.name)}</h3><p>${esc(f.text)}</p></div>`;
-  };
-
   document.getElementById('doc').innerHTML = `
-  <section class="hero panel">
-    <h1 class="h">${esc(I.hero.title)}</h1>
-    <p class="lede">${esc(I.hero.lede)}</p>
-    <p class="key">${esc(I.key_message)}</p>
-    ${cite}
-    <p><a class="btn" href="index.html">${esc(L.play)}</a></p>
+  <section class="hero panel slide" id="intro">
+    <div class="hero-grid">
+      <aside class="paper-cite">
+        <p class="kind">${esc(P.kind)}</p>
+        <p class="org"><em>${esc(P.org)}</em></p>
+        <h1 class="ptitle">${esc(P.title)}</h1>
+        <p class="authors">${esc(P.authors)}</p>
+        <p class="advisor">${esc(P.advisor)}</p>
+        <p class="date">${esc(P.date)}</p>
+      </aside>
+      <div>${I.hero.lede.map(t => `<p class="lede">${esc(t)}</p>`).join('')}
+        <p class="key">${esc(I.key_message)}</p>
+        <p class="cta"><a class="btn-ghost" href="play.html">${esc(L.play)}</a></p></div>
+    </div>
   </section>
 
-  <section><h2 class="h">${esc(L.numbers)}</h2>
-    <div class="nums">${I.numbers.map(n => `<div class="num panel"><span class="v h">${esc(n.value)}${sup(n.refs)}</span><span class="l">${esc(n.label)}</span></div>`).join('')}</div>
+  ${driversHTML(I, L, sup)}
+
+  ${bridgeHTML(I, O, L)}
+
+  ${scenariosHTML(I, O, L, sup)}
+
+  ${wildcardHTML(I, O, L, sup)}
+
+  ${fiveHTML(I, O, L)}
+
+  ${matrixHTML(I, O, L)}
+
+  <section class="gloss-wrap"><details><summary><span class="h">${esc(L.glossary)}</span><span class="muted">${esc(fill(L.glossary_show, { n: C.glossary.length }))}</span></summary>
+    <table class="gloss"><thead><tr><th scope="col">${esc(L.metaphor)}</th><th scope="col">${esc(L.term)}</th></tr></thead>
+    <tbody>${C.glossary.map(([a, b]) => `<tr><td>${esc(a)}</td><td>${esc(b)}</td></tr>`).join('')}</tbody></table></details>
   </section>
 
-  <section><h2 class="h">${esc(L.drivers)}</h2>
-    <div class="drivers">${I.drivers.map(d => `<article class="panel drv"><h3>${esc(d.name)}${sup(d.refs)}</h3><p>${esc(d.text)}</p>` +
-      `<p class="ingame"><span>${esc(L.in_game)}</span> ${esc(d.game)}</p></article>`).join('')}</div>
-  </section>
-
-  <section><h2 class="h">${esc(L.futures)}</h2>
-    <div class="futmap"><div class="yax" aria-hidden="true">${esc(L.y_axis.replace('↑', '→'))}</div>
-      <div><div class="grid2">${['tl', 'tr', 'bl', 'br'].map(cell).join('')}</div><div class="xax">${esc(L.x_axis)}</div></div></div>
-  </section>
-
-  <section class="panel wildbox"><h2 class="h">${esc(L.wildcard)} · ${esc(I.wildcard.name)}${sup(I.wildcard.refs)}</h2><p>${esc(I.wildcard.text)}</p></section>
-
-  <section><h2 class="h">${esc(L.five)}</h2>
-    <ol class="five">${I.five_moves.map(m => `<li class="panel"><b>${esc(m.t)}</b><span class="ingame"><span>${esc(L.in_game)}</span> ${esc(m.game)}</span></li>`).join('')}</ol>
-  </section>
-
-  <section><h2 class="h">${esc(L.glossary)}</h2><p class="muted">${esc(L.glossary_sub)}</p>
-    <table class="gloss panel"><thead><tr><th scope="col">${esc(L.metaphor)}</th><th scope="col">${esc(L.term)}</th></tr></thead>
-    <tbody>${C.glossary.map(([a, b]) => `<tr><td>${esc(a)}</td><td>${esc(b)}</td></tr>`).join('')}</tbody></table>
-  </section>
-
-  <section class="panel refs"><h2 class="h" id="references">${esc(L.refs)}</h2><p class="muted">${esc(L.refs_sub)}</p>
-    <ol>${C.refs.references.map(r => `<li id="ref-${r.n}" value="${r.n}">${linkify(r.text, r.urls)}</li>`).join('')}</ol>
-    <h3>${esc(L.cite)}</h3>${cite}
+  <section class="gloss-wrap refs-wrap" id="references"><details id="refsBox"><summary><span class="h">${esc(L.refs)}</span><span class="muted">${esc(fill(L.refs_show, { n: C.refs.references.length }))}</span></summary>
+    <div class="refs"><ol>${C.refs.references.map(r => `<li id="ref-${r.n}" value="${r.n}">${linkify(r.text, r.urls)}</li>`).join('')}</ol>
+    <h3>${esc(L.cite)}</h3>${cite}</div></details>
   </section>`;
-  if (location.hash) { const t = document.getElementById(location.hash.slice(1)); if (t) t.scrollIntoView(); }
+  // Footnote links open the collapsed references, then jump to the note.
+  const openRef = id => { const li = id && id.startsWith('ref-') && document.getElementById(id); if (!li) return; document.getElementById('refsBox').open = true; li.scrollIntoView({ block: 'center' }); };
+  document.getElementById('doc').addEventListener('click', e => {
+    const a = e.target.closest('a[href^="#ref-"]'); if (!a) return;
+    e.preventDefault(); history.replaceState(null, '', a.getAttribute('href')); openRef(a.getAttribute('href').slice(1));
+  });
+  document.getElementById('tokens').textContent = L.tokens;
+  sectionNav(document.getElementById('doc'), L.secnav);
+  const open = bindScenarios(document.getElementById('futures'), O, I.futures);
+  document.querySelectorAll('#bridge [data-go]').forEach(b => b.addEventListener('click', () => {
+    open(b.dataset.go);
+    document.getElementById('futures').scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+  }));
+  if (location.hash) { const id = location.hash.slice(1); if (id.startsWith('ref-')) openRef(id); else { const t = document.getElementById(id); if (t) t.scrollIntoView(); } }
 })();

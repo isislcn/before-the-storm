@@ -1,12 +1,15 @@
 // Header: logo · round pills · timer card · How to play · Insights.
 import { esc, fill, patch, LOGO } from './dom.js';
 
-export function siteHeader(ui, middle = '', right = '') {
-  return `<a class="logo panel" href="index.html">${LOGO}<span><span class="t">${esc(ui.title)}</span><span class="s">${esc(ui.subtitle)}</span></span></a>` +
+/** here: 'howto' | 'insights' | '' — the current page's own link is left out. */
+export function siteHeader(ui, middle = '', right = '', here = '') {
+  const onInsights = here === 'insights'; // on the landing, the logo is the way into the game
+  return `<a class="logo panel" href="${onInsights ? 'play.html' : 'index.html'}">${LOGO}<span><span class="t">${esc(ui.title)}</span>` +
+    (onInsights ? '' : `<span class="s">${esc(ui.subtitle)}</span>`) + `</span></a>` +
     middle +
     `<div class="toplinks">${right}` +
-    `<a class="navlink panel" href="how-to-play.html">${esc(ui.nav.howto)}</a>` +
-    `<a class="navlink panel" href="insights.html"><span class="a">${esc(ui.nav.insights)}</span><span class="b">${esc(ui.nav.insights_sub)}</span></a></div>`;
+    (here === 'howto' ? '' : `<a class="navlink panel" href="how-to-play.html">${esc(ui.nav.howto)}</a>`) +
+    (here === 'insights' ? '' : `<a class="navlink panel" href="index.html"><span class="a">${esc(ui.nav.insights)}</span></a>`) + `</div>`;
 }
 
 /** view: { pill: -1..3 } */

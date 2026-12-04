@@ -1,102 +1,124 @@
 {
-  "_note": "Content for insights.html. Paraphrased from the paper; 'refs' are note numbers in references.json. Keep quotes rare and short. five_moves[].terms = decision terms (roles.json) that count as making this move.",
+  "_note": "Content for insights.html, written for technical readers (no game metaphors). Paraphrased from the paper; 'refs' are note numbers in references.json. five_moves[].terms = decision terms (roles.json) that count as making this move.",
   "hero": {
-    "title": "Insights · the real research behind the game",
-    "lede": "Small island states often lose a large share of their economy in a single storm, yet most disasters are still paid for afterwards: emergency loans, moved budgets, slow aid. The paper asks how South-South and triangular cooperation could get the money in place before the storm, toward 2040."
+    "lede": [
+      "Small Island Developing States (SIDS) face disaster losses that can exceed a large share of national output, yet most are still financed after the event, through emergency borrowing, reallocated budgets and slow-arriving aid. Pre-arranged disaster-risk finance pays faster and costs less, but SIDS access to it remains thin and uneven.",
+      "This paper examines how South-South and triangular cooperation can help SIDS access, adapt and scale that finance, so that it is in place before disasters strike, toward 2040."
+    ]
   },
-  "numbers": [
-    {
-      "value": "226%",
-      "label": "of Dominica’s GDP lost to Hurricane Maria (2017)",
-      "refs": [
-        1
-      ]
-    },
-    {
-      "value": "−23.1%",
-      "label": "fall in OECD aid in 2025, in real terms",
-      "refs": [
-        4
-      ]
-    },
-    {
-      "value": "~1.2%",
-      "label": "of partners’ crisis finance was pre-arranged (2023)",
-      "refs": [
-        7
-      ]
-    },
-    {
-      "value": "US$91.9M + US$150M",
-      "label": "paid to Jamaica after Hurricane Melissa by CCRIF and a World Bank cat bond",
-      "refs": [
-        8
-      ]
-    },
-    {
-      "value": "~8%",
-      "label": "of 36 key risk datasets in 16 island states fully open",
-      "refs": [
-        18
-      ]
-    },
-    {
-      "value": "~70%",
-      "label": "of SIDS above 40% debt-to-GDP",
-      "refs": [
-        26
-      ]
-    }
-  ],
   "drivers": [
     {
-      "name": "Climate hazard and losses",
-      "game": "The three disasters: typhoon, flood, landslide",
-      "text": "Cyclones bring sudden shocks; atolls face slow, permanent threats. The direction is clear, the timing is not.",
+      "name": "Climate hazard & loss trajectory",
+      "axis": "trend",
+      "stat": {
+        "v": "226%",
+        "l": "of Dominica’s GDP lost to Hurricane Maria (2017)",
+        "refs": [
+          1
+        ]
+      },
+      "line": "Direction is certain. Timing and magnitude are not.",
+      "now": [
+        "Sea-level rise, coastal flooding and saltwater intrusion continue through 2040",
+        "Atolls face slow, permanent loss; larger islands face sudden shocks"
+      ],
+      "q": "Do back-to-back events hit before earlier losses are absorbed?",
       "refs": [
         1,
         2
-      ]
+      ],
+      "short": "Climate hazard"
     },
     {
-      "name": "South-South and international cooperation",
-      "game": "Map x-axis: shared money on the table",
-      "text": "Traditional aid is shrinking while new South-South funds (China-UN facility, India-UN fund) are growing.",
+      "name": "SSTrC & international cooperation",
+      "axis": "x",
+      "stat": {
+        "v": "−23.1%",
+        "l": "OECD DAC ODA in 2025, real terms",
+        "refs": [
+          4
+        ]
+      },
+      "line": "Northern aid is shrinking. Southern finance is rising.",
+      "now": [
+        "New channels: China-UN Global South-South Development Facility, India-UN Fund; Gulf states, African institutions, MDBs",
+        "Four pools won €4.7M from the Global Shield for joint work, on a one-off grant"
+      ],
+      "q": "Do new sources coordinate, or multiply lending conditions for small administrations?",
       "refs": [
         3,
         4,
         5,
         6
-      ]
+      ],
+      "short": "Cooperation"
     },
     {
-      "name": "Financial architecture and private capital",
-      "game": "Risk Market and Development Banks roles",
-      "text": "Pools, contingent credit and cat bonds pay fast but rarely cover everything; reinsurance costs are rising.",
+      "name": "Financial architecture & private capital",
+      "axis": "x",
+      "stat": {
+        "v": "~1.2%",
+        "l": "of partners’ crisis finance was pre-arranged (2023)",
+        "refs": [
+          7
+        ]
+      },
+      "line": "The instruments exist. Scale and affordability don’t.",
+      "now": [
+        "Jamaica after Melissa (2025): US$91.9M CCRIF + US$150M cat bond. Fast, but short of reconstruction needs",
+        "Barbados 2024: US$300M IDB/EIB guarantees to refinance costlier debt"
+      ],
+      "q": "Rising reinsurance costs and small deal sizes: will private capital stay away from the most exposed?",
       "refs": [
         7,
         8,
         9,
         10,
         11
-      ]
+      ],
+      "short": "Finance & capital"
     },
     {
-      "name": "Regional institutions and capacity",
-      "game": "The island gap bars",
-      "text": "CCRIF (2007) and PCRIC (2016) cover the Caribbean and Pacific; Atlantic, Indian Ocean and South China Sea islands still have no pool.",
+      "name": "Regional institutions & SIDS capacity",
+      "axis": "y",
+      "stat": {
+        "v": "0",
+        "l": "risk pools built for Atlantic, Indian Ocean & South China Sea (AIS) SIDS",
+        "refs": [
+          15
+        ]
+      },
+      "line": "Pools work where they exist. Not everyone has one.",
+      "now": [
+        "CCRIF (2007): 82 payouts, ~US$483M. PCRIC (2016): 13 members",
+        "2026: ARC, CCRIF, PCRIC and SEADRIF start designing a joint reinsurance platform"
+      ],
+      "q": "Does pooling extend to SIDS without cover, or consolidate around existing members?",
       "refs": [
         12,
         13,
         14,
         15,
         16
-      ]
+      ],
+      "short": "Regional capacity"
     },
     {
-      "name": "Technology and data",
-      "game": "Map y-axis: islands’ control of data and rules",
-      "text": "Better satellites and AI forecasts help, but who owns the model decides when the alarm rings. Mobile wallets can reach the last mile.",
+      "name": "Technology & data",
+      "axis": "y",
+      "stat": {
+        "v": "~8%",
+        "l": "of 36 key risk datasets in 16 SIDS are fully open",
+        "refs": [
+          18
+        ]
+      },
+      "line": "A trigger is only as good as the data behind it.",
+      "now": [
+        "AI forecasting improves: DeepMind called Melissa’s Cat 5 a week out",
+        "Mobile-wallet payouts reach the last mile: PICAP (Fiji), Climate Guard (Jamaica)"
+      ],
+      "q": "Who owns the models, and will the MVI set eligibility, allocation or terms?",
       "refs": [
         17,
         18,
@@ -107,12 +129,25 @@
         23,
         24,
         25
-      ]
+      ],
+      "short": "Data & tech"
     },
     {
       "name": "Debt",
-      "game": "Loan ‘snooze buttons’ and swaps",
-      "text": "High debt leaves little room for premiums. Swaps and disaster clauses help, at different scales.",
+      "axis": "constraint",
+      "stat": {
+        "v": "~70%",
+        "l": "of SIDS above 40% debt-to-GDP",
+        "refs": [
+          26
+        ]
+      },
+      "line": "Debt caps how far every other driver can go.",
+      "now": [
+        "~US$12.3B a year in SIDS debt service crowds out premiums",
+        "Swaps and disaster clauses work, at small scale: Seychelles, Barbados, Cabo Verde"
+      ],
+      "q": "Do relief, swaps and concessional finance scale, or does interest keep squeezing fiscal space?",
       "refs": [
         26,
         27,
@@ -123,38 +158,375 @@
         32,
         33,
         34
-      ]
+      ],
+      "short": "Debt"
     }
   ],
   "futures": [
     {
       "id": "tr",
-      "name": "Cooperative Resilience",
-      "from": "paper",
-      "text": "Shared money and island-owned data. A new pool for AIS islands, triangular know-how from CCRIF and PCRIC, payouts reaching families in days."
+      "n": "Scenario 1",
+      "axes": "Cooperation ↑ · SIDS agency ↑",
+      "tagline": "SSTrC is financed and scaled. Pre-arranged, last-mile finance is the norm.",
+      "vignette": {
+        "when": "September 2040",
+        "text": "72 hours after a Category 5 cyclone crosses the Eastern Caribbean, a fisher receives a cash transfer by phone. The trigger, calibrated on SIDS-owned exposure data, fired the morning after landfall. The same month, the AIS pool, now in its tenth year, pays out on drought."
+      },
+      "visual": {
+        "type": "flow",
+        "title": "Landfall to household in 72 hours",
+        "foot": "Four conditions must hold at once: anchor capital, a SIDS-validated trigger, premiums in the budget, affordable reinsurance",
+        "steps": [
+          {
+            "t": "Cat 5 landfall",
+            "term": "Day 0"
+          },
+          {
+            "t": "Parametric trigger met",
+            "term": "SIDS-owned exposure data"
+          },
+          {
+            "t": "Pool pays treasury",
+            "term": "Regional risk pool"
+          },
+          {
+            "t": "Cash to households",
+            "term": "Mobile transfer, day 3"
+          }
+        ]
+      },
+      "path": [
+        {
+          "y": "2026",
+          "t": "Sevilla and Loss & Damage commitments partly delivered"
+        },
+        {
+          "y": "2030",
+          "t": "AIS pool launches under an existing pool’s roof, with CCRIF/PCRIC know-how"
+        },
+        {
+          "y": "2035",
+          "t": "MVI sets concessional terms; pause clauses standard; SIDS data platform sets most triggers"
+        },
+        {
+          "y": "2040",
+          "t": "A cyclone produces a settlement, not an emergency loan"
+        }
+      ],
+      "looks": [
+        "Pre-arranged finance is the first layer of DRM",
+        "Pools buy reinsurance jointly; premiums fall",
+        "Resilience bonds, micro-insurance, debt-for-resilience swaps mature",
+        "Micro-states once priced out are covered"
+      ],
+      "watch": [
+        "Rising pre-arranged share of disaster finance",
+        "A capitalised AIS pool",
+        "MVI written into concessional terms",
+        "Household payouts within days of trigger"
+      ],
+      "act_label": "Make it happen",
+      "act": [
+        "Anchor capital for AIS before the first loss season, not after",
+        "Triangular transfer from CCRIF/PCRIC: know-how without ownership",
+        "National DRF strategies with premiums in budget"
+      ],
+      "key": "Ownership is the dividing line: a state that holds its data can contest a trigger. One that doesn’t negotiates on terms it can’t verify.",
+      "refs": []
     },
     {
       "id": "tl",
-      "name": "Fragmented Patchwork",
-      "from": "paper",
-      "text": "Islands build real skills, but money stays thin and uneven. Some regions covered, others waiting; the gap widens."
+      "n": "Scenario 2",
+      "axes": "Cooperation ↓ · SIDS agency ↑",
+      "tagline": "Caribbean and Pacific advance. AIS and micro-states fall behind.",
+      "vignette": {
+        "when": "October 2040",
+        "text": "One storm, two island states, one week. The pool member is paid within days, but its coarse trigger misses the worst-hit outer islands. The other, in no pool, spends the week on calls with three lenders offering different terms."
+      },
+      "visual": {
+        "type": "split",
+        "title": "Same storm, two outcomes",
+        "a": {
+          "h": "Pool member",
+          "lines": [
+            {
+              "ok": true,
+              "t": "Payout within days"
+            },
+            {
+              "ok": false,
+              "t": "Coarse trigger misses outer islands"
+            }
+          ]
+        },
+        "b": {
+          "h": "No pool",
+          "lines": [
+            {
+              "ok": false,
+              "t": "Three lenders, three sets of terms"
+            },
+            {
+              "ok": false,
+              "t": "Emergency loans, reallocated budgets"
+            }
+          ]
+        }
+      },
+      "path": [
+        {
+          "y": "2026",
+          "t": "Cyclone Vaianu narrowly misses PCRIC trigger; Fiji gets US$0.5M discretionary",
+          "refs": [
+            35
+          ]
+        },
+        {
+          "y": "2030",
+          "t": "Pools co-design joint reinsurance; AIS pool remains a proposal"
+        },
+        {
+          "y": "2035",
+          "t": "Subsidies and swaps concentrate where capacity already exists"
+        },
+        {
+          "y": "2040",
+          "t": "Two tiers: routine payouts vs. ad hoc emergency borrowing"
+        }
+      ],
+      "looks": [
+        "Cooperation continues, project by project, under-resourced",
+        "Average protection gap narrows; best-to-worst gap widens",
+        "Debt service competes with premiums",
+        "Triggers on thin data, often externally run"
+      ],
+      "watch": [
+        "AIS states still outside any pool",
+        "Funding as projects, not multi-year commitments",
+        "Payouts in days in one region, months in another",
+        "Triggers repeatedly missing worst-hit areas"
+      ],
+      "act_label": "Shift toward Scenario 1",
+      "act": [
+        "Anchor capital for an AIS pool or window, before a loss season",
+        "Premium support tied to vulnerability, not membership",
+        "Finer exposure data so payouts reach outer islands",
+        "Make debt clauses and contingent credit standard terms"
+      ],
+      "key": "The test is not the volume of finance, but its distribution.",
+      "refs": [
+        35,
+        36
+      ]
     },
     {
       "id": "br",
-      "name": "Managed Dependency",
-      "from": "paper",
-      "text": "Plenty of money, on other people’s terms. Islands can’t check the models that decide their payouts."
+      "n": "Scenario 3",
+      "axes": "Cooperation ↑ · SIDS agency ↓",
+      "tagline": "Finance is abundant. Agency and data sovereignty are not.",
+      "vignette": {
+        "when": "2040",
+        "text": "A multi-month drought wipes out crops. The government holds a fully subsidised parametric stack, but the proprietary AI model, calibrated on continental agricultural data, never triggers. The country is left without emergency liquidity."
+      },
+      "visual": {
+        "type": "bars",
+        "title": "Covered on paper, exposed in practice",
+        "bars": [
+          {
+            "t": "Reported insurance coverage",
+            "v": 85,
+            "up": true
+          },
+          {
+            "t": "SIDS control of data and models",
+            "v": 20,
+            "up": false
+          },
+          {
+            "t": "Payouts reaching the last mile",
+            "v": 30,
+            "up": false
+          }
+        ]
+      },
+      "path": [
+        {
+          "y": "2026",
+          "t": "Same start as Patchwork: high debt, uneven access"
+        },
+        {
+          "y": "Next",
+          "t": "Rapid inflows from MDBs, Northern donors, South-South funds; capacity building skipped"
+        },
+        {
+          "y": "Then",
+          "t": "Standardised AI and EO-based parametric products roll out"
+        },
+        {
+          "y": "2040",
+          "t": "Coverage up, basis risk up, needs only partly met"
+        }
+      ],
+      "looks": [
+        "Reinsurers, donors and tech firms set prices and baselines",
+        "National DRF units under-resourced",
+        "Finance on terms SIDS didn’t draft and can’t audit",
+        "Basis risk: real damage, no payout"
+      ],
+      "watch": [
+        "Capital inflows rising while national teams stay thin",
+        "Enrolment up, community coverage gaps unchanged",
+        "Widespread damage without a trigger"
+      ],
+      "act_label": "Shift toward Scenario 1",
+      "act": [
+        "Fund national operational, technical and legal capacity",
+        "Regional data platforms where SIDS calibrate triggers",
+        "Scale mobile-wallet delivery (e.g. Fiji’s M-PAiSA) via central banks and MNOs"
+      ],
+      "key": "The threat is not too little money, but money on the wrong terms.",
+      "refs": [
+        37
+      ]
     },
     {
       "id": "bl",
-      "name": "Retrenchment & Exposure",
-      "from": "ours",
-      "text": "Our fourth future: money and capacity both erode. Disasters are paid for after the fact, and the protection gap widens."
+      "n": "Scenario to avoid",
+      "axes": "Cooperation ↓ · SIDS agency ↓",
+      "avoid": true,
+      "tagline": "Finance and capacity both erode.",
+      "note": "Not built out in the paper. It is the cost of inaction: the outcome the five no-regret moves are designed to prevent.",
+      "visual": {
+        "type": "bars",
+        "title": "Where inaction leads",
+        "bars": [
+          {
+            "t": "International finance",
+            "v": 15,
+            "up": false
+          },
+          {
+            "t": "SIDS capacity",
+            "v": 15,
+            "up": false
+          },
+          {
+            "t": "Ex-post emergency borrowing",
+            "v": 85,
+            "up": true,
+            "good": false
+          }
+        ]
+      },
+      "looks": [
+        "Every disaster financed ex post: loans, reallocations, slow aid",
+        "Debt rises with each event",
+        "Protection gap widens across all SIDS"
+      ],
+      "act_label": "Avoid it",
+      "act_link": "Start the five moves now ↓",
+      "refs": []
     }
   ],
   "wildcard": {
-    "name": "Habitability",
-    "text": "When an atoll becomes hard to live on, people move but finance tied to residence does not follow them. Tuvalu’s 2023 constitution and the Falepili Union with Australia, Kiribati’s land in Fiji and Maldives’ raised island Hulhumalé show early answers.",
+    "n": "Wildcard",
+    "kicker": "Can strike in any of the three futures",
+    "name": "When an atoll SIDS goes under",
+    "tagline": "Pre-arranged finance assumes people stay and rebuild. What if they can’t?",
+    "shock": "Functional submergence comes first: overwash, salinised groundwater and shoreline loss make staying untenable while land is still visible at low tide. One cyclone can tip it.",
+    "stats": [
+      {
+        "v": "1999",
+        "l": "two uninhabited Kiribati islets disappear",
+        "refs": [
+          38
+        ]
+      },
+      {
+        "v": ">50%",
+        "l": "of Tuvalu’s capital under tidal flooding by 2050",
+        "refs": [
+          39
+        ]
+      }
+    ],
+    "split": {
+      "title": "The state survives. Its finance system doesn’t.",
+      "a": {
+        "h": "Law: largely settled",
+        "lines": [
+          {
+            "ok": true,
+            "t": "Tuvalu 2023 Constitution: statehood continues despite territorial loss"
+          },
+          {
+            "ok": true,
+            "t": "ICJ 2025: baselines need not move, so the ocean estate and fishing revenue stay"
+          }
+        ]
+      },
+      "b": {
+        "h": "Finance: built for territory",
+        "lines": [
+          {
+            "ok": false,
+            "t": "Parametric cover pays on hazards over the territory"
+          },
+          {
+            "ok": false,
+            "t": "Contingent credit assumes rebuilding in place"
+          },
+          {
+            "ok": false,
+            "t": "Last-mile payouts run on residence registries"
+          }
+        ]
+      },
+      "refs": [
+        40,
+        41
+      ]
+    },
+    "across_title": "Same shock, three futures",
+    "across": [
+      {
+        "id": "tr",
+        "t": "Ready before the tipping point: a relocation fund pays in phases, payouts follow citizens abroad, and the MVI keeps concessional access open.",
+        "test": "Test: deals negotiated over years must work within weeks."
+      },
+      {
+        "id": "tl",
+        "t": "Exit depends on treaties, not exposure. Tuvalu: Falepili, up to 280 people a year. Kiribati: small quotas, Fiji land it can’t settle alone. Maldives: raised land.",
+        "test": "Test: same pool, same sea, only one atoll holds a treaty.",
+        "refs": [
+          42,
+          43,
+          44
+        ]
+      },
+      {
+        "id": "br",
+        "t": "Relocation money flows at scale, but the habitability index sits in an external proprietary model.",
+        "test": "Test: who declares the threshold? Too early hastens decline; too late strands the vulnerable."
+      }
+    ],
+    "watch": [
+      "Overwash and salinity past limits on capital islets",
+      "Mobility ballots consistently oversubscribed",
+      "Skilled staff, banks and payment agents leave outer islands",
+      "Reinsurers reprice every low-lying state",
+      "Per-capita income rises as population falls"
+    ],
+    "act_label": "Agree now, while it still can",
+    "act": [
+      "Staged habitability triggers on SIDS-owned data, verified regionally",
+      "Mobility clauses in pool policies: payouts follow people",
+      "A relocation fund capitalised before the threshold",
+      "Portable registries; host costs shared via triangular deals",
+      "An MVI that counts citizens abroad"
+    ],
+    "key": "Whoever owns the habitability data decides when a state is declared uninhabitable.",
+    "ask": "Who might be best placed to hold that data, and to verify it?",
     "refs": [
       38,
       39,
@@ -168,50 +540,233 @@
   "five_moves": [
     {
       "t": "Build the capacity to negotiate, manage and audit disaster finance",
-      "game": "‘Train your own data team’, ‘Teach other islands’",
       "terms": [
         "SIDS-owned risk data and triggers",
         "South-South knowledge exchange",
         "South-South technology transfer",
         "Triangular cooperation"
-      ]
+      ],
+      "game": "‘Train your own data team’, ‘Teach other islands’",
+      "name": "Capacity",
+      "robust": true,
+      "tag": "Robust · clearest no-regret move",
+      "c": {
+        "tr": "Lets SIDS lead",
+        "tl": "Decides which states can join a pool",
+        "br": "The antidote to terms a government can’t audit",
+        "wild": "Debt-pause clauses, ring-fenced trust funds, an MVI that counts citizens abroad"
+      }
     },
     {
       "t": "Make sure islands own the risk data and models behind their triggers",
-      "game": "‘Open your model’, ‘Islands own the data’ rule",
       "terms": [
         "SIDS-owned risk data and triggers",
         "Open methodology and local calibration",
         "Data-sovereignty condition",
         "South-South technology transfer"
-      ]
+      ],
+      "game": "‘Open your model’, ‘Islands own the data’ rule",
+      "name": "Data ownership",
+      "robust": false,
+      "tag": "Conditional · only if SIDS-owned",
+      "c": {
+        "tr": "SIDS-set triggers cut basis risk",
+        "tl": "Improves where technical staff exist",
+        "br": "The one feature that separates this from Scenario 1",
+        "wild": "The state declares the threshold on its own data, verified regionally"
+      }
     },
     {
       "t": "Deepen regional pooling and create one for AIS islands",
-      "game": "‘Start your own regional umbrella’, ‘Starter money for a new umbrella’",
       "terms": [
         "AIS regional risk pool",
         "Anchor capital for an AIS pool",
         "Regional risk-pool premium (PCRIC)",
         "South-South co-financing of premiums"
-      ]
+      ],
+      "game": "‘Start your own joint regional insurance pool’, ‘Starter money for a new pool’",
+      "name": "Regional pooling",
+      "robust": true,
+      "tag": "Robust",
+      "c": {
+        "tr": "AIS joins on SIDS-led terms",
+        "tl": "Keeps the AIS region from being left outside",
+        "br": "Pools grow; pair them with SIDS governance",
+        "wild": "Mobility clauses: cover people, not only territory"
+      }
     },
     {
       "t": "Bring in private capital through a governed interface",
-      "game": "Risk Market choices",
       "terms": [
         "Open methodology and local calibration",
         "Parametric micro-insurance"
-      ]
+      ],
+      "game": "Risk Market choices",
+      "name": "Private capital",
+      "robust": false,
+      "tag": "Conditional · only if governed",
+      "c": {
+        "tr": "Highest payoff: capital reaches the last mile",
+        "tl": "Useful where track records exist",
+        "br": "Risk: the channel for un-auditable terms",
+        "wild": "Remittance providers reach citizens abroad, if the state keeps the data"
+      }
     },
     {
       "t": "Expand Global Alliance matchmaking, with UNOSSC as broker, not financier",
-      "game": "The Broker role",
       "terms": [
         "Global Alliance matchmaking",
         "Triangular cooperation"
-      ]
+      ],
+      "game": "The Broker role",
+      "name": "Matchmaking",
+      "robust": true,
+      "tag": "Robust · more valuable when cooperation is thin",
+      "c": {
+        "tr": "Routes scaled finance to the right instrument",
+        "tl": "Most valuable here: joins up the fragments",
+        "br": "Makes data ownership a condition of every deal",
+        "wild": "Brokers habitability deals before they are needed"
+      }
     }
   ],
-  "key_message": "What separates a resilient 2040 from a fractured one is not the climate itself but the choices islands and their partners make about cooperation and capacity."
+  "key_message": "What separates a resilient 2040 from a fractured one is not the climate itself, but the choices SIDS and their partners make about cooperation and capacity.",
+  "bridge": {
+    "title": "From six drivers to four futures",
+    "groups": [
+      {
+        "axis": "trend",
+        "k": "Constant in every future",
+        "d": [
+          1
+        ],
+        "t": "Hazards worsen on any path"
+      },
+      {
+        "axis": "x",
+        "k": "Axis 1 · Cooperation & finance",
+        "d": [
+          2,
+          3
+        ],
+        "t": "Fragmented → scaled"
+      },
+      {
+        "axis": "y",
+        "k": "Axis 2 · SIDS agency & capacity",
+        "d": [
+          4,
+          5
+        ],
+        "t": "Externally driven → SIDS-owned"
+      },
+      {
+        "axis": "constraint",
+        "k": "Ceiling on every future",
+        "d": [
+          6
+        ],
+        "t": "Limits how far any path can go"
+      }
+    ],
+    "x": {
+      "name": "Axis 1 · Cooperation & finance",
+      "lo": "← Fragmented",
+      "hi": "Scaled →"
+    },
+    "y": {
+      "name": "Axis 2 · SIDS agency",
+      "lo": "← External",
+      "hi": "SIDS-owned →"
+    },
+    "hint": "Click a quadrant to open its card."
+  },
+  "drivers_intro": "By 2040, six drivers will determine whether disaster-risk finance for SIDS is in place before a disaster strikes.",
+  "matrix": {
+    "title": "Same six drivers, three futures and the wildcard",
+    "cols": [
+      "tr",
+      "tl",
+      "br",
+      "wild"
+    ],
+    "rows": [
+      {
+        "d": "Climate hazard",
+        "c": [
+          "Shocks settled by pre-arranged payouts",
+          "Losses hit hardest where cover is thinnest",
+          "Rigid triggers miss damage; SIDS absorb unhedged losses",
+          "Slow loss crosses a threshold while cyclones keep striking: no longer insurable, only pre-financeable"
+        ]
+      },
+      {
+        "d": "SSTrC & cooperation",
+        "c": [
+          "Financed, scaled, multi-year",
+          "Continues, but project-based and unpredictable",
+          "High flows, donor-drafted terms",
+          "Relocation becomes burden-sharing; hosting is South-South cooperation that needs its own financing"
+        ]
+      },
+      {
+        "d": "Finance & private capital",
+        "c": [
+          "Joint reinsurance cuts premiums; new products mature",
+          "Grows where track records exist; smallest states priced out",
+          "Gap narrows on paper; payouts miss the last mile",
+          "Reinsurers reprice all low-lying SIDS; capital costs rise decades before the threshold"
+        ]
+      },
+      {
+        "d": "Regional institutions & capacity",
+        "c": [
+          "AIS pool by 2030; SIDS lead",
+          "Two-speed: Caribbean & Pacific deepen, AIS lags",
+          "Capacity regional; national agency weakens",
+          "Skilled staff leave first; regional bodies take over national functions"
+        ]
+      },
+      {
+        "d": "Technology & data",
+        "c": [
+          "SIDS-governed platform sets most triggers",
+          "Better triggers, externally run, unevenly open",
+          "Proprietary models SIDS can’t audit",
+          "No habitability index or diaspora registry yet; the data owner decides the declaration"
+        ]
+      },
+      {
+        "d": "Debt",
+        "c": [
+          "MVI sets terms; pause clauses standard",
+          "Swaps reach a handful; interest absorbs revenue",
+          "Debt deepens reliance on external finance",
+          "Taxes shrink but per-capita income may rise, risking concessional access just as need peaks"
+        ]
+      }
+    ]
+  },
+  "five": {
+    "title": "Five no-regret moves",
+    "move": "Move",
+    "wild": "Wildcard",
+    "who_title": "Who acts",
+    "who": [
+      {
+        "h": "UNOSSC directly",
+        "t": "Run matchmaking, broker CCRIF/PCRIC know-how to AIS, make data ownership a condition. No new funding stream."
+      },
+      {
+        "h": "With partners",
+        "t": "Anchor capital for an AIS pool; premium support that follows vulnerability, not membership."
+      },
+      {
+        "h": "Others must act",
+        "t": "SIDS legislate DRF; MDBs make debt-pause clauses standard; donors go multi-year; reinsurers open triggers."
+      }
+    ],
+    "key": "Money alone isn’t the whole answer: the terms it arrives on, and who shapes them, matter as much.",
+    "ask": "Where might existing work already connect to one of these moves?"
+  }
 }

@@ -8,7 +8,7 @@ import { fill, inline } from './ui/dom.js';
 import { renderHeader, setTimer } from './ui/header.js';
 import { renderPhaseStrip } from './ui/phaseStrip.js';
 import { renderRolePanel } from './ui/rolePanel.js';
-import { renderAiList } from './ui/aiList.js';
+import { renderAiList, dealOffers } from './ui/aiList.js';
 import { renderFutureMap } from './ui/futureMap.js';
 import { renderMeters } from './ui/meters.js';
 import { renderGaps } from './ui/gaps.js';
@@ -60,7 +60,7 @@ function afterPhaseStart() {
   if (ph === 'decide' && G.wildDue(S)) { triggerWild('decide', G.phaseSeconds('decide') * 1000); return; } // deal window was cut short
   // Climate News plays this round's disaster once (10 s); the rest of the round holds its last frame.
   if (ph === 'cartoon') world.play(rd.clip, showPendingMara);
-  if (ph === 'deal') showPendingMara();
+  if (ph === 'deal') { showPendingMara(); if (aiOpen == null && G.dealOf(S) == null) aiOpen = (dealOffers(C, S)[0] || {}).id ?? null; }
   // The wildcard interrupts the deal window of round 2 or 3, 15 s in (deal timer pauses, then resumes).
   if (ph === 'deal' && G.wildDue(S)) wildT = setTimeout(() => { if (S && S.phase === 'deal' && G.wildDue(S)) triggerWild('deal', S.phaseEndsAt - Date.now()); }, reducedMotion() ? 3000 : 15000);
   if ((ph === 'deal' || ph === 'decide' || ph === 'disaster') && world.current() === 'overview') world.show(rd.clip);
@@ -72,6 +72,7 @@ function afterPhaseStart() {
   announce(fill(C.ui.timer.announce_phase, { phase: C.ui.phases[ph], time: fmt(G.phaseSeconds(ph)) }));
   timer.run(S.phaseEndsAt);
   render();
+  if (ph === 'deal') showOffer();
 }
 function enter(phase, s = S) { set(G.startPhase(s, phase, Date.now())); afterPhaseStart(); }
 
@@ -130,6 +131,11 @@ function pickRole(id) {
   aiOpen = null;
   enter('cartoon', s);
   refocus();
+}
+/** Scroll the open AI offer (with its Take button) into view inside the left column (desktop only). */
+function showOffer() {
+  const o = aiOpen && window.innerWidth >= 900 && document.getElementById('offer-' + aiOpen);
+  if (o) o.scrollIntoView({ block: 'nearest', behavior: reducedMotion() ? 'auto' : 'smooth' });
 }
 /** Mara waits until the Climate News clip has finished, so she never covers the disaster. */
 function showPendingMara() {
@@ -208,7 +214,7 @@ function bind() {
     else if (a === 'change-role') changeRole();
     else if (a === 'again') toPicker();
     else if (a === 'deal') { if (S && S.phase === 'deal') { set(G.takeDeal(S, b.dataset.id)); refocus(); } }
-    else if (a === 'ai') { aiOpen = aiOpen === b.dataset.id ? null : b.dataset.id; render(); }
+    else if (a === 'ai') { aiOpen = aiOpen === b.dataset.id && !b.classList.contains('dchip') ? null : b.dataset.id; render(); showOffer(); }
     else if (a === 'clip') { world.play(b.dataset.id); renderClipStrip($('clip'), C, clipSt, world.current()); }
   });
   document.addEventListener('keydown', e => {

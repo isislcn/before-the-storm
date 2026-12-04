@@ -24,6 +24,6 @@ Claude Code: use these. Do not ask the owner.
 | Sound | none in v1 |
 | Mobile < 900 px | stacked layout: map canvas on top (40 vh), panels below; no hover-only features |
 | Licence | code MIT; content © the paper's authors, cited on the Insights page |
-| Pages | `index.html` (game), `how-to-play.html` (how to play + about), `insights.html` (paper, visualised, with all 44 references) |
+| Pages | `index.html` (landing: Insights, the paper visualised, with all 44 references), `play.html` (game), `how-to-play.html` (how to play + about, one screen), `insights.html` (redirect to `index.html`) |
 | Header links | "How to play" and "Insights · the real research behind it" open in the same tab; the game resumes from `localStorage` on return |
 | Credits | "Based on *Financing Resilience Toward 2040*, NYU Center for Global Affairs × UNOSSC, November 2026" in footer of every page |

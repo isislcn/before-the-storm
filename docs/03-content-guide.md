@@ -3,9 +3,9 @@
 ## Voice
 
 - Plain English, short sentences, present tense. A 14-year-old should get it; a finance minister should not feel talked down to.
-- **Metaphor first, technical term second.** Big line: "The alarm rang: cash on phones in 72 hours". Small line: "Pre-arranged payout from the regional risk pool".
+- **Metaphor first, technical term second.** Big line: "Pre-arranged insurance and financing paid out: cash on phones in 72 hours". Small line: "Pre-arranged payout from the regional risk pool".
 - Disasters are real and serious. Describe what happens to homes, fields and families. No jokes about suffering, no "cute" wording.
-- Basis risk is always shown as damage that wasn't paid for: "The alarm stayed silent, but homes and fields were still wiped out" (flooded, destroyed, blown away). Never "burned".
+- Basis risk is always shown as damage that wasn't paid for: "The insurance didn’t pay out, but homes and fields were still wiped out" (flooded, destroyed, blown away). Never "burned".
 - Islands in close-ups are fictional; the places named (Fiji, Madagascar, Maldives, Tuvalu, Caribbean) are real places from the paper.
 - Mara speaks in first person, one or two sentences, concrete (boat, roof, phone, well, cousin).
 

@@ -6,9 +6,10 @@ import { frame } from './common.js';
 
 (async () => {
   const C = await loadContent(['ui']);
-  frame(C);
+  frame(C, 'howto');
   const text = await fetch('content/how-to-play.md').then(r => r.text());
-  const back = `<p class="back"><a class="btn" href="index.html">${esc(C.ui.howto.back)}</a></p>`;
-  document.getElementById('doc').innerHTML = md(text).replace('<hr>', back + '<hr>') + back;
-  document.addEventListener('keydown', e => { if (e.key === 'Escape') location.href = 'index.html'; });
+  const back = `<p class="back"><a class="btn-ghost" href="play.html">${esc(C.ui.howto.back)}</a></p>`;
+  const [how, about = ''] = md(text).split(/<hr\s*\/?>/);
+  document.getElementById('doc').innerHTML = `<div class="howto-how">${how}</div><div class="howto-about">${about}${back}</div>`;
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') location.href = 'play.html'; });
 })();
