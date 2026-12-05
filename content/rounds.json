@@ -1,5 +1,5 @@
 {
-  "_note": "ai = per-round drift [dx,dy] applied by the AI world. clip = the disaster shown in Climate News before the round. mara = [line if the round moved toward Cooperative Resilience, line otherwise].",
+  "_note": "ai = per-round drift [dx,dy] applied by the AI world. clip = the disaster shown in Climate News before the round. mara = [line if the round moved toward Cooperative Resilience, line otherwise]. event = the event card shown after Climate News (the round's action cards respond to it).",
   "timing_seconds": {
     "cartoon": 8,
     "deal": 60,
@@ -11,14 +11,14 @@
     {
       "years": "2026–30",
       "clip": "typhoon",
-      "news": "Aid budgets shrink, a cheap AI insurance boom begins.",
+      "news": "A Category 5 cyclone hits. The regional pool pays out in 72 hours.",
       "ai": [
         -8,
         -10
       ],
       "mara": [
-        "The storm took our roof. The money came in three days, so we rebuilt before the rains.",
-        "The storm took our roof. We waited months for help and borrowed from my uncle."
+        "The second count found us. This time the money reached the outer islands too.",
+        "The pool paid the government in three days. Out here on the outer island, we got nothing."
       ],
       "ai_status": [
         "AI · ready",
@@ -28,19 +28,27 @@
         "AI · ready",
         "AI · offering you a deal",
         "AI · brokering"
-      ]
+      ],
+      "event": {
+        "kicker": "Event card 1 · from Scenario 1: Cooperative Resilience",
+        "title": "Fast money, wrong people",
+        "body": [
+          "A Category 5 cyclone hits and the regional pool pays out in 72 hours, as designed. A civil-society audit then finds that outer-island fishers and informal market workers received nothing: they are not in the registry, and the trigger data was too coarse to capture their damage. Newspapers call it “fast money, wrong people.”"
+        ],
+        "term": "Basis risk · exclusion from social registries"
+      }
     },
     {
       "years": "2030–35",
       "clip": "sea",
-      "news": "Heavy rains and a king tide flood low-lying towns. Debt costs keep rising.",
+      "news": "Heavy rains and a king tide flood low-lying towns. Help is slower to come.",
       "ai": [
         -6,
         -8
       ],
       "mara": [
-        "Our own team saw the flood coming. The payout reached us before the water went down.",
-        "The insurance didn’t pay out. The model said the rain was normal, but our house was flooded to the windows."
+        "Prices went up everywhere, but our pool held. The flood payout still came.",
+        "Every country is on its own now. We borrowed again after the flood."
       ],
       "ai_status": [
         "AI · offering you a deal",
@@ -50,19 +58,28 @@
         "AI · wants a pool with you",
         "AI · thinking…",
         "AI · ready"
-      ]
+      ],
+      "event": {
+        "kicker": "Event card 2 · from Scenario 4: Retrenchment & Exposure",
+        "title": "Every country for itself",
+        "body": [
+          "A new UN Secretary-General puts business continuity first (UN80), and candidates campaign on peace and security; climate resilience moves to the back burner. Knowledge sharing between islands stays at the surface, and countries turn inward.",
+          "Reinsurers raise risk premiums. Private investors attach strings and bargain for tax breaks, so governments collect less. Debt keeps rising, and countries with low credit ratings make no progress. Islands cannot keep pace with the losses, and more people leave."
+        ],
+        "term": "Decline of multilateralism · risk-based pricing · debt distress · displacement"
+      }
     },
     {
       "years": "2035–40",
       "clip": "landslide",
-      "news": "Weeks of rain loosen the hillsides. Families start to move.",
+      "news": "Weeks of rain bring down a hillside. The insurance does not pay.",
       "ai": [
         -4,
         -6
       ],
       "mara": [
-        "We had mapped the slope and moved the school in time. When the hill came down, the payout followed us.",
-        "The hill came down on the road to the school. Nobody had planned for it, and we waited months for help."
+        "This time our own team checked the model. The payout came, and we could see why.",
+        "The model said it wasn’t a disaster. The hill came down on the school road anyway, and we waited months for help."
       ],
       "ai_status": [
         "AI · thinking…",
@@ -72,7 +89,16 @@
         "AI · ready",
         "AI · ready",
         "AI · thinking…"
-      ]
+      ],
+      "event": {
+        "kicker": "Event card 3 · from Scenario 3: Managed Dependency",
+        "title": "Insured on paper",
+        "body": [
+          "Weeks of heavy rain bring a hillside down onto the main road and a school. The government is fully insured: a donor paid most of the premium, on condition that its contractor ran the risk model. But the proprietary model, calibrated on data from elsewhere, says the rainfall stayed below the trigger, and nothing pays out.",
+          "When the government asks to see the model, it is told the model is commercially confidential. The same month, a new resilience loan arrives, with conditions written abroad."
+        ],
+        "term": "Basis risk · proprietary parametric model · tied aid and donor-drafted terms"
+      }
     }
   ]
 }

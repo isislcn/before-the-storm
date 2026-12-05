@@ -30,17 +30,18 @@ function visual(v, L) {
 const list = (items, cls = '') => `<ul class="pts ${cls}">${items.map(t => `<li>${esc(t)}</li>`).join('')}</ul>`;
 
 function card(f, o, i, total, L, sup) {
-  const head = `<header class="sc-head">${quadIcon(f.id)}<div><p class="kicker">${esc(f.n)} · ${esc(f.axes)}</p>` +
+  const badge = f.avoid && f.path ? ` <span class="avoid-badge">${esc(L.avoid)}</span>` : '';
+  const head = `<header class="sc-head">${quadIcon(f.id)}<div><p class="kicker">${esc(f.n)} · ${esc(f.axes)}${badge}</p>` +
     `<h3 style="color:${o.color}">${esc(o.name)}${sup(f.refs)}</h3><p class="tagline">${esc(f.tagline)}</p></div>` +
     `<span class="count">${esc(fill(L.count, { n: i + 1, total }))}</span></header>`;
-  if (f.avoid) {
+  if (f.avoid && !f.path) { // short form, for a scenario that is not built out
     return `<article class="scard avoid" style="--c:${o.color}" id="future-${f.id}" aria-label="${esc(o.name)}">${head}
       <p class="avoid-note"><span class="avoid-badge">${esc(L.avoid)}</span> ${esc(f.note)}</p>
       <div class="sc-body"><div>${visual(f.visual, L)}</div>
       <div><h4>${esc(L.looks)}</h4>${list(f.looks)}<h4>${esc(f.act_label)}</h4><p><a href="#five">${esc(f.act_link)}</a></p></div></div></article>`;
   }
   const path = `<h4>${esc(L.path)}</h4><ol class="path">${f.path.map(p => `<li><span class="y">${esc(p.y)}</span><span>${esc(p.t)}${sup(p.refs)}</span></li>`).join('')}</ol>`;
-  return `<article class="scard" style="--c:${o.color}" id="future-${f.id}" aria-label="${esc(o.name)}">${head}
+  return `<article class="scard${f.avoid ? ' avoid' : ''}" style="--c:${o.color}" id="future-${f.id}" aria-label="${esc(o.name)}">${head}
     <blockquote class="vig"><span class="when">${esc(f.vignette.when)}</span>${esc(f.vignette.text)}</blockquote>
     <div class="sc-body">
       <div>${visual(f.visual, L)}${path}</div>

@@ -15,6 +15,7 @@ import { renderGaps } from './ui/gaps.js';
 import { renderClipStrip } from './ui/clipStrip.js';
 import { renderTray } from './ui/tray.js';
 import { renderMara } from './ui/mara.js';
+import { renderEvent } from './ui/event.js';
 import { renderWildcard, setWildTime, FLASH_MS } from './ui/wildcard.js';
 import { renderDebrief } from './ui/debrief.js';
 import { renderPicker } from './ui/picker.js';
@@ -38,7 +39,9 @@ function render() {
   ['phase', 'left', 'right'].forEach(id => { $(id).hidden = !inGame; });
   $('clip').hidden = $('tray').hidden = !inGame || ph === 'debrief';
   const voted = inGame && ph === 'wildcard' && S.wild.done;
-  renderMara($('mara'), C, S || {}, inGame && S.mara.open && (ph !== 'wildcard' || voted) && ph !== 'debrief');
+  const evOpen = inGame && !!(S.ev && S.ev.open) && ph !== 'wildcard' && ph !== 'debrief';
+  renderEvent($('event'), C, S, evOpen);
+  renderMara($('mara'), C, S || {}, inGame && !evOpen && S.mara.open && (ph !== 'wildcard' || voted) && ph !== 'debrief');
   renderWildcard($('wildcard'), C, inGame && ph === 'wildcard' && !voted);
   renderDebrief($('end'), C, S, inGame && ph === 'debrief');
   if (!inGame) { setTimer(C.ui.timer.players_ready, C.ui.timer.players_ready_value, false); return; }
@@ -59,10 +62,10 @@ function afterPhaseStart() {
   if (ph === 'wildcard' && S.wild.done) { afterWildVote(); return; } // reloaded between the vote and the resume
   if (ph === 'decide' && G.wildDue(S)) { triggerWild('decide', G.phaseSeconds('decide') * 1000); return; } // deal window was cut short
   // Climate News plays this round's disaster once (10 s); the rest of the round holds its last frame.
-  if (ph === 'cartoon') world.play(rd.clip, showPendingMara);
-  if (ph === 'deal') { showPendingMara(); if (aiOpen == null && G.dealOf(S) == null) aiOpen = (dealOffers(C, S)[0] || {}).id ?? null; }
+  if (ph === 'cartoon') world.play(rd.clip, showPending);
+  if (ph === 'deal') { showPending(); if (aiOpen == null && G.dealOf(S) == null) aiOpen = (dealOffers(C, S)[0] || {}).id ?? null; }
   // The wildcard interrupts the deal window of round 2 or 3, 15 s in (deal timer pauses, then resumes).
-  if (ph === 'deal' && G.wildDue(S)) wildT = setTimeout(() => { if (S && S.phase === 'deal' && G.wildDue(S)) triggerWild('deal', S.phaseEndsAt - Date.now()); }, reducedMotion() ? 3000 : 15000);
+  if (ph === 'deal' && G.wildDue(S)) armWild(reducedMotion() ? 3000 : 15000);
   if ((ph === 'deal' || ph === 'decide' || ph === 'disaster') && world.current() === 'overview') world.show(rd.clip);
   if (ph === 'disaster' && !S.who) momentT = setTimeout(revealMoment, reducedMotion() ? 300 : 1200);
   // Wildcard: the alert flashes first; once it shrinks to a bar, the camera flies to Tuvalu: 3 s of sea rise, then the boats.
@@ -71,8 +74,18 @@ function afterPhaseStart() {
   lastSpoken = -1;
   announce(fill(C.ui.timer.announce_phase, { phase: C.ui.phases[ph], time: fmt(G.phaseSeconds(ph)) }));
   timer.run(S.phaseEndsAt);
+  if (S.ev && S.ev.open && S.ev.left != null) timer.stop(); // reloaded while reading the event card: the clock stays held
   render();
   if (ph === 'deal') showOffer();
+}
+/** The wildcard waits while the event card is open. */
+function armWild(ms) {
+  clearTimeout(wildT);
+  wildT = setTimeout(() => {
+    if (!S || S.phase !== 'deal' || !G.wildDue(S)) return;
+    if (S.ev && S.ev.open) { armWild(5000); return; }
+    triggerWild('deal', S.phaseEndsAt - Date.now());
+  }, ms);
 }
 function enter(phase, s = S) { set(G.startPhase(s, phase, Date.now())); afterPhaseStart(); }
 
@@ -137,6 +150,24 @@ function showOffer() {
   const o = aiOpen && window.innerWidth >= 900 && document.getElementById('offer-' + aiOpen);
   if (o) o.scrollIntoView({ block: 'nearest', behavior: reducedMotion() ? 'auto' : 'smooth' });
 }
+/** After Climate News: the event card first (the clock holds while it is read), then Mara. */
+function showPending() {
+  if (!S || (S.ev && S.ev.open)) return;
+  if (G.eventDue(S) && (S.phase === 'cartoon' || S.phase === 'deal')) {
+    timer.stop();
+    set(G.openEvent(S, S.phaseEndsAt - Date.now()));
+    refocus('#event button');
+    return;
+  }
+  showPendingMara();
+}
+function closeEventNow() {
+  const held = S.ev && S.ev.left != null;
+  set(G.closeEvent(S, Date.now()));
+  if (held) timer.run(S.phaseEndsAt);
+  showPendingMara();
+  refocus('#mara button');
+}
 /** Mara waits until the Climate News clip has finished, so she never covers the disaster. */
 function showPendingMara() {
   if (!S || !S.maraNext) return;
@@ -146,7 +177,7 @@ function showPendingMara() {
 }
 function choose(i) {
   if (!S || (S.phase !== 'deal' && S.phase !== 'decide')) return;
-  const d = C.roles.find(r => r.id === S.role).dec[i];
+  const d = G.deckOf(C.roles.find(r => r.id === S.role), S.round)[i];
   const wasDeal = S.phase === 'deal';
   let s = G.openMara(G.selectCard(S, i), d.mara, d.mood, C.ui.mara.tags.pick);
   if (wasDeal) enter('decide', s); else set(s);
@@ -183,7 +214,11 @@ function wildChoose(i) {
   refocus('#mara button');
   wildT = setTimeout(afterWildVote, 8000);
 }
-function skip() { if (S && S.phase !== 'debrief') { timer.stop(); onEnd(); } }
+function skip() {
+  if (!S || S.phase === 'debrief') return;
+  if (S.ev && S.ev.open) S = G.closeEvent(S, Date.now(), false);
+  timer.stop(); onEnd();
+}
 function changeRole() {
   if (S && S.phase !== 'debrief' && !window.confirm(C.ui.role.confirm_change)) return;
   toPicker();
@@ -211,6 +246,8 @@ function bind() {
     else if (a === 'skip') skip();
     else if (a === 'wild') wildChoose(Number(b.dataset.i));
     else if (a === 'mara-close') closeMaraNow();
+    else if (a === 'event-close') closeEventNow();
+    else if (a === 'event-open') { if (S && !(S.ev && S.ev.open)) { set(G.openEvent(S, null)); refocus('#event button'); } }
     else if (a === 'change-role') changeRole();
     else if (a === 'again') toPicker();
     else if (a === 'deal') { if (S && S.phase === 'deal') { set(G.takeDeal(S, b.dataset.id)); refocus(); } }
@@ -219,7 +256,8 @@ function bind() {
   });
   document.addEventListener('keydown', e => {
     if (e.key !== 'Escape' || !S) return;
-    if (S.mara.open && (S.phase !== 'wildcard' || S.wild.done)) closeMaraNow();
+    if (S.ev && S.ev.open) closeEventNow();
+    else if (S.mara.open && (S.phase !== 'wildcard' || S.wild.done)) closeMaraNow();
     else if (aiOpen) { aiOpen = null; render(); }
   });
 }

@@ -65,7 +65,10 @@
     "one_deal": "You already took a deal this round.",
     "deal_status": "AI · deal with you",
     "deal_hint": "Its move counts in full on the map this round.",
-    "offer_badge": "Deal offer"
+    "offer_badge": "Deal offer",
+    "deal_kicker": "{name} offers you a deal",
+    "offering": "AI · offering you a deal",
+    "ready": "AI · ready"
   },
   "map": {
     "title": "Where is 2040 heading?",
@@ -127,7 +130,7 @@
     "next": "Next round →",
     "see2040": "See 2040 →",
     "deal_lbl": "🤝 Deal offers:",
-    "deal_more": "Or click any AI player. One deal per round.",
+    "deal_more": "One deal per round.",
     "deal_taken": "🤝 Deal with {name} ✓"
   },
   "who": {
@@ -181,7 +184,7 @@
     "five": "Five moves that hold up in every future",
     "five_sub": "From the paper. ✓ = you made this move.",
     "again": "Play again",
-    "insights": "Insights · the real research behind it",
+    "insights": "Insights · the research behind it",
     "deal": "Deal"
   },
   "howto": {
@@ -234,5 +237,11 @@
     "glossary_show": "Show the {n} terms",
     "refs_show": "Show all {n} notes and how to cite the paper"
   },
-  "canvas_aria": "3D hex map of the world. The camera flies to island states and plays recorded climate disasters: a typhoon in Fiji, drought in Madagascar, rising sea in the Maldives, and families leaving Tuvalu by boat."
+  "canvas_aria": "3D hex map of the world. The camera flies to island states and plays recorded climate disasters: a typhoon in Fiji, drought in Madagascar, rising sea in the Maldives, and families leaving Tuvalu by boat.",
+  "event": {
+    "aria": "Event card",
+    "got_it": "Respond to it →",
+    "reopen": "Event card",
+    "term_lbl": "Real-world terms"
+  }
 }

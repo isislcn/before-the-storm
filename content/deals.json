@@ -1,0 +1,389 @@
+{
+  "_note": "offers[your role] = deals AI players may offer you. Each round up to 3 are drawn at random (seeded, one per partner). Taking one: that partner's move this round is the offer, counted in full (dx/dy ×1) instead of its own card at 0.25×.",
+  "offers": {
+    "pac": [
+      {
+        "from": "risk",
+        "t": "Co-design a trigger on your data",
+        "d": "We price the cover; your data team sets and checks the trigger.",
+        "term": "Co-designed parametric trigger",
+        "dx": 8,
+        "dy": 14
+      },
+      {
+        "from": "sth",
+        "t": "We co-pay your pool premium",
+        "d": "Southern partners pay part of your regional pool premium for five years.",
+        "term": "South-South co-financing of premiums",
+        "dx": 16,
+        "dy": 6
+      },
+      {
+        "from": "nth",
+        "t": "Co-design your data system with us",
+        "d": "Earth observation, analytics and a management model, designed with your government and run by your team.",
+        "term": "Co-designed earth observation and risk analytics",
+        "dx": 6,
+        "dy": 20
+      },
+      {
+        "from": "car",
+        "t": "Adopt our last-mile delivery model",
+        "d": "How Caribbean governments get payouts to households by phone within days. We help you adapt it.",
+        "term": "South-South transfer: last-mile delivery model",
+        "dx": 8,
+        "dy": 14
+      },
+      {
+        "from": "ind",
+        "t": "Pool our data and analytics through the regional pools",
+        "d": "Collect and analyse risk data together across both regions; each government keeps its own data.",
+        "term": "Regional pool data and analytics collaboration",
+        "dx": 10,
+        "dy": 16
+      },
+      {
+        "from": "mdb",
+        "t": "Swap debt for resilience",
+        "d": "We cancel part of your debt; the savings go into premiums and preparedness.",
+        "term": "Debt-for-resilience swap",
+        "dx": 14,
+        "dy": 8
+      },
+      {
+        "from": "car",
+        "t": "Negotiate pause clauses together",
+        "d": "Our lenders agreed to pause clauses after Hurricane Maria. We share how, and back your request.",
+        "term": "SIDS collective negotiation of climate-resilient debt clauses",
+        "dx": 10,
+        "dy": 12
+      }
+    ],
+    "car": [
+      {
+        "from": "mdb",
+        "t": "Swap debt for resilience",
+        "d": "We refinance part of your debt; the savings pay your pool premiums.",
+        "term": "Debt-for-resilience swap",
+        "dx": 14,
+        "dy": 8
+      },
+      {
+        "from": "ind",
+        "t": "Teach us how your pool works",
+        "d": "We cover your experts’ time; you train our new pool team.",
+        "term": "South-South knowledge exchange",
+        "dx": 6,
+        "dy": 14
+      },
+      {
+        "from": "nth",
+        "t": "Co-design your data system with us",
+        "d": "Earth observation, analytics and a management model, designed with your government and run by your team.",
+        "term": "Co-designed earth observation and risk analytics",
+        "dx": 6,
+        "dy": 20
+      },
+      {
+        "from": "sth",
+        "t": "Swap debt for resilience",
+        "d": "Southern partners cancel part of your debt; the savings go into premiums and preparedness.",
+        "term": "Debt-for-resilience swap",
+        "dx": 14,
+        "dy": 8
+      },
+      {
+        "from": "pac",
+        "t": "Pool our data and analytics through the regional pools",
+        "d": "Pacific and Caribbean pools share data collection and analytics; each government keeps its own data.",
+        "term": "Regional pool data and analytics collaboration",
+        "dx": 10,
+        "dy": 16
+      },
+      {
+        "from": "pac",
+        "t": "Negotiate pause clauses together",
+        "d": "We share what we learned from our lenders and ask for pause clauses as one bloc.",
+        "term": "SIDS collective negotiation of climate-resilient debt clauses",
+        "dx": 10,
+        "dy": 12
+      },
+      {
+        "from": "ind",
+        "t": "Negotiate pause clauses together",
+        "d": "Our debt talks start next year. Share your lessons, and we bargain side by side.",
+        "term": "SIDS collective negotiation of climate-resilient debt clauses",
+        "dx": 10,
+        "dy": 12
+      }
+    ],
+    "ind": [
+      {
+        "from": "mdb",
+        "t": "Starter capital for your pool",
+        "d": "We put up anchor capital so your joint regional insurance pool can launch.",
+        "term": "Anchor capital for an AIS pool",
+        "dx": 18,
+        "dy": 10
+      },
+      {
+        "from": "car",
+        "t": "Learn from our pool, run your own",
+        "d": "Caribbean experts help you design your pool; you keep the rules and the data.",
+        "term": "Triangular cooperation",
+        "dx": 8,
+        "dy": 16
+      },
+      {
+        "from": "nth",
+        "t": "Co-design your data system with us",
+        "d": "Earth observation, analytics and a management model, designed with your government and run by your team.",
+        "term": "Co-designed earth observation and risk analytics",
+        "dx": 6,
+        "dy": 20
+      },
+      {
+        "from": "sth",
+        "t": "Adopt our last-mile delivery model",
+        "d": "Digital payment rails we use for social transfers, shared so payouts reach households within days.",
+        "term": "South-South transfer: last-mile delivery model",
+        "dx": 8,
+        "dy": 14
+      },
+      {
+        "from": "pac",
+        "t": "Pool our data and analytics through the regional pools",
+        "d": "Join the Pacific pool’s data and analytics work while your own pool gets started.",
+        "term": "Regional pool data and analytics collaboration",
+        "dx": 10,
+        "dy": 16
+      },
+      {
+        "from": "nth",
+        "t": "Swap debt for resilience",
+        "d": "Northern donors cancel part of your debt; the savings go into premiums and preparedness.",
+        "term": "Debt-for-resilience swap",
+        "dx": 14,
+        "dy": 8
+      },
+      {
+        "from": "car",
+        "t": "Negotiate pause clauses together",
+        "d": "We share how we won pause clauses and join your talks with lenders.",
+        "term": "SIDS collective negotiation of climate-resilient debt clauses",
+        "dx": 10,
+        "dy": 12
+      }
+    ],
+    "sth": [
+      {
+        "from": "pac",
+        "t": "Back our island data platform",
+        "d": "Fund the platform; the data stays with the islands.",
+        "term": "South-South technology transfer",
+        "dx": 6,
+        "dy": 18
+      },
+      {
+        "from": "un",
+        "t": "Co-finance through the Global Alliance",
+        "d": "We match your premium support with the pools that need it most.",
+        "term": "Global Alliance matchmaking",
+        "dx": 16,
+        "dy": 6
+      },
+      {
+        "from": "ind",
+        "t": "Share your technology know-how with our new pool",
+        "d": "Help us build the payment and data systems; our government runs them.",
+        "term": "South-South technology transfer",
+        "dx": 8,
+        "dy": 18
+      },
+      {
+        "from": "mdb",
+        "t": "Co-finance a debt-for-resilience swap",
+        "d": "Join us in swapping island debt for premiums and preparedness.",
+        "term": "Debt-for-resilience swap",
+        "dx": 16,
+        "dy": 6
+      },
+      {
+        "from": "car",
+        "t": "Co-deliver last-mile payouts with us",
+        "d": "Bring your digital payment know-how to our households; we bring the registry.",
+        "term": "South-South transfer: last-mile delivery model",
+        "dx": 8,
+        "dy": 14
+      }
+    ],
+    "nth": [
+      {
+        "from": "un",
+        "t": "Fund the know-how swaps",
+        "d": "Pay for Caribbean experts to train Pacific and Indian Ocean teams; the islands set the agenda.",
+        "term": "Triangular cooperation",
+        "dx": 8,
+        "dy": 16
+      },
+      {
+        "from": "car",
+        "t": "Pay premiums through our pool for five years",
+        "d": "Multi-year premium support through the Caribbean pool, not one-off grants.",
+        "term": "Multi-year premium support",
+        "dx": 16,
+        "dy": 8
+      },
+      {
+        "from": "pac",
+        "t": "Co-design our earth observation system",
+        "d": "Your satellites and analysts, our priorities, our management model.",
+        "term": "Co-designed earth observation and risk analytics",
+        "dx": 6,
+        "dy": 20
+      },
+      {
+        "from": "mdb",
+        "t": "Join a debt-for-resilience swap",
+        "d": "We structure it; you fund part of the debt relief.",
+        "term": "Debt-for-resilience swap",
+        "dx": 16,
+        "dy": 6
+      },
+      {
+        "from": "risk",
+        "t": "Back the first loss on island micro-insurance",
+        "d": "Your grant absorbs early losses while the market learns to price the outer islands.",
+        "term": "First-loss guarantee (blended finance)",
+        "dx": 14,
+        "dy": 6
+      }
+    ],
+    "mdb": [
+      {
+        "from": "risk",
+        "t": "Build a pool together: you take the first loss",
+        "d": "We bring reinsurance capacity; you absorb the first layer of losses so cover stays affordable.",
+        "term": "Blended finance: first-loss layer",
+        "dx": 18,
+        "dy": 4
+      },
+      {
+        "from": "car",
+        "t": "Write pause clauses into our loans",
+        "d": "Repayments pause after a disaster, so recovery comes before debt service.",
+        "term": "Climate-resilient debt clause",
+        "dx": 12,
+        "dy": 10
+      },
+      {
+        "from": "risk",
+        "t": "Back our last-mile data project with a first-loss layer",
+        "d": "We build data collection and payout channels for the outer islands; your first-loss funding lets it start.",
+        "term": "First-loss guarantee (blended finance)",
+        "dx": 14,
+        "dy": 8
+      },
+      {
+        "from": "ind",
+        "t": "Fund our debt-for-resilience swap",
+        "d": "Refinance part of our debt; the savings capitalise our new pool.",
+        "term": "Debt-for-resilience swap",
+        "dx": 14,
+        "dy": 8
+      },
+      {
+        "from": "pac",
+        "t": "Finance our earth observation data; we run it",
+        "d": "Long-term finance for the data system, with our team in charge.",
+        "term": "Co-designed earth observation and risk analytics",
+        "dx": 6,
+        "dy": 18
+      }
+    ],
+    "risk": [
+      {
+        "from": "mdb",
+        "t": "Reinsure a pool we anchor",
+        "d": "We take the first loss; you cover the layers above, at a lower price.",
+        "term": "Blended finance: first-loss layer",
+        "dx": 16,
+        "dy": 4
+      },
+      {
+        "from": "pac",
+        "t": "Price on our data",
+        "d": "Use our island data and publish your model; we bring you a bigger market.",
+        "term": "Open methodology and local calibration",
+        "dx": 6,
+        "dy": 16
+      },
+      {
+        "from": "mdb",
+        "t": "We take the first loss on your last-mile project",
+        "d": "Start micro-insurance and data collection on the outer islands; we absorb the first losses.",
+        "term": "First-loss guarantee (blended finance)",
+        "dx": 16,
+        "dy": 8
+      },
+      {
+        "from": "car",
+        "t": "Pay out through our last-mile channels",
+        "d": "Use our phone-based social transfers to reach policyholders within days.",
+        "term": "Public–private last-mile delivery",
+        "dx": 10,
+        "dy": 10
+      },
+      {
+        "from": "nth",
+        "t": "Grant cover for the first losses",
+        "d": "Our grant takes early losses on new island products while you build a track record.",
+        "term": "First-loss guarantee (blended finance)",
+        "dx": 14,
+        "dy": 6
+      }
+    ],
+    "un": [
+      {
+        "from": "sth",
+        "t": "Broker our premium support",
+        "d": "Help us route co-financing to the island pools that need it.",
+        "term": "South-South co-financing of premiums",
+        "dx": 18,
+        "dy": 6
+      },
+      {
+        "from": "ind",
+        "t": "Broker our pool’s launch",
+        "d": "Connect us with the Caribbean and Pacific pools and with anchor investors.",
+        "term": "Triangular cooperation",
+        "dx": 10,
+        "dy": 14
+      },
+      {
+        "from": "nth",
+        "t": "Broker our earth observation partnerships",
+        "d": "Match our data programmes to islands that will own and run them.",
+        "term": "Co-designed earth observation and risk analytics",
+        "dx": 8,
+        "dy": 16
+      },
+      {
+        "from": "mdb",
+        "t": "Broker debt-for-resilience swaps",
+        "d": "Bring creditors and island governments to one table.",
+        "term": "Debt-for-resilience swap",
+        "dx": 16,
+        "dy": 6
+      },
+      {
+        "from": "car",
+        "t": "Take our last-mile model to other islands",
+        "d": "Broker the exchange; we send the experts.",
+        "term": "Triangular cooperation",
+        "dx": 8,
+        "dy": 16
+      }
+    ]
+  }
+}

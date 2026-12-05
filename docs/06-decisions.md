@@ -27,3 +27,5 @@ Claude Code: use these. Do not ask the owner.
 | Pages | `index.html` (landing: Insights, the paper visualised, with all 44 references), `play.html` (game), `how-to-play.html` (how to play + about, one screen), `insights.html` (redirect to `index.html`) |
 | Header links | "How to play" and "Insights · the real research behind it" open in the same tab; the game resumes from `localStorage` on return |
 | Credits | "Based on *Financing Resilience Toward 2040*, NYU Center for Global Affairs × UNOSSC, November 2026" in footer of every page |
+
+- **Event cards (Dec 2026).** Rounds 1–3 open with an event card from the workshop scenarios (`rounds[].event`): round 1 "Fast money, wrong people" (Scenario 1), round 2 "Every country for itself" (Scenario 4), round 3 "Insured on paper" (Scenario 3). The clock holds while the card is read. Each role answers with that round's own three cards (`roles[].decks[n]`). `dec` is the fallback deck.

@@ -391,14 +391,17 @@
     },
     {
       "id": "bl",
-      "n": "Scenario to avoid",
+      "n": "Scenario 4",
       "axes": "Cooperation ↓ · SIDS agency ↓",
       "avoid": true,
-      "tagline": "Finance and capacity both erode.",
-      "note": "Not built out in the paper. It is the cost of inaction: the outcome the five no-regret moves are designed to prevent.",
+      "tagline": "Every country for itself. Multilateral support thins, and each disaster is paid for after the fact.",
+      "vignette": {
+        "when": "September 2040",
+        "text": "A Category 5 cyclone crosses the same islands. No payout arrives: reinsurers raised the premium beyond what the government could afford, and the donors who once helped pay it stopped. The government borrows again at a rate set by its credit rating. Outer-island losses go uncounted: the islands own no risk data and have no team to collect it."
+      },
       "visual": {
         "type": "bars",
-        "title": "Where inaction leads",
+        "title": "Where retrenchment leads",
         "bars": [
           {
             "t": "International finance",
@@ -407,24 +410,60 @@
           },
           {
             "t": "SIDS capacity",
-            "v": 15,
+            "v": 20,
             "up": false
           },
           {
-            "t": "Ex-post emergency borrowing",
-            "v": 85,
+            "t": "Risk premiums and debt",
+            "v": 80,
+            "up": true,
+            "good": false
+          },
+          {
+            "t": "Displacement",
+            "v": 70,
             "up": true,
             "good": false
           }
         ]
       },
+      "path": [
+        {
+          "y": "2026",
+          "t": "Aid shrinks; UN80 reform puts business continuity first"
+        },
+        {
+          "y": "2030",
+          "t": "Knowledge sharing stays shallow; states turn inward"
+        },
+        {
+          "y": "2035",
+          "t": "Premiums rise; private money brings strings and tax breaks"
+        },
+        {
+          "y": "2040",
+          "t": "Another cyclone, another emergency loan; more people leave"
+        }
+      ],
       "looks": [
-        "Every disaster financed ex post: loans, reallocations, slow aid",
-        "Debt rises with each event",
-        "Protection gap widens across all SIDS"
+        "SIDS cannot keep pace with the rate of loss",
+        "Every disaster paid for after the fact, with loans and slow aid",
+        "Private money comes with strings and tax breaks",
+        "Debt rises; low-rated states make no progress"
+      ],
+      "watch": [
+        "Climate resilience slipping down the UN agenda",
+        "Risk premiums rising faster than cover",
+        "Knowledge exchanges cancelled or kept at the surface",
+        "Displacement rising with no fund attached"
       ],
       "act_label": "Avoid it",
-      "act_link": "Start the five moves now ↓",
+      "act": [
+        "Protect premiums in national budgets through downturns",
+        "Lock in multi-year and pause-clause terms before rates rise",
+        "Make South-South exchange institutional"
+      ],
+      "key": "Retrenchment is not one decision but many small exits. The bill arrives later, as debt and displacement.",
       "refs": []
     }
   ],
@@ -544,7 +583,10 @@
         "SIDS-owned risk data and triggers",
         "South-South knowledge exchange",
         "South-South technology transfer",
-        "Triangular cooperation"
+        "Triangular cooperation",
+        "Independent payout audit",
+        "SIDS collective negotiation",
+        "SIDS collective negotiation of climate-resilient debt clauses"
       ],
       "game": "‘Train your own data team’, ‘Teach other islands’",
       "name": "Capacity",
@@ -563,7 +605,9 @@
         "SIDS-owned risk data and triggers",
         "Open methodology and local calibration",
         "Data-sovereignty condition",
-        "South-South technology transfer"
+        "South-South technology transfer",
+        "Inclusive social registry (last-mile targeting)",
+        "Untied aid"
       ],
       "game": "‘Open your model’, ‘Islands own the data’ rule",
       "name": "Data ownership",
@@ -582,7 +626,8 @@
         "AIS regional risk pool",
         "Anchor capital for an AIS pool",
         "Regional risk-pool premium (PCRIC)",
-        "South-South co-financing of premiums"
+        "South-South co-financing of premiums",
+        "Joint reinsurance purchasing"
       ],
       "game": "‘Start your own joint regional insurance pool’, ‘Starter money for a new pool’",
       "name": "Regional pooling",

@@ -25,7 +25,7 @@ export function playSkipGame(C, role, seed, pickFn = () => 0, wildOpt = 2) {
 }
 
 (async () => {
-  const C = await loadContent(['roles', 'rounds', 'wildcards', 'outcomes', 'ui', 'clips', 'insights']);
+  const C = await loadContent(['roles', 'rounds', 'deals', 'wildcards', 'outcomes', 'ui', 'clips', 'insights']);
   G.useContent(C);
 
   // Quadrants
@@ -71,15 +71,21 @@ export function playSkipGame(C, role, seed, pickFn = () => 0, wildOpt = 2) {
 
   // Deals: one per round, the partner plays its offer and counts in full
   let dg = G.createGame({ role: 'pac', seed: 21 });
-  dg = G.takeDeal(dg, 'sth'); const dg2 = G.takeDeal(dg, 'nth');
-  ok(G.dealOf(dg2) === 'sth', 'only one deal per round (a second deal is ignored)');
-  const sth = C.roles.find(r => r.id === 'sth');
+  const [p1, p2] = G.roundOffers(dg).map(o => o.from);
+  dg = G.takeDeal(dg, p1); const dg2 = G.takeDeal(dg, p2);
+  ok(G.dealOf(dg2) === p1, 'only one deal per round (a second deal is ignored)');
+  const ro = G.roundOffers(dg);
+  ok(ro.length === 3 && new Set(ro.map(o => o.from)).size === 3, 'each round draws 3 offers from different partners');
+  ok(JSON.stringify(G.roundOffers(G.createGame({ role: 'pac', seed: 21 }))) === JSON.stringify(ro), 'the same seed draws the same offers');
+  ok(G.dealOf(G.takeDeal(G.createGame({ role: 'mdb', seed: 1 }), 'nth')) == null, 'no deal with a partner that made your role no offer');
+  ok(G.offersFor('mdb').some(o => o.from === 'risk' && /first-loss/i.test(o.term)), 'Risk Market can offer Dev Banks a first-loss deal');
+  const sth = C.roles.find(r => r.id === p1);
   dg = G.applyAiPicks(G.applyPick(dg, 0), G.rngFor(21, 0));
-  ok(dg.aiPicks[0].sth === leanIndex(sth), 'the deal partner plays the offer it made');
+  ok(dg.aiPicks[0][p1] === leanIndex(sth, G.deckOf(sth, 0)), 'the deal partner plays the offer it made');
   const noDeal = G.applyRoundDrift(G.applyAiPicks(G.applyPick(G.createGame({ role: 'pac', seed: 21 }), 0), G.rngFor(21, 0)));
   const withDeal = G.applyRoundDrift(dg);
-  const off = sth.dec[leanIndex(sth)];
-  const want = G.clamp(noDeal.hist[1].x - 0.25 * sth.dec[noDeal.aiPicks[0].sth].dx + off.dx);
+  const d0 = G.deckOf(sth, 0), off = G.offerFrom(dg, p1);
+  const want = G.clamp(noDeal.hist[1].x - 0.25 * d0[noDeal.aiPicks[0][p1]].dx + off.dx);
   ok(Math.abs(withDeal.hist[1].x - want) < 1e-9, 'the deal partner\'s move counts 1× instead of 0.25×');
 
   // Seeded full games

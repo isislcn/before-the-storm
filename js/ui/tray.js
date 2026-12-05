@@ -1,6 +1,6 @@
 // Decision tray: round title, news/phase note, 3 decision cards (or "who gained what"), main button.
 import { esc, fill, patch, pills, termLine } from './dom.js';
-import { whoGained, isLastRound, dealOf } from '../state.js';
+import { whoGained, isLastRound, dealOf, deckOf, offerFrom } from '../state.js';
 import { dealOffers } from './aiList.js';
 
 function whoHtml(C, state) {
@@ -11,7 +11,7 @@ function whoHtml(C, state) {
     return `<div class="row"><b>${esc(ui.rows[g])}</b>${items || `<span class="muted">${esc(ui.nothing)}</span>`}</div>`;
   };
   const deal = (state.deals || [])[state.round];
-  const ai = C.roles.filter(r => picks[r.id] != null).map(r => `<li>${fill(esc(ui.ai_row), { name: `<b>${esc(r.name)}</b>`, t: esc(r.dec[picks[r.id]].t) })}${r.id === deal ? ` <span class="pill g">${esc(ui.deal)}</span>` : ''}</li>`).join('');
+  const ai = C.roles.filter(r => picks[r.id] != null).map(r => `<li>${fill(esc(ui.ai_row), { name: `<b>${esc(r.name)}</b>`, t: esc(((r.id === deal && offerFrom(state, r.id)) || deckOf(r, state.round)[picks[r.id]]).t) })}${r.id === deal ? ` <span class="pill g">${esc(ui.deal)}</span>` : ''}</li>`).join('');
   return `<div class="gained" aria-label="${esc(ui.title)}"><span class="kicker">${esc(ui.title)}</span>` +
     ['islands', 'funders', 'market'].map(row).join('') +
     `<details data-k="who-ai"><summary>${esc(ui.ai_title)}</summary><ul>${ai}</ul></details></div>`;
@@ -39,13 +39,14 @@ export function renderTray(el, C, state) {
   else btn = `<button type="button" class="btn" data-act="lock" data-k="main"${ph === 'decide' && state.sel != null ? '' : ' disabled'}>${esc(ui.lock)}</button>`;
   const open = el.querySelector('details[open]') != null;
   const body = locked && state.who ? whoHtml(C, state) :
-    `<div class="cards" role="group" aria-label="${esc(fill(ui.title, { n: state.round + 1, years: rd.years, name: R.name }))}">` + R.dec.map((d, i) => {
+    `<div class="cards" role="group" aria-label="${esc(fill(ui.title, { n: state.round + 1, years: rd.years, name: R.name }))}">` + deckOf(R, state.round).map((d, i) => {
       const on = state.sel === i;
       return `<button type="button" class="card${locked && !on ? ' dim' : ''}" data-act="card" data-i="${i}" data-k="card-${i}" aria-pressed="${on}"${canPick ? '' : ' disabled'}>` +
         `<span class="t">${esc(d.t)}</span><span class="d">${esc(d.d)}</span>` +
         `<span class="rt">${esc(d.term)}</span><span class="fx">${pills(d.fx)}</span></button>`;
     }).join('') + `</div>`;
+  const evBtn = rd.event && ph !== 'cartoon' ? `<button type="button" class="btn2 evbtn" data-act="event-open" data-k="event-open">${esc(C.ui.event.reopen)}</button>` : '';
   const changed = patch(el, `<div class="hd"><div><div class="h">${esc(fill(ui.title, { n: state.round + 1, years: rd.years, name: R.name }))}</div>` +
-    (ph === 'deal' ? dealStrip(C, state) : `<div class="note">${esc(note)}</div>`) + `</div>${btn}</div>${body}`);
+    (ph === 'deal' ? dealStrip(C, state) : `<div class="note">${esc(note)}</div>`) + `</div><div class="hbtns">${evBtn}${btn}</div></div>${body}`);
   if (changed && open) { const d = el.querySelector('details'); if (d) d.open = true; }
 }

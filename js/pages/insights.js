@@ -35,7 +35,6 @@ function linkify(text, urls) {
   const C = await loadContent(['ui', 'insights', 'glossary', 'references', 'outcomes']);
   frame(C, 'insights');
   const I = C.insights, L = C.ui.insights_page, O = C.outcomes.outcomes, P = C.refs.paper;
-  // The "Run the scenario simulation" button (L.play → play.html, class .cta/.btn-ghost) is hidden for now.
   const cite = `<p class="cite">${esc(C.refs.source)}</p>`;
   document.getElementById('doc').innerHTML = `
   <section class="hero panel slide" id="intro">
@@ -49,7 +48,8 @@ function linkify(text, urls) {
         <p class="date">${esc(P.date)}</p>
       </aside>
       <div>${I.hero.lede.map(t => `<p class="lede">${esc(t)}</p>`).join('')}
-        <p class="key">${esc(I.key_message)}</p></div>
+        <p class="key">${esc(I.key_message)}</p>
+        <p class="cta"><a class="btn-ghost" href="play.html">${esc(L.play)}</a></p></div>
     </div>
   </section>
 
