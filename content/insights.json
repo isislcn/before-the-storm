@@ -730,11 +730,12 @@
   },
   "drivers_intro": "By 2040, six drivers will determine whether disaster-risk finance for SIDS is in place before a disaster strikes.",
   "matrix": {
-    "title": "Same six drivers, three futures and the wildcard",
+    "title": "Same six drivers, four futures and the wildcard",
     "cols": [
       "tr",
       "tl",
       "br",
+      "bl",
       "wild"
     ],
     "rows": [
@@ -744,6 +745,7 @@
           "Shocks settled by pre-arranged payouts",
           "Losses hit hardest where cover is thinnest",
           "Rigid triggers miss damage; SIDS absorb unhedged losses",
+          "SIDS cannot keep pace with the rate of loss; every shock becomes a new loan",
           "Slow loss crosses a threshold while cyclones keep striking: no longer insurable, only pre-financeable"
         ]
       },
@@ -753,6 +755,7 @@
           "Financed, scaled, multi-year",
           "Continues, but project-based and unpredictable",
           "High flows, donor-drafted terms",
+          "Knowledge sharing stays shallow; states turn inward as multilateral support thins",
           "Relocation becomes burden-sharing; hosting is South-South cooperation that needs its own financing"
         ]
       },
@@ -762,6 +765,7 @@
           "Joint reinsurance cuts premiums; new products mature",
           "Grows where track records exist; smallest states priced out",
           "Gap narrows on paper; payouts miss the last mile",
+          "Premiums rise beyond reach and donors stop co-paying; private money comes with strings and tax breaks",
           "Reinsurers reprice all low-lying SIDS; capital costs rise decades before the threshold"
         ]
       },
@@ -771,6 +775,7 @@
           "AIS pool by 2030; SIDS lead",
           "Two-speed: Caribbean & Pacific deepen, AIS lags",
           "Capacity regional; national agency weakens",
+          "Pools lose members as premiums lapse; national capacity erodes",
           "Skilled staff leave first; regional bodies take over national functions"
         ]
       },
@@ -780,6 +785,7 @@
           "SIDS-governed platform sets most triggers",
           "Better triggers, externally run, unevenly open",
           "Proprietary models SIDS can’t audit",
+          "No island-owned data and no team to collect it; outer-island losses go uncounted",
           "No habitability index or diaspora registry yet; the data owner decides the declaration"
         ]
       },
@@ -789,6 +795,7 @@
           "MVI sets terms; pause clauses standard",
           "Swaps reach a handful; interest absorbs revenue",
           "Debt deepens reliance on external finance",
+          "Rises with every event; low-rated states make no progress",
           "Taxes shrink but per-capita income may rise, risking concessional access just as need peaks"
         ]
       }

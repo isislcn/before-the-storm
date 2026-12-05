@@ -33,7 +33,7 @@ export function bridgeHTML(I, O, L) {
 export function matrixHTML(I, O, L) {
   const M = I.matrix;
   const col = c => c === 'wild' ? { name: I.wildcard.n, color: 'var(--bad)' } : O[c];
-  return `<section id="matrix"><h2 class="h">${esc(M.title)}</h2>
+  return `<section id="matrix" class="slide"><h2 class="h">${esc(M.title)}</h2>
     <div class="mx-wrap"><table class="mx"><thead><tr><th scope="col"></th>${M.cols.map(c =>
       `<th scope="col" style="--c:${col(c).color}">${esc(col(c).name)}</th>`).join('')}</tr></thead>
     <tbody>${M.rows.map(r => `<tr><th scope="row">${esc(r.d)}</th>${r.c.map((t, k) => `<td style="--c:${col(M.cols[k]).color}">${esc(t)}</td>`).join('')}</tr>`).join('')}</tbody></table></div></section>`;
