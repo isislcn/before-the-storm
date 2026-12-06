@@ -7,7 +7,7 @@ export function fiveHTML(I, O, L) {
   const F = I.five, col = c => c === 'wild' ? { name: F.wild, color: 'var(--bad)' } : O[c];
   const head = `<tr><th scope="col">${esc(F.move)}</th>${COLS.map(c => `<th scope="col" style="--c:${col(c).color}">${esc(col(c).name)}</th>`).join('')}</tr>`;
   const rows = I.five_moves.map((m, i) => `<tr><th scope="row"><span class="n">${i + 1}</span><div>
-      <span class="nm"><b>${esc(m.name)}</b><span class="ftag ${m.robust ? 'ok' : 'cond'}"><span aria-hidden="true">${m.robust ? '✓' : '!'}</span>${esc(m.tag)}</span></span>
+      <span class="nm"><b>${esc(m.name)}</b></span>
       <span class="mt">${esc(m.t)}</span></div></th>
     ${COLS.map(c => `<td style="--c:${col(c).color}">${esc(m.c[c])}</td>`).join('')}</tr>`).join('');
   return `<section id="five" class="slide"><h2 class="h">${esc(F.title)}</h2>

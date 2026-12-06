@@ -13,6 +13,12 @@ function findingHTML(E) {
   return `<span class="f1">${esc(m[1])}</span> <span class="f2">${rest}</span>`;
 }
 
+/** Closing line and link to the brief; either can be left out (link.hidden hides the button). */
+function bridge(E) {
+  const link = E.link && !E.link.hidden ? `<a class="btn-ghost" href="${esc(E.link.href)}" target="_blank" rel="noopener">${esc(E.link.label)} →</a>` : '';
+  return E.bridge || link ? `<div class="ebridge">${E.bridge ? `<p>${esc(E.bridge)}</p>` : ''}${link}</div>` : '';
+}
+
 export function evidenceHTML(I) {
   const E = I.evidence, [casesTitle, casesHint] = split(E.cases_title);
   const stats = E.stats.map(s => `<div class="estat"><span class="v h">${esc(s.value)}</span><span class="l">${esc(s.label)}</span>${s.note ? `<span class="n">${esc(s.note)}</span>` : ''}</div>`).join('');
@@ -28,7 +34,7 @@ export function evidenceHTML(I) {
   <section id="cases" class="slide"><h2 class="h">${esc(casesTitle)}${casesHint ? ` <small class="hint muted">${esc(casesHint)}</small>` : ''}</h2>${E.cases_sub ? `<p class="intro">${esc(E.cases_sub)}</p>` : ''}
     <div class="cgroups">${groups}</div>
     <div class="erow">${list(E.gaps_title, E.gaps, 'gaps', 'ul')}${list(E.recs_title, E.recs, 'recs', 'ol')}</div>
-    <div class="ebridge"><p>${esc(E.bridge)}</p><a class="btn-ghost" href="${esc(E.link.href)}" target="_blank" rel="noopener">${esc(E.link.label)} →</a></div></section>`;
+    ${bridge(E)}</section>`;
 }
 
 export function askHTML(I) {

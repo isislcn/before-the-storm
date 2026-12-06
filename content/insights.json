@@ -692,7 +692,7 @@
     "groups": [
       {
         "axis": "trend",
-        "k": "Constant in every future",
+        "k": "Certain trend",
         "d": [
           1
         ],
@@ -976,10 +976,10 @@
       "R3 · Strengthen SIDS ownership of risk data and trigger design",
       "R4 · Create a structured interface for private capital"
     ],
-    "bridge": "The foresight paper stress-tests these four recommendations against four futures for 2040.",
     "link": {
       "label": "Read the evidence brief",
-      "href": "docs/evidence-brief.pdf"
+      "href": "docs/evidence-brief.pdf",
+      "hidden": true
     },
     "cases_sub": "Ten cases from Caribbean, Pacific, and Atlantic, Indian Ocean and South China Sea (AIS) SIDS.",
     "finding_em": "capacity"
@@ -1018,7 +1018,7 @@
     "ARC": "African Risk Capacity",
     "SEADRIF": "Southeast Asia Disaster Risk Insurance Facility",
     "MVI": "Multidimensional Vulnerability Index",
-    "OECD DAC": "OECD Development Assistance Committee",
+    "OECD DAC": "Development Assistance Committee of the OECD",
     "ODA": "official development assistance",
     "MDBs": "multilateral development banks",
     "IDB": "Inter-American Development Bank",

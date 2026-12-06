@@ -7,7 +7,7 @@ export function driversHTML(I, L, sup) {
       <div class="dtop"><h3><span class="no">${i + 1}</span>${esc(d.name)}${sup(d.refs)}</h3><span class="tag">${esc(L.axes[d.axis])}</span></div>
       <div class="stat"><span class="v h">${esc(d.stat.v)}</span><span class="l">${esc(d.stat.l)}${sup(d.stat.refs)}</span></div>
       <p class="line">${esc(d.line)}</p>
-      <ul>${d.now.map(t => `<li>${esc(t)}</li>`).join('')}</ul>
+      <details class="dmore"><summary>${esc(L.drv_more)}</summary><ul>${d.now.map(t => `<li>${esc(t)}</li>`).join('')}</ul></details>
       <p class="q"><span>${esc(L.q)}</span>${esc(d.q)}</p></article>`).join('')}</div></section>`;
 }
 

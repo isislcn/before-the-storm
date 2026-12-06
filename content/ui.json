@@ -233,9 +233,10 @@
       "top": "Back to top",
       "top_short": "Top"
     },
-    "tokens": "Built with Claude Code (Claude Opus 5.5) · about 91.3 million tokens processed (89.0M re-read cached context, 2.3M new input and output) · about US$41 at Anthropic API list prices · as of 4 December 2026",
+    "tokens": "Built with Claude Code (Claude Opus 5.5) · about 120.5 million tokens processed (116.9M re-read cached context, 3.5M new input and output) · about US$59 at Anthropic API list prices · as of 5 December 2026",
     "glossary_show": "Show the {n} terms",
-    "refs_show": "Show all {n} notes and how to cite the paper"
+    "refs_show": "Show all {n} notes and how to cite the paper",
+    "drv_more": "Evidence"
   },
   "canvas_aria": "3D hex map of the world. The camera flies to island states and plays recorded climate disasters: a typhoon in Fiji, drought in Madagascar, rising sea in the Maldives, and families leaving Tuvalu by boat.",
   "event": {
