@@ -52,6 +52,8 @@
 @media (min-width:900px){
   html:has(main.insights){scroll-snap-type:y proximity}
   .insights .slide{min-height:calc(100vh - 46px);scroll-snap-align:start}
+  .insights .gloss-wrap{scroll-snap-align:start}
+  html:has(main.insights) .tokens{scroll-snap-align:end}
   .insights .hero.slide{min-height:calc(100vh - 114px);display:flex;flex-direction:column;justify-content:center;scroll-snap-align:none}
 }
 /* Six drivers: one screen at 1440×900 */
