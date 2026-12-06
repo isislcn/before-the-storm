@@ -69,7 +69,7 @@ function linkify(text, urls) {
 
   ${fiveHTML(I, O, L)}
 
-  ${askHTML(I)}
+  ${askHTML(I, L)}
 
   <section class="gloss-wrap"><details><summary><span class="h">${esc(L.glossary)}</span><span class="muted">${esc(fill(L.glossary_show, { n: C.glossary.length }))}</span></summary>
     <table class="gloss"><thead><tr><th scope="col">${esc(L.metaphor)}</th><th scope="col">${esc(L.term)}</th></tr></thead>

@@ -37,9 +37,12 @@ export function evidenceHTML(I) {
     ${bridge(E)}</section>`;
 }
 
-export function askHTML(I) {
+export function askHTML(I, L) {
   const A = I.ask, S = A.simulation;
+  const lesson = x => typeof x === 'string' ? esc(x) : `<b>${esc(x.k)}</b> ${esc(x.t)}`;
   return `<section id="ask" class="slide"><h2 class="h">${esc(A.title)}</h2><p class="intro">${esc(A.lede)}</p>
-    <ol class="asks">${A.items.map((x, i) => `<li><span class="no">${i + 1}</span><div><b>${esc(x.head)}</b><span>${esc(x.body)}</span></div></li>`).join('')}</ol>
-    <div class="simlearn"><h3>${esc(S.title)}</h3><ul>${S.items.map(t => `<li>${esc(t)}</li>`).join('')}</ul></div></section>`;
+    <ol class="asks">${A.items.map((x, i) => `<li><span class="no">${i + 1}</span><div><b>${esc(x.head)}</b><span>${x.em ? esc(x.body).replace(esc(x.em), `<strong>${esc(x.em)}</strong>`) : esc(x.body)}</span></div></li>`).join('')}</ol>
+    ${A.others ? `<div class="who">${A.others.map(w => `<div><span class="k">${esc(w.h)}</span>${esc(w.t)}</div>`).join('')}</div>` : ''}
+    <div class="simlearn"><h3>${esc(S.title)}</h3><ul>${S.items.map(t => `<li>${lesson(t)}</li>`).join('')}</ul></div>
+    ${A.key ? `<div class="wfoot"><p class="key-line">${esc(A.key)}</p><p class="ask"><span>${esc(L.ask)}</span>${esc(A.ask)}</p></div>` : ''}</section>`;
 }

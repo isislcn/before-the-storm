@@ -12,6 +12,5 @@ export function fiveHTML(I, O, L) {
     ${COLS.map(c => `<td style="--c:${col(c).color}">${esc(m.c[c])}</td>`).join('')}</tr>`).join('');
   return `<section id="five" class="slide"><h2 class="h">${esc(F.title)}</h2>
     <div class="fm-wrap"><table class="fm"><thead>${head}</thead><tbody>${rows}</tbody></table></div>
-    <div class="who" aria-label="${esc(F.who_title)}">${F.who.map(w => `<div><span class="k">${esc(w.h)}</span>${esc(w.t)}</div>`).join('')}</div>
-    <div class="wfoot"><p class="key-line">${esc(F.key)}</p><p class="ask"><span>${esc(L.ask)}</span>${esc(F.ask)}</p></div></section>`;
+</section>`;
 }

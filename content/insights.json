@@ -666,7 +666,7 @@
       }
     },
     {
-      "t": "Expand Global Alliance matchmaking, with UNOSSC as broker, not financier",
+      "t": "Expand Global Alliance matchmaking to financing and project sizing, with UNOSSC as broker, not financier",
       "terms": [
         "Global Alliance matchmaking",
         "Triangular cooperation"
@@ -813,24 +813,7 @@
   "five": {
     "title": "Five moves for every future",
     "move": "Move",
-    "wild": "Wildcard",
-    "who_title": "Who acts",
-    "who": [
-      {
-        "h": "UNOSSC directly",
-        "t": "Run matchmaking, broker CCRIF/PCRIC know-how to AIS, make data ownership a condition. No new funding stream."
-      },
-      {
-        "h": "With partners",
-        "t": "Anchor capital for an AIS pool; premium support that follows vulnerability, not membership."
-      },
-      {
-        "h": "Others must act",
-        "t": "SIDS legislate DRF; MDBs make debt-pause clauses standard; donors go multi-year; reinsurers open triggers."
-      }
-    ],
-    "key": "Money alone isn’t the whole answer: the terms it arrives on, and who shapes them, matter as much.",
-    "ask": "Where might existing work already connect to one of these moves?"
+    "wild": "Wildcard"
   },
   "evidence": {
     "title": "Disaster-risk finance for SIDS: the current landscape",
@@ -985,31 +968,56 @@
     "finding_em": "capacity"
   },
   "ask": {
-    "title": "What we ask of UNOSSC",
-    "lede": "Three steps within UNOSSC's convening and brokering mandate, each useful in every future.",
+    "title": "Where UNOSSC adds most value, starting now",
+    "lede": "Three steps within UNOSSC’s convening and brokering mandate. Each pays off in every future, and none needs a new funding stream.",
     "items": [
       {
-        "head": "Make the Global Alliance a standing matchmaker for SIDS disaster-risk finance.",
-        "body": "Connect SIDS demand to the right instrument, partner and funder, before disasters rather than after."
+        "head": "Make the Global Alliance a standing SIDS matchmaker.",
+        "body": "Go beyond knowledge and solutions to financing and project sizing, matching SIDS demand to the right instrument and funder before disasters.",
+        "em": "financing and project sizing"
       },
       {
         "head": "Convene the AIS pooling conversation.",
         "body": "Broker a triangular exchange in which CCRIF and PCRIC share design and governance experience with AIS states."
       },
       {
-        "head": "Build partner relationships before the crisis.",
-        "body": "Bring private actors, Southern funders and civil society to the table now, and make SIDS data ownership a condition of every brokered deal."
+        "head": "Build partnerships before the crisis.",
+        "body": "Bring private actors, Southern funders and civil society in now, and make SIDS data ownership a condition of every brokered deal."
       }
     ],
     "simulation": {
       "title": "What the simulation taught us",
       "items": [
-        "Trust has to be built before the storm, and the UN system can convene it.",
-        "Private actors such as mobile providers bring speed, know-how and data, not just money.",
-        "Southern funders add the most through technical know-how, because they face similar risks at home.",
-        "Civil society gains a seat by framing advocacy as shared capability, for example by sharing information."
+        {
+          "k": "Trust is built before the storm.",
+          "t": "The UN system is best placed to convene it."
+        },
+        {
+          "k": "Private actors bring innovation and agility, not just money.",
+          "t": "Mobile providers add speed, know-how and data."
+        },
+        {
+          "k": "Southern funders add most through know-how,",
+          "t": "because they face similar risks at home."
+        },
+        {
+          "k": "Civil society earns a seat through constructive framing, not only criticism,",
+          "t": "and by showing how fast it can share and spread information."
+        }
       ]
-    }
+    },
+    "others": [
+      {
+        "h": "With partners",
+        "t": "Anchor capital for an AIS pool; premium support that follows vulnerability, not membership."
+      },
+      {
+        "h": "Others must act",
+        "t": "SIDS legislate DRF; MDBs make debt-pause clauses standard; donors commit multi-year; reinsurers open their triggers."
+      }
+    ],
+    "key": "Money alone isn’t the whole answer: the terms it arrives on, and who shapes them, matter as much.",
+    "ask": "Where might existing work already connect to one of these moves?"
   },
   "abbr": {
     "CCRIF": "Caribbean Catastrophe Risk Insurance Facility",
