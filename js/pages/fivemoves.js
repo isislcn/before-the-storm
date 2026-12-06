@@ -1,7 +1,7 @@
-// Insights page: the five no-regret moves as one screen — each move against the three futures and the wildcard.
+// Insights page: the five no-regret moves as one screen — each move against the four futures and the wildcard.
 import { esc } from '../ui/dom.js';
 
-const COLS = ['tr', 'tl', 'br', 'wild'];
+const COLS = ['tr', 'tl', 'br', 'bl', 'wild'];
 
 export function fiveHTML(I, O, L) {
   const F = I.five, col = c => c === 'wild' ? { name: F.wild, color: 'var(--bad)' } : O[c];

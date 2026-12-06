@@ -6,7 +6,9 @@ import { scenariosHTML, bindScenarios } from './scenarios.js';
 import { driversHTML, bridgeHTML, matrixHTML } from './drivers.js';
 import { wildcardHTML } from './wildcard.js';
 import { fiveHTML } from './fivemoves.js';
+import { evidenceHTML, askHTML } from './evidence.js';
 import { sectionNav } from './sectionNav.js';
+import { abbrNotes } from './abbr.js';
 
 const note = n => `<a href="#ref-${n}" aria-label="Note ${n}">${n}</a>`;
 /** Footnote numbers; runs of 3+ consecutive notes collapse to "26–34". */
@@ -53,6 +55,8 @@ function linkify(text, urls) {
     </div>
   </section>
 
+  ${evidenceHTML(I)}
+
   ${bridgeHTML(I, O, L)}
 
   ${driversHTML(I, L, sup)}
@@ -64,6 +68,8 @@ function linkify(text, urls) {
   ${matrixHTML(I, O, L)}
 
   ${fiveHTML(I, O, L)}
+
+  ${askHTML(I)}
 
   <section class="gloss-wrap"><details><summary><span class="h">${esc(L.glossary)}</span><span class="muted">${esc(fill(L.glossary_show, { n: C.glossary.length }))}</span></summary>
     <table class="gloss"><thead><tr><th scope="col">${esc(L.metaphor)}</th><th scope="col">${esc(L.term)}</th></tr></thead>
@@ -82,6 +88,7 @@ function linkify(text, urls) {
   });
   document.getElementById('tokens').textContent = L.tokens;
   sectionNav(document.getElementById('doc'), L.secnav);
+  abbrNotes(document.getElementById('doc'), I.abbr);
   const open = bindScenarios(document.getElementById('futures'), O, I.futures);
   document.querySelectorAll('#bridge [data-go]').forEach(b => b.addEventListener('click', () => {
     open(b.dataset.go);
