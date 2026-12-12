@@ -10,6 +10,7 @@ export function createTimer({ onTick, onEnd }) {
   return {
     run(t) { stop(); endsAt = t; fired = false; tick(); if (!fired) id = setInterval(tick, 250); },
     stop,
+    running: () => id !== 0,
     left() { return Math.max(0, endsAt - Date.now()); }
   };
 }

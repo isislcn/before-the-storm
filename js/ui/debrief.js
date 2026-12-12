@@ -7,7 +7,7 @@ export function renderDebrief(el, C, state, visible) {
   el.hidden = !visible;
   if (!visible) { el._html = null; return; }
   const ui = C.ui.end, q = outcome(state), O = C.outcomes.outcomes[q], R = C.roles.find(r => r.id === state.role);
-  const card = (role, r, i) => deckOf(role, r)[i];
+  const card = (role, r, i) => deckOf(role, r, state.seed)[i];
   const made = new Set(state.picks.map((i, r) => card(R, r, i).term));
   const dealLine = r => {
     const id = (state.deals || [])[r], ap = state.aiPicks[r] || {}, role = C.roles.find(x => x.id === id);
@@ -29,7 +29,7 @@ export function renderDebrief(el, C, state, visible) {
     `<div class="cols"><div><h3>${esc(ui.moves)}</h3><ol>${moves.join('')}</ol></div>` +
     `<div><h3>${esc(ui.five)}</h3><span class="term">${esc(ui.five_sub)}</span><ul class="five">${five}</ul></div></div>` +
     `<div class="acts"><button type="button" class="btn teal" data-act="again" data-k="again">${esc(ui.again)}</button>` +
-    `<a class="btn2 lg" href="index.html">${esc(ui.insights)}</a></div>`);
+    `<a class="btn2 lg" href="insights.html">${esc(ui.insights)}</a></div>`);
   el.style.borderTop = `4px solid ${O.color}`;
   el.style.boxShadow = `0 10px 40px rgba(0,0,0,.35), 0 0 0 1px ${rgba(O.color, 0.15)}`;
   if (changed) { const h = el.querySelector('h2'); h.tabIndex = -1; h.focus({ preventScroll: true }); }

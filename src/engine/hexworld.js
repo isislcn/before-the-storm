@@ -493,17 +493,17 @@ var HexWorld = (function () {
   var CLIPS = [
     { id: 'typhoon', site: 'fiji', label: 'Typhoon', where: 'Fiji · Pacific Islands', dur: 9, cam: { dist: 15, pitch: 36, yaw: -28 }, fx: 1, rad: 4.2,
       status: [[0, 'A monster storm is heading for the islands', 'Category 5 tropical cyclone'], [0.38, 'Roofs torn off, trees flattened', 'Category 5 winds: above 250 km/h'], [0.58, 'Wind speed crosses the pre-arranged payout line', 'Parametric trigger crossed'], [0.76, 'Pre-arranged insurance and financing pays out: cash on phones in 72 hours', 'Pre-arranged payout from the regional risk pool']] },
-    { id: 'drought', site: 'madagascar', label: 'Drought · harvest halved', where: 'Madagascar · Indian Ocean', dur: 8, cam: { dist: 13, pitch: 42, yaw: 22 }, fx: 2, rad: 3.4,
+    { id: 'drought', site: 'madagascar', label: 'Drought · harvest halved', where: 'Madagascar · AIS region', dur: 8, cam: { dist: 13, pitch: 42, yaw: 22 }, fx: 2, rad: 3.4,
       status: [[0, 'The rains fail for a second season', 'Slow-onset drought'], [0.45, 'The lake shrinks and half the harvest is lost', 'Crop and water loss'], [0.7, 'The insurance didn’t pay out, but homes and fields were still wiped out', 'Basis risk: the rain index missed the real damage']] },
-    { id: 'sea', site: 'maldives', label: 'Flood', where: 'Maldives · Indian Ocean', dur: 8, cam: { dist: 12, pitch: 33, yaw: -12 }, fx: 3, rad: 3.4,
-      status: [[0, 'Heavy rain and a king tide push the water inland', 'Coastal and pluvial flooding'], [0.45, 'Water fills homes up to the windows', 'Flood damage to housing'], [0.72, 'Will pre-arranged money reach families before the water goes down?', 'Parametric flood payout, or emergency borrowing']] },
+    { id: 'sea', site: 'maldives', label: 'Flood', where: 'Maldives · AIS', dur: 8, cam: { dist: 12, pitch: 33, yaw: -12 }, fx: 3, rad: 3.4,
+      status: [[0, 'Heavy rain and a king tide push the water inland', 'Coastal and pluvial flooding'], [0.45, 'Water fills homes up to the windows', 'Flood damage to housing'], [0.72, 'No pre-arranged cover here: the government borrows again to rebuild', 'Emergency borrowing · debt keeps rising']] },
     { id: 'landslide', site: 'fiji', label: 'Landslide', where: 'Fiji · Pacific Islands', dur: 8, cam: { dist: 13, pitch: 40, yaw: -40 }, fx: 5, rad: 3.2,
       status: [[0, 'Weeks of rain soak the hillside', 'Extreme rainfall'], [0.35, 'The hill gives way onto the road and the homes below', 'Rainfall-triggered landslide'], [0.72, 'The insurance didn’t pay out, but homes on the slope were still destroyed', 'Basis risk: the rainfall index missed the local damage']] },
     { id: 'move', site: 'tuvalu', label: 'Displacement', where: 'Tuvalu → Fiji · New Zealand · Australia', dur: 12, cam: { dist: 32, pitch: 48, yaw: -8, ox: -6, oz: 3.4 }, fx: 4, rad: 3.4,
-      status: [[0, 'The sea rises over the atoll', 'Sea-level rise'], [0.25, 'Families leave an island that is losing ground', 'Climate-related displacement'], [0.6, 'The cash still goes to wallets back home', 'Residence-based payout registries'], [0.8, 'Money has to follow people to their new homes', 'Portable registries and mobility clauses']] }
+      status: [[0, 'Seawater washes over the island at high tide', 'Overwash and king-tide flooding'], [0.2, 'The health centre and the airstrip go under at high tide', 'Critical facilities inundated'], [0.4, 'The wells turn salty and fresh water runs short', 'Saltwater intrusion'], [0.6, 'Families start to relocate', 'Climate-related relocation'], [0.8, 'Money has to follow people to their new homes', 'Portable registries and mobility clauses']] }
   ];
   var FLY = 3.2, HOLD = 3;
-  var MINI = [{ lon: 140, lat: 14, scale: 2.4, ph: 0 }, { lon: -52, lat: 17, scale: 1.9, ph: 2.1 }, { lon: 88, lat: 15, scale: 1.6, ph: 4.2 }]; // mini typhoons on the world view: western Pacific, east of the Caribbean, Bay of Bengal
+  var MINI = [{ lon: 140, lat: 14, scale: 2.4, ph: 0 }, { lon: -52, lat: 17, scale: 1.9, ph: 2.1 }, { lon: 88, lat: 15, scale: 1.6, ph: 4.2 }, { lon: 56, lat: -18, scale: 1.2, ph: 1.3 }]; // mini typhoons on the world view: western Pacific, east of the Caribbean, Bay of Bengal, east of Madagascar
   function siteCam(c) { var s = SITES[c.site]; var w = ll2w(s.lon, s.lat); return { x: w[0] + (c.cam.ox || 0), z: w[1] + (c.cam.oz || 0), dist: c.cam.dist, pitch: c.cam.pitch, yaw: c.cam.yaw }; }
   function camLerp(a, b, t) { t = ease(t); return { x: lerp(a.x, b.x, t), z: lerp(a.z, b.z, t), dist: Math.exp(lerp(Math.log(a.dist), Math.log(b.dist), t)), pitch: lerp(a.pitch, b.pitch, t), yaw: lerp(a.yaw, b.yaw, t) }; }
   function timeline(sel) {
@@ -670,5 +670,5 @@ var HexWorld = (function () {
       timeline: function () { return tl; }
     };
   }
-  return { create: create, CLIPS: CLIPS, ROLE_SPOTS: ROLE_SPOTS };
+  return { create: create, CLIPS: CLIPS, ROLE_SPOTS: ROLE_SPOTS, isLand: isLand }; // isLand: used by the cover globe
 })();

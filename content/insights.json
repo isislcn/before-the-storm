@@ -50,7 +50,8 @@
         3,
         4,
         5,
-        6
+        6,
+        45
       ],
       "short": "Cooperation"
     },
@@ -431,7 +432,10 @@
       "path": [
         {
           "y": "2026",
-          "t": "Aid shrinks and COP31 ends without a finance deal"
+          "t": "Aid shrinks and COP31 ends without a finance deal",
+          "refs": [
+            45
+          ]
         },
         {
           "y": "2030",
@@ -559,14 +563,16 @@
       "Overwash and salinity past limits on capital islets",
       "Mobility ballots consistently oversubscribed",
       "Skilled staff, banks and payment agents leave outer islands",
-      "Reinsurers reprice every low-lying state"
+      "Reinsurers reprice every low-lying state",
+      "Per-capita income rises as population falls"
     ],
     "act_label": "Agree now, while it still can",
     "act": [
       "Staged habitability triggers on SIDS-owned, verified data",
       "Mobility clauses in pool policies: payouts follow people",
       "A relocation fund capitalised before the threshold",
-      "Portable registries, with host costs shared via triangular deals"
+      "Portable registries, with host costs shared via triangular deals",
+      "An MVI that counts citizens abroad"
     ],
     "key": "Whoever owns the habitability data decides when a state is declared uninhabitable.",
     "ask": "Who might be best placed to hold that data, and to verify it?",

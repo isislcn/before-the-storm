@@ -24,7 +24,7 @@ export function abbrNotes(root, dict) {
   const keys = Object.keys(dict).sort((a, b) => b.length - a.length).map(k => k.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'));
   const re = new RegExp(`(?<![\\w-])(${keys.join('|')})(?![\\w-])`, 'g');
   root.querySelectorAll('#futures .scard').forEach(c => addNote(c, words(c), dict, re));
-  root.querySelectorAll('section.slide:not(#futures):not(#intro)').forEach(s => addNote(s, words(s), dict, re));
+  root.querySelectorAll('section.slide:not(#futures):not(#intro):not(#more)').forEach(s => addNote(s, words(s), dict, re));
   const g = root.querySelector('.gloss-wrap:not(.refs-wrap) details');
   if (g) addNote(g, words(g), dict, re);
 }

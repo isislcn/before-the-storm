@@ -2,26 +2,59 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<script>if (location.hash.length > 1) location.replace('insights.html' + location.hash);</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Before the Storm · A foresight game toward 2040</title>
+<meta name="description" content="A short foresight game for small island states: agree the money to recover before the storms hit. Based on the NYU × UNOSSC paper Financing Resilience Toward 2040.">
+<meta property="og:title" content="Before the Storm · A foresight game for small island states">
+<meta property="og:description" content="Pick a role, strike deals, survive the storms, and see which 2040 small island states reach. About 8 minutes, in your browser.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://isislcn.github.io/before-the-storm/">
+<meta property="og:image" content="https://isislcn.github.io/before-the-storm/img/social.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Before the Storm: a foresight game for small island states, with a glowing globe and typhoons.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://isislcn.github.io/before-the-storm/img/social.jpg">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@600&family=Inter:wght@400;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@600&family=Inter:wght@400;600;800&display=swap">
 <link rel="stylesheet" href="css/base.css">
-<link rel="stylesheet" href="css/pages.css">
-<title>Before the Storm · Financing Resilience Toward 2040</title>
-<meta name="description" content="The NYU × UNOSSC foresight paper Financing Resilience Toward 2040, visualised: six drivers, four futures, the habitability wildcard, five moves and all 44 references.">
-<meta property="og:title" content="Before the Storm · Financing Resilience Toward 2040">
-<meta property="og:description" content="How South-South and triangular cooperation can help Small Island Developing States put disaster-risk finance in place before disasters strike.">
+<link rel="stylesheet" href="css/game.css">
+<link rel="stylesheet" href="css/intro.css">
 </head>
-<body class="page">
-<canvas class="bgcanvas" id="bg" aria-hidden="true"></canvas>
+<body class="game">
+<canvas id="world" role="img"></canvas>
 <div class="vignette" aria-hidden="true"></div>
+<div class="beams" id="beams" aria-hidden="true"></div>
 <header class="top" id="header"></header>
-<main class="insights" id="doc"></main>
+<div class="phase panel" id="phase" hidden></div>
+<section class="panel clip" id="clip" hidden></section>
+<aside class="col left" id="left" hidden>
+  <section class="panel me" id="rolePanel"></section>
+  <section class="panel ai" id="aiList"></section>
+</aside>
+<aside class="col right" id="right" hidden>
+  <section class="panel map" id="futureMap"></section>
+  <section class="panel meters" id="meters"></section>
+</aside>
+<section class="mara" id="mara" aria-live="polite" hidden></section>
+<section class="evcard" id="event" role="dialog" aria-labelledby="evH" hidden></section>
+<div class="dock" id="dock">
+  <section class="panel tray" id="tray" hidden></section>
+</div>
+<canvas class="coverbg" id="coverbg" aria-hidden="true"></canvas>
+<section class="cover" id="cover" hidden></section>
+<section class="brief" id="brief" aria-label="Mara’s story and how to play" hidden></section>
+<section class="panel picker" id="picker" hidden></section>
+<aside class="panel gloss" id="gloss" aria-labelledby="glossH" hidden></aside>
+<section class="panel end" id="end" hidden></section>
+<div id="wildcard" hidden></div>
 <footer class="foot" id="foot"></footer>
-<p class="tokens" id="tokens"></p>
+<div class="count" id="count" aria-hidden="true" hidden></div>
+<div class="sr-only" id="live" aria-live="polite"></div>
 <script src="src/engine/hexworld.js"></script>
-<script type="module" src="js/pages/insights.js"></script>
+<script type="module" src="js/main.js"></script>
 </body>
 </html>

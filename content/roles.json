@@ -1,5 +1,5 @@
 {
-  "_note": "8 player groups. dx/dy = move on the future map (x = shared money & cooperation, y = islands' control of data & rules), multiplied by 2 in play. mara/mood = what Mara says after this pick. short = label on the 3D light beam. decks[n] = the cards for round n+1 (a response to that round's event card); rounds without a deck use dec.",
+  "_note": "8 player groups. dx/dy = move on the future map (x = shared money & cooperation, y = islands' control of data & rules), multiplied by 2 in play. mara/mood = what Mara says after this pick. short = label on the 3D light beam. decks[n] = the cards for round n+1 (a response to that round's event card); rounds without a deck use dec. Each round deck is a pool: every game shows 2 helpful cards and 1 tempting card (dx+dy < 0), drawn with the game seed. prep = a card that matters later if the wildcard comes (good: true helps, false hurts).",
   "roles": [
     {
       "id": "pac",
@@ -15,8 +15,8 @@
       ],
       "dec": [
         {
-          "t": "Keep paying into the joint regional insurance pool",
-          "d": "Your Pacific pool pays out days after a storm, not months.",
+          "t": "Keep paying into the regional insurance",
+          "d": "Your Pacific regional insurance pays out days after a storm, not months.",
           "term": "Regional risk-pool premium (PCRIC)",
           "fx": [
             {
@@ -31,7 +31,7 @@
             },
             {
               "a": "↓",
-              "n": "Spare cash",
+              "n": "National budget",
               "g": 0
             }
           ],
@@ -52,7 +52,7 @@
             },
             {
               "a": "↓",
-              "n": "Shared money",
+              "n": "Disaster finance",
               "g": 0
             }
           ],
@@ -88,7 +88,7 @@
         [
           {
             "t": "Put outer-island fishers and market workers on the registry",
-            "d": "Count everyone the pool should reach, including informal workers, before the next storm.",
+            "d": "Count everyone the insurance should reach, including informal workers, before the next storm.",
             "term": "Inclusive social registry (last-mile targeting)",
             "fx": [
               {
@@ -103,7 +103,7 @@
               },
               {
                 "a": "↓",
-                "n": "Spare cash",
+                "n": "National budget",
                 "g": 0
               }
             ],
@@ -129,7 +129,7 @@
               },
               {
                 "a": "↓",
-                "n": "Shared money",
+                "n": "Disaster finance",
                 "g": 0
               }
             ],
@@ -139,7 +139,7 @@
             "mood": "happy"
           },
           {
-            "t": "Defend the pool and move on",
+            "t": "Defend the insurance and move on",
             "d": "It paid out in 72 hours, as designed. Leave the audit for later.",
             "term": "Status quo: national-level trigger",
             "fx": [
@@ -156,14 +156,86 @@
             ],
             "dx": 4,
             "dy": -14,
-            "mara": "The radio says the money came fast. Not to my jetty.",
+            "mara": "The radio says the money came fast. Not to my village.",
+            "mood": "worried"
+          },
+          {
+            "t": "Ask the regional insurer to keep your hazard records",
+            "d": "The regional insurer collects and stores rain, wave and damage data for all its members, year after year, so you have a long record without a big team of your own.",
+            "term": "Regional pool data services (time series for members)",
+            "fx": [
+              {
+                "a": "↑↑",
+                "n": "Island control",
+                "g": 1
+              },
+              {
+                "a": "↑",
+                "n": "Cooperation",
+                "g": 1
+              },
+              {
+                "a": "↓",
+                "n": "National budget",
+                "g": 0
+              }
+            ],
+            "dx": 8,
+            "dy": 16,
+            "mara": "The regional insurer keeps forty years of our rain records. Our team can use them any time.",
+            "mood": "happy"
+          },
+          {
+            "t": "Measure your wells and shoreline every year",
+            "d": "Your own surveyors record overwash, high tides and salt in the wells, so your government can judge habitability on its own evidence later.",
+            "term": "SIDS-owned habitability monitoring (time series)",
+            "fx": [
+              {
+                "a": "↑↑",
+                "n": "Island control",
+                "g": 1
+              },
+              {
+                "a": "↓",
+                "n": "National budget",
+                "g": 0
+              }
+            ],
+            "dx": -2,
+            "dy": 20,
+            "mara": "Every year they test our well and mark the high-tide line. It’s our record.",
+            "mood": "happy",
+            "prep": {
+              "good": true,
+              "mara": "Because we started measuring our wells and shoreline back then, our government had its own evidence to answer the reinsurer."
+            }
+          },
+          {
+            "t": "Rebuild the main island first",
+            "d": "Fast and visible. Outer islands wait for next year’s national budget.",
+            "term": "Ex-post reconstruction, centre first",
+            "fx": [
+              {
+                "a": "↑",
+                "n": "Speed",
+                "g": 1
+              },
+              {
+                "a": "↓↓",
+                "n": "People protected",
+                "g": 0
+              }
+            ],
+            "dx": 6,
+            "dy": -14,
+            "mara": "The main island got new roads in a month. We’re still waiting for our wharf.",
             "mood": "worried"
           }
         ],
         [
           {
-            "t": "Keep paying into the joint regional insurance pool",
-            "d": "Premiums are rising. Protect them in the budget anyway.",
+            "t": "Keep your insurance, even at a higher price",
+            "d": "Premiums are rising. Protect them in the national budget anyway, so your cover does not lapse.",
             "term": "Regional risk-pool premium (PCRIC)",
             "fx": [
               {
@@ -178,13 +250,13 @@
               },
               {
                 "a": "↓",
-                "n": "Spare cash",
+                "n": "National budget",
                 "g": 0
               }
             ],
             "dx": 10,
             "dy": 12,
-            "mara": "Prices went up, but the pool is still there. That’s what matters in a flood.",
+            "mara": "Prices went up, but the insurance is still there. That’s what matters in a flood.",
             "mood": "happy"
           },
           {
@@ -204,7 +276,7 @@
               },
               {
                 "a": "↓",
-                "n": "Spare cash",
+                "n": "National budget",
                 "g": 0
               }
             ],
@@ -214,13 +286,13 @@
             "mood": "happy"
           },
           {
-            "t": "Drop the premium this year",
-            "d": "Save the money now and hope the season is quiet.",
+            "t": "Drop the insurance this year",
+            "d": "Skip the insurance premium, save the money now and hope the season is quiet.",
             "term": "Lapsed cover · ex-post financing",
             "fx": [
               {
                 "a": "↑",
-                "n": "Spare cash now",
+                "n": "National budget now",
                 "g": 1
               },
               {
@@ -232,6 +304,78 @@
             "dx": -18,
             "dy": -12,
             "mara": "No cover this year. The flood came anyway.",
+            "mood": "worried"
+          },
+          {
+            "t": "Collect the data for the vulnerability index",
+            "d": "Train your statistics office to collect and update the data behind the Multidimensional Vulnerability Index, so lenders can price your loans on how exposed you are, not only on income.",
+            "term": "MVI data capacity in the national statistics office",
+            "fx": [
+              {
+                "a": "↑↑",
+                "n": "Island control",
+                "g": 1
+              },
+              {
+                "a": "↑",
+                "n": "Disaster finance",
+                "g": 1
+              },
+              {
+                "a": "↓",
+                "n": "National budget",
+                "g": 0
+              }
+            ],
+            "dx": 8,
+            "dy": 16,
+            "mara": "Our statistics office sent the vulnerability numbers to the bank. For once the loan price matched our storms.",
+            "mood": "happy"
+          },
+          {
+            "t": "Agree a relocation pathway with a neighbour",
+            "d": "Agree now, in calm times, where and how families could relocate if an island becomes unsafe, keeping citizenship and land rights at home.",
+            "term": "Planned relocation agreement (e.g. Falepili Union)",
+            "fx": [
+              {
+                "a": "↑",
+                "n": "People protected",
+                "g": 1
+              },
+              {
+                "a": "↑",
+                "n": "Island control",
+                "g": 1
+              }
+            ],
+            "dx": 6,
+            "dy": 14,
+            "mara": "Nobody wants to leave. But if we must relocate, we’ll go with our rights.",
+            "mood": "happy",
+            "prep": {
+              "good": true,
+              "mara": "Because our government had agreed a relocation pathway with a neighbour in calm times, families knew where they could go, with their rights."
+            }
+          },
+          {
+            "t": "Sign a fishing-access deal for quick cash",
+            "d": "Money for the national budget now; foreign fleets fish your waters for ten years.",
+            "term": "Resource-for-finance deal",
+            "fx": [
+              {
+                "a": "↑",
+                "n": "Disaster finance now",
+                "g": 1
+              },
+              {
+                "a": "↓↓",
+                "n": "Island control",
+                "g": 0
+              }
+            ],
+            "dx": 10,
+            "dy": -18,
+            "mara": "The cash paid for the flood repairs. Now the big boats take the tuna we used to catch.",
             "mood": "worried"
           }
         ],
@@ -258,8 +402,8 @@
             "mood": "happy"
           },
           {
-            "t": "Move your cover back into the regional pool",
-            "d": "Cover you can question, run by islands like you.",
+            "t": "Ask the donor to pay your premium to the regional insurance",
+            "d": "Keep the donor’s premium support, but route it to the Pacific regional insurer, where island governments set the rules and can question a payout.",
             "term": "Regional risk-pool premium (PCRIC)",
             "fx": [
               {
@@ -274,13 +418,13 @@
               },
               {
                 "a": "↓",
-                "n": "Spare cash",
+                "n": "National budget",
                 "g": 0
               }
             ],
             "dx": 10,
             "dy": 12,
-            "mara": "The pool’s rules are ours. If it doesn’t pay, we can ask why.",
+            "mara": "The insurance rules are ours. If it doesn’t pay, we can ask why.",
             "mood": "happy"
           },
           {
@@ -290,7 +434,7 @@
             "fx": [
               {
                 "a": "↑",
-                "n": "Spare cash",
+                "n": "National budget",
                 "g": 1
               },
               {
@@ -303,6 +447,48 @@
             "dy": -22,
             "mara": "It’s free, they say. Free cover that never pays.",
             "mood": "worried"
+          },
+          {
+            "t": "Pay families before the storm hits",
+            "d": "Release a small payment when the forecast crosses a set level, so families can pull up boats and move stock before the storm lands.",
+            "term": "Anticipatory cash transfers (forecast-based finance)",
+            "fx": [
+              {
+                "a": "↑↑",
+                "n": "People protected",
+                "g": 1
+              },
+              {
+                "a": "↓",
+                "n": "National budget",
+                "g": 0
+              }
+            ],
+            "dx": 10,
+            "dy": 12,
+            "mara": "The money came two days before the storm. We pulled the boats up and saved them.",
+            "mood": "happy"
+          },
+          {
+            "t": "Borrow on commercial terms to rebuild the school road",
+            "d": "Quick money. The repayments keep running even if the next storm hits.",
+            "term": "Commercial debt without pause clauses",
+            "fx": [
+              {
+                "a": "↑",
+                "n": "Speed",
+                "g": 1
+              },
+              {
+                "a": "↓↓",
+                "n": "National budget",
+                "g": 0
+              }
+            ],
+            "dx": 10,
+            "dy": -16,
+            "mara": "The road is fixed. When the next storm came, the repayments didn’t stop, and there was nothing left to rebuild with.",
+            "mood": "worried"
           }
         ]
       ]
@@ -314,14 +500,14 @@
       "who": "Jamaica · Dominica · Barbados",
       "color": "#f6ad55",
       "kind": "island",
-      "goal": "Protect people while stopping debt from swallowing the budget.",
+      "goal": "Protect people while stopping debt from swallowing the national budget.",
       "m": [
         "People protected",
-        "Room in the budget"
+        "Room in the national budget"
       ],
       "dec": [
         {
-          "t": "Put pool premiums in the budget, protected by law",
+          "t": "Put insurance premiums in the budget, protected by law",
           "d": "Premiums are paid every year, whatever the budget pressure.",
           "term": "Budgeted premiums (national disaster-risk finance strategy)",
           "fx": [
@@ -332,12 +518,12 @@
             },
             {
               "a": "↑",
-              "n": "Room in budget",
+              "n": "National budget",
               "g": 1
             },
             {
               "a": "↓",
-              "n": "Spare cash",
+              "n": "National budget",
               "g": 0
             }
           ],
@@ -347,8 +533,8 @@
           "mood": "happy"
         },
         {
-          "t": "Teach other islands how your pool works",
-          "d": "Share 19 years of know-how with Indian Ocean islands.",
+          "t": "Teach other islands how your regional insurance works",
+          "d": "Share 19 years of know-how with AIS islands.",
           "term": "South-South knowledge exchange",
           "fx": [
             {
@@ -374,7 +560,7 @@
           "fx": [
             {
               "a": "↑",
-              "n": "Spare cash now",
+              "n": "National budget now",
               "g": 1
             },
             {
@@ -415,7 +601,7 @@
           },
           {
             "t": "Add a top-up fund for people the trigger misses",
-            "d": "A small reserve pays households the pool’s trigger did not see.",
+            "d": "A small reserve pays households the insurance trigger did not see.",
             "term": "Contingent fund for basis risk",
             "fx": [
               {
@@ -425,7 +611,7 @@
               },
               {
                 "a": "↓",
-                "n": "Spare cash",
+                "n": "National budget",
                 "g": 0
               }
             ],
@@ -441,7 +627,7 @@
             "fx": [
               {
                 "a": "↑",
-                "n": "Spare cash now",
+                "n": "National budget now",
                 "g": 1
               },
               {
@@ -452,56 +638,77 @@
             ],
             "dx": -16,
             "dy": -8,
-            "mara": "They borrowed to cover us. Now the clinic budget goes on interest.",
+            "mara": "They borrowed again, at high interest, and we’re still repaying the loan from the last storm. Now the clinic budget goes on interest payments.",
             "mood": "worried"
-          }
-        ],
-        [
+          },
           {
-            "t": "Set aside a disaster reserve before rates rise",
-            "d": "Save in good years so the next flood doesn’t mean a new loan.",
-            "term": "Contingency reserve fund",
+            "t": "Back micro-insurance for small shops and fishers",
+            "d": "A parametric policy for micro and small businesses, sold through credit unions and paid by phone when the wind passes a set speed.",
+            "term": "Parametric micro-insurance for MSMEs",
             "fx": [
               {
-                "a": "↑",
-                "n": "Room in budget",
-                "g": 1
-              },
-              {
-                "a": "↑",
+                "a": "↑↑",
                 "n": "People protected",
                 "g": 1
               },
               {
                 "a": "↓",
-                "n": "Spare cash now",
+                "n": "National budget",
                 "g": 0
               }
             ],
-            "dx": 10,
-            "dy": 10,
-            "mara": "The reserve paid for the repairs. No new loan this time.",
+            "dx": 12,
+            "dy": 8,
+            "mara": "The bakery by the market had its own small policy. It paid the day after the storm, and she reopened in a week.",
             "mood": "happy"
-          },
+          }
+        ],
+        [
           {
-            "t": "Form an island bloc to keep climate on the agenda",
-            "d": "With attention on peace and security, speak with one voice.",
-            "term": "SIDS collective negotiation",
+            "t": "Hire and keep your own risk-data team",
+            "d": "Fund permanent posts for analysts who collect, maintain and check the hazard data, so the skills stay when projects end.",
+            "term": "SIDS-owned risk data and triggers",
             "fx": [
               {
                 "a": "↑↑",
-                "n": "Cooperation",
+                "n": "People protected",
+                "g": 1
+              },
+              {
+                "a": "↓",
+                "n": "National budget",
+                "g": 0
+              }
+            ],
+            "dx": 2,
+            "dy": 20,
+            "mara": "The young woman from our village who studied statistics got a job at the ministry. She stayed.",
+            "mood": "happy"
+          },
+          {
+            "t": "Pay out through phones and village agents",
+            "d": "Link the registry to mobile money and local cash-out agents, so payouts reach households within days.",
+            "term": "Last-mile delivery: mobile money and agent networks",
+            "fx": [
+              {
+                "a": "↑↑",
+                "n": "People protected",
                 "g": 1
               },
               {
                 "a": "↑",
                 "n": "Island control",
                 "g": 1
+              },
+              {
+                "a": "↓",
+                "n": "National budget",
+                "g": 0
               }
             ],
-            "dx": 10,
+            "dx": 8,
             "dy": 14,
-            "mara": "Forty island nations spoke together. For once, the big countries listened.",
+            "mara": "The payment reached my phone the morning after. The village shop cashed it.",
             "mood": "happy"
           },
           {
@@ -511,12 +718,12 @@
             "fx": [
               {
                 "a": "↑",
-                "n": "Shared money now",
+                "n": "Disaster finance now",
                 "g": 1
               },
               {
                 "a": "↓↓",
-                "n": "Room in budget",
+                "n": "National budget",
                 "g": 0
               }
             ],
@@ -524,6 +731,52 @@
             "dy": -18,
             "mara": "The hotel got a tax holiday. The clinic got cuts.",
             "mood": "worried"
+          },
+          {
+            "t": "Write a relocation clause into the regional insurance",
+            "d": "Ask your regional insurer to let payouts fund relocation and host communities, not only rebuilding in the same place.",
+            "term": "Mobility clause in regional risk-pool policies (CCRIF)",
+            "fx": [
+              {
+                "a": "↑",
+                "n": "People protected",
+                "g": 1
+              },
+              {
+                "a": "↑",
+                "n": "Cooperation",
+                "g": 1
+              }
+            ],
+            "dx": 8,
+            "dy": 12,
+            "mara": "Our insurance can now help families relocate, not just rebuild the same house in the same flood zone.",
+            "mood": "happy",
+            "prep": {
+              "good": true,
+              "mara": "Because the regional insurance had a relocation clause already, the payout could help families move, not only fix roofs they were leaving."
+            }
+          },
+          {
+            "t": "Ask lenders to price loans on vulnerability",
+            "d": "Push for the Multidimensional Vulnerability Index to count alongside your debt level, not credit ratings alone.",
+            "term": "MVI in lending terms",
+            "fx": [
+              {
+                "a": "↑↑",
+                "n": "National budget",
+                "g": 1
+              },
+              {
+                "a": "↑",
+                "n": "Cooperation",
+                "g": 1
+              }
+            ],
+            "dx": 12,
+            "dy": 10,
+            "mara": "Our debt is high because the storms keep coming. This time the bank counted the storms too.",
+            "mood": "happy"
           }
         ],
         [
@@ -576,7 +829,7 @@
             "fx": [
               {
                 "a": "↑",
-                "n": "Shared money",
+                "n": "Disaster finance",
                 "g": 1
               },
               {
@@ -589,26 +842,68 @@
             "dy": -20,
             "mara": "The road is fixed. The rules for the next one were written somewhere else.",
             "mood": "worried"
+          },
+          {
+            "t": "Ask your regional insurer to keep long data records",
+            "d": "Let CCRIF collect, store and analyse hazard and loss data for all members over decades, which also feeds the vulnerability index. One shared team, not one per island.",
+            "term": "Regional pool data services (time series, MVI data)",
+            "fx": [
+              {
+                "a": "↑↑",
+                "n": "Island control",
+                "g": 1
+              },
+              {
+                "a": "↑",
+                "n": "Cooperation",
+                "g": 1
+              }
+            ],
+            "dx": 10,
+            "dy": 14,
+            "mara": "The regional insurer keeps thirty years of our rain data. Our ministry uses it for the vulnerability index too.",
+            "mood": "happy"
+          },
+          {
+            "t": "Use the premium money to rebuild",
+            "d": "Spend this year’s insurance premium on the landslide repairs. Your cover lapses until next year.",
+            "term": "Lapsed cover · ex-post financing",
+            "fx": [
+              {
+                "a": "↑",
+                "n": "Disaster finance now",
+                "g": 1
+              },
+              {
+                "a": "↓↓",
+                "n": "People protected",
+                "g": 0
+              }
+            ],
+            "dx": -14,
+            "dy": -6,
+            "mara": "We used the premium money to rebuild. Then the next storm came, and we had no cover.",
+            "mood": "worried"
           }
         ]
       ]
     },
     {
       "id": "ind",
-      "name": "Indian Ocean & AIS Islands",
-      "short": "Indian Ocean",
+      "name": "AIS Islands",
+      "short": "AIS",
       "who": "Maldives · Seychelles · Comoros · Cabo Verde",
       "color": "#63b3ed",
       "kind": "island",
-      "goal": "Get a joint regional insurance pool of your own before the next big disaster.",
+      "goal": "Get regional insurance of your own before the next big disaster.",
       "m": [
         "People protected",
         "Control of your data"
       ],
       "dec": [
         {
-          "t": "Start your own joint regional insurance pool",
-          "d": "Ask the Caribbean and Pacific pools to help you design one.",
+          "t": "Start your own regional insurance",
+          "d": "Ask the Caribbean and Pacific regional insurers to help you design one.",
           "term": "AIS regional risk pool",
           "fx": [
             {
@@ -623,17 +918,17 @@
             },
             {
               "a": "↓",
-              "n": "Spare cash",
+              "n": "National budget",
               "g": 0
             }
           ],
           "dx": 12,
           "dy": 18,
-          "mara": "My cousin in Comoros says their islands finally have a regional insurance pool of their own too.",
+          "mara": "My cousin in Comoros says their islands finally have regional insurance of their own too.",
           "mood": "happy"
         },
         {
-          "t": "Join the Caribbean pool as a guest",
+          "t": "Join the Caribbean regional insurer as a guest",
           "d": "Faster cover, but the rules were written for other islands’ storms.",
           "term": "Associate pool membership",
           "fx": [
@@ -679,8 +974,8 @@
       "decks": [
         [
           {
-            "t": "Design your new pool around households from day one",
-            "d": "Write registries and finer triggers into the AIS pool before it launches.",
+            "t": "Design your new regional insurance around households from day one",
+            "d": "Write registries and finer triggers into the AIS regional insurance before it launches.",
             "term": "AIS regional risk pool",
             "fx": [
               {
@@ -695,34 +990,39 @@
               },
               {
                 "a": "↓",
-                "n": "Spare cash",
+                "n": "National budget",
                 "g": 0
               }
             ],
             "dx": 12,
             "dy": 16,
-            "mara": "They’re building the pool with people like me in mind from the start. That’s new.",
+            "mara": "They’re building the insurance with people like me in mind from the start. That’s new.",
             "mood": "happy"
           },
           {
-            "t": "Learn from the Pacific audit before you copy the model",
-            "d": "Ask the Pacific pool what went wrong, with UNOSSC brokering the exchange.",
+            "t": "Bundle your islands’ projects into one programme",
+            "d": "Each island’s project is too small for funders or insurers alone. Grouped, they are worth financing.",
             "term": "Triangular cooperation",
             "fx": [
               {
-                "a": "↑",
-                "n": "Cooperation",
+                "a": "↑↑",
+                "n": "People protected",
                 "g": 1
               },
               {
                 "a": "↑",
                 "n": "Island control",
                 "g": 1
+              },
+              {
+                "a": "↓",
+                "n": "National budget",
+                "g": 0
               }
             ],
-            "dx": 8,
-            "dy": 12,
-            "mara": "Better to learn from their storm than wait for ours.",
+            "dx": 10,
+            "dy": 10,
+            "mara": "Alone, our island was too small to insure. Together with five others, we’re covered.",
             "mood": "happy"
           },
           {
@@ -750,11 +1050,62 @@
             "dy": -14,
             "mara": "Same cover, same blind spots. My cousin in Comoros sells fish at the market too.",
             "mood": "worried"
+          },
+          {
+            "t": "Put a relocation clause in your new insurance",
+            "d": "Your AIS regional insurance can pay to help families relocate when an island becomes unsafe, not only to rebuild.",
+            "term": "Mobility clause in a new AIS risk pool",
+            "fx": [
+              {
+                "a": "↑",
+                "n": "People protected",
+                "g": 1
+              },
+              {
+                "a": "↑",
+                "n": "Island control",
+                "g": 1
+              }
+            ],
+            "dx": 8,
+            "dy": 12,
+            "mara": "Our new insurance can pay for families to relocate together, if one day we must.",
+            "mood": "happy",
+            "prep": {
+              "good": true,
+              "mara": "Because the AIS insurance had a relocation clause from the start, the payout could help families relocate together."
+            }
+          },
+          {
+            "t": "Build one data team for all your islands",
+            "d": "Your regional insurance hires one team that collects and maintains hazard and vulnerability data for every member, including long time series. Cheaper than a team on each island.",
+            "term": "Regional pool data services (time series, MVI data)",
+            "fx": [
+              {
+                "a": "↑↑",
+                "n": "Island control",
+                "g": 1
+              },
+              {
+                "a": "↑",
+                "n": "Cooperation",
+                "g": 1
+              },
+              {
+                "a": "↓",
+                "n": "National budget",
+                "g": 0
+              }
+            ],
+            "dx": 8,
+            "dy": 16,
+            "mara": "One regional team keeps the flood records for all our islands. Ours are finally complete.",
+            "mood": "happy"
           }
         ],
         [
           {
-            "t": "Launch your joint regional insurance pool anyway, small at first",
+            "t": "Launch your regional insurance anyway, small at first",
             "d": "Start with a few islands and grow it as money returns.",
             "term": "AIS regional risk pool",
             "fx": [
@@ -770,34 +1121,34 @@
               },
               {
                 "a": "↓",
-                "n": "Spare cash",
+                "n": "National budget",
                 "g": 0
               }
             ],
             "dx": 12,
             "dy": 16,
-            "mara": "A small pool is still a pool. My cousin in Comoros was paid after the flood.",
+            "mara": "Small insurance is still insurance. My cousin in Comoros was paid after the flood.",
             "mood": "happy"
           },
           {
-            "t": "Buy reinsurance together with the other pools",
-            "d": "Buy cover as one so rising premiums hurt less.",
-            "term": "Joint reinsurance purchasing",
+            "t": "Train your statisticians to run the hazard models",
+            "d": "Your own people learn to analyse, update and audit the models, with Caribbean and Pacific peers as trainers.",
+            "term": "South-South knowledge exchange",
             "fx": [
               {
-                "a": "↑",
-                "n": "Shared money",
+                "a": "↑↑",
+                "n": "Island control",
                 "g": 1
               },
               {
-                "a": "↑",
-                "n": "Cooperation",
-                "g": 1
+                "a": "↓",
+                "n": "National budget",
+                "g": 0
               }
             ],
-            "dx": 14,
-            "dy": 8,
-            "mara": "Buying together kept the price down. We stayed covered.",
+            "dx": 4,
+            "dy": 20,
+            "mara": "My nephew now runs the flood model himself. He knows our coast better than any computer.",
             "mood": "happy"
           },
           {
@@ -820,12 +1171,54 @@
             "dy": -20,
             "mara": "The insurer changed the terms after one year. Nobody here could argue.",
             "mood": "worried"
+          },
+          {
+            "t": "Ask lenders to use the vulnerability index",
+            "d": "Lend on how exposed you are, not only on income per head: the Maldives and Seychelles look rich on paper but are among the most exposed.",
+            "term": "Multidimensional Vulnerability Index (MVI)",
+            "fx": [
+              {
+                "a": "↑↑",
+                "n": "National budget",
+                "g": 1
+              },
+              {
+                "a": "↑",
+                "n": "Disaster finance",
+                "g": 1
+              }
+            ],
+            "dx": 12,
+            "dy": 8,
+            "mara": "On paper we’re too rich for cheap loans. The vulnerability index showed the storms the paper misses.",
+            "mood": "happy"
+          },
+          {
+            "t": "Borrow against future tourism taxes",
+            "d": "Quick money for repairs; future tourist taxes go to the lender first.",
+            "term": "Revenue-backed commercial borrowing",
+            "fx": [
+              {
+                "a": "↑",
+                "n": "Speed",
+                "g": 1
+              },
+              {
+                "a": "↓↓",
+                "n": "Island control",
+                "g": 0
+              }
+            ],
+            "dx": 10,
+            "dy": -16,
+            "mara": "The repairs were paid. Now the tourist tax goes to the lender, and the storms still come.",
+            "mood": "worried"
           }
         ],
         [
           {
-            "t": "Write open models into your pool’s rules",
-            "d": "Your joint regional insurance pool only buys triggers your teams can inspect.",
+            "t": "Write open models into your insurance rules",
+            "d": "Your regional insurance only buys triggers your teams can inspect.",
             "term": "AIS regional risk pool",
             "fx": [
               {
@@ -840,18 +1233,18 @@
               },
               {
                 "a": "↓",
-                "n": "Spare cash",
+                "n": "National budget",
                 "g": 0
               }
             ],
             "dx": 12,
             "dy": 16,
-            "mara": "Our pool picks the model, and our people can check it.",
+            "mara": "Our insurance picks the model, and our people can check it.",
             "mood": "happy"
           },
           {
-            "t": "Join the Caribbean pool as a guest",
-            "d": "Cover you can question, while your own pool grows.",
+            "t": "Join the Caribbean regional insurer as a guest",
+            "d": "Cover you can question, while your own insurance grows.",
             "term": "Associate pool membership",
             "fx": [
               {
@@ -867,7 +1260,7 @@
             ],
             "dx": 10,
             "dy": -8,
-            "mara": "We’re guests in someone else’s pool. Better than a black box.",
+            "mara": "We joined the Caribbean insurer as guests: covered, but with no say in its rules. Still better than a black box.",
             "mood": "neutral"
           },
           {
@@ -890,9 +1283,31 @@
             "dy": -20,
             "mara": "The drought came, and the model said no. Nobody could tell us why.",
             "mood": "worried"
+          },
+          {
+            "t": "Cover small tourism businesses before the storm",
+            "d": "Parametric micro-insurance for guesthouses, dive shops and fishers, paid by phone when a forecast crosses the trigger.",
+            "term": "Anticipatory parametric micro-insurance for MSMEs",
+            "fx": [
+              {
+                "a": "↑↑",
+                "n": "People protected",
+                "g": 1
+              },
+              {
+                "a": "↓",
+                "n": "National budget",
+                "g": 0
+              }
+            ],
+            "dx": 12,
+            "dy": 8,
+            "mara": "The dive shop was paid when the warning came. The owner moved the boats and kept her staff.",
+            "mood": "happy"
           }
         ]
-      ]
+      ],
+      "long": "Atlantic, Indian Ocean & South China Sea (AIS) Islands"
     },
     {
       "id": "sth",
@@ -908,13 +1323,13 @@
       ],
       "dec": [
         {
-          "t": "Co-pay premiums into the islands’ regional insurance pools",
-          "d": "Help island countries afford their pool premiums.",
+          "t": "Co-pay premiums into the islands’ regional insurance",
+          "d": "Help island countries afford their insurance premiums.",
           "term": "South-South co-financing of premiums",
           "fx": [
             {
               "a": "↑↑",
-              "n": "Shared money",
+              "n": "Disaster finance",
               "g": 1
             },
             {
@@ -925,7 +1340,7 @@
           ],
           "dx": 22,
           "dy": 4,
-          "mara": "Somebody far away helped pay into our regional insurance pool. Strange, but good.",
+          "mara": "Somebody far away helped pay into our regional insurance. Strange, but good.",
           "mood": "happy"
         },
         {
@@ -935,7 +1350,7 @@
           "fx": [
             {
               "a": "↑",
-              "n": "Shared money",
+              "n": "Disaster finance",
               "g": 1
             },
             {
@@ -997,12 +1412,12 @@
           },
           {
             "t": "Co-pay a premium top-up that covers informal workers",
-            "d": "Widen the pool’s cover to reach the market and the outer islands.",
+            "d": "Widen the insurance cover to reach the market and the outer islands.",
             "term": "South-South co-financing of premiums",
             "fx": [
               {
                 "a": "↑↑",
-                "n": "Shared money",
+                "n": "Disaster finance",
                 "g": 1
               },
               {
@@ -1013,7 +1428,7 @@
             ],
             "dx": 20,
             "dy": 6,
-            "mara": "The pool’s cover now reaches the market. My sister can claim.",
+            "mara": "The insurance cover now reaches the market. My sister can claim.",
             "mood": "happy"
           },
           {
@@ -1023,7 +1438,7 @@
             "fx": [
               {
                 "a": "↑",
-                "n": "Shared money",
+                "n": "Disaster finance",
                 "g": 1
               },
               {
@@ -1036,17 +1451,63 @@
             "dy": -16,
             "mara": "New harbour, foreign contractor, and a loan our kids will repay.",
             "mood": "worried"
+          },
+          {
+            "t": "Pilot the vulnerability index with island statisticians",
+            "d": "Fund a South-South pilot: your statisticians and island teams collect and analyse the vulnerability data together.",
+            "term": "South-South MVI data pilot",
+            "fx": [
+              {
+                "a": "↑↑",
+                "n": "Island control",
+                "g": 1
+              },
+              {
+                "a": "↑",
+                "n": "Trust",
+                "g": 1
+              }
+            ],
+            "dx": 8,
+            "dy": 16,
+            "mara": "Statisticians from India sat with our team for a month. Now we collect the vulnerability numbers ourselves.",
+            "mood": "happy"
+          },
+          {
+            "t": "Start a relocation fund with small yearly payments",
+            "d": "Pay a little into a fund every year, before any island becomes unsafe, so the money is there when it is needed.",
+            "term": "Relocation fund capitalised in advance",
+            "fx": [
+              {
+                "a": "↑↑",
+                "n": "Disaster finance",
+                "g": 1
+              },
+              {
+                "a": "↑",
+                "n": "Trust",
+                "g": 1
+              }
+            ],
+            "dx": 14,
+            "dy": 6,
+            "mara": "Somebody started saving for the day we might have to relocate. I hope we never need it.",
+            "mood": "happy",
+            "prep": {
+              "good": true,
+              "mara": "Because Southern partners started a relocation fund years earlier, the money was there when families had to move."
+            }
           }
         ],
         [
           {
             "t": "Step up where others step back",
-            "d": "Keep co-paying the islands’ pool premiums as other aid shrinks.",
+            "d": "Keep co-paying the islands’ insurance premiums as other aid shrinks.",
             "term": "South-South co-financing of premiums",
             "fx": [
               {
                 "a": "↑↑",
-                "n": "Shared money",
+                "n": "Disaster finance",
                 "g": 1
               },
               {
@@ -1057,12 +1518,12 @@
             ],
             "dx": 22,
             "dy": 4,
-            "mara": "When the old donors left, new partners kept the pool running.",
+            "mara": "When the old donors left, new partners kept the insurance running.",
             "mood": "happy"
           },
           {
             "t": "Fund a shared island data platform",
-            "d": "Island-owned data that every pool can use.",
+            "d": "Island-owned data that every regional insurer can use.",
             "term": "South-South technology transfer",
             "fx": [
               {
@@ -1088,7 +1549,7 @@
             "fx": [
               {
                 "a": "↑",
-                "n": "Shared money",
+                "n": "Disaster finance",
                 "g": 1
               },
               {
@@ -1100,6 +1561,48 @@
             "dx": 12,
             "dy": -20,
             "mara": "A new port, and a foreign flag on half the boats.",
+            "mood": "worried"
+          },
+          {
+            "t": "Back the regional insurers’ data teams",
+            "d": "Fund the regional insurers to collect and keep hazard and vulnerability data for all members over decades.",
+            "term": "Regional pool data services",
+            "fx": [
+              {
+                "a": "↑↑",
+                "n": "Island control",
+                "g": 1
+              },
+              {
+                "a": "↑",
+                "n": "Cooperation",
+                "g": 1
+              }
+            ],
+            "dx": 8,
+            "dy": 16,
+            "mara": "The regional insurer now keeps our island’s records. They don’t vanish when a project ends.",
+            "mood": "happy"
+          },
+          {
+            "t": "Swap aid for fishing licences",
+            "d": "Fund the repairs in exchange for ten years of fishing rights.",
+            "term": "Resource-for-finance deal",
+            "fx": [
+              {
+                "a": "↑",
+                "n": "Disaster finance",
+                "g": 1
+              },
+              {
+                "a": "↓↓",
+                "n": "Island control",
+                "g": 0
+              }
+            ],
+            "dx": 12,
+            "dy": -18,
+            "mara": "The new boats in our lagoon fly a foreign flag. We were paid for the repairs, once.",
             "mood": "worried"
           }
         ],
@@ -1132,7 +1635,7 @@
             "fx": [
               {
                 "a": "↑↑",
-                "n": "Shared money",
+                "n": "Disaster finance",
                 "g": 1
               },
               {
@@ -1153,7 +1656,7 @@
             "fx": [
               {
                 "a": "↑",
-                "n": "Shared money",
+                "n": "Disaster finance",
                 "g": 1
               },
               {
@@ -1164,8 +1667,29 @@
             ],
             "dx": 14,
             "dy": -18,
-            "mara": "The new road was built fast. By people who have gone home.",
+            "mara": "The new road was built fast, by foreign workers who took the skills home. Nobody here can repair it.",
             "mood": "worried"
+          },
+          {
+            "t": "Co-finance payouts for small businesses before storms",
+            "d": "Put up the money that pays small shops and fishers when the forecast crosses a trigger, before the storm lands.",
+            "term": "Anticipatory finance for MSMEs (South-South co-financing)",
+            "fx": [
+              {
+                "a": "↑↑",
+                "n": "People protected",
+                "g": 1
+              },
+              {
+                "a": "↑",
+                "n": "Trust",
+                "g": 1
+              }
+            ],
+            "dx": 14,
+            "dy": 8,
+            "mara": "The shop owners got paid on the warning, not weeks later. Most of them opened again the next day.",
+            "mood": "happy"
           }
         ]
       ]
@@ -1190,7 +1714,7 @@
           "fx": [
             {
               "a": "↑↑",
-              "n": "Shared money",
+              "n": "Disaster finance",
               "g": 1
             },
             {
@@ -1257,7 +1781,7 @@
             "fx": [
               {
                 "a": "↑↑",
-                "n": "Shared money",
+                "n": "Disaster finance",
                 "g": 1
               },
               {
@@ -1298,25 +1822,71 @@
             "mood": "happy"
           },
           {
-            "t": "Pay for one high-profile rebuilding project",
-            "d": "A ribbon-cutting your voters will see.",
-            "term": "Project-based grant",
+            "t": "Fund only large, visible projects",
+            "d": "One big rebuilding project your voters will see. Small island requests are too small to manage.",
+            "term": "Project-based grant · minimum grant size",
             "fx": [
               {
                 "a": "↑",
-                "n": "Visibility",
+                "n": "Results shown",
                 "g": 1
               },
               {
-                "a": "↓",
+                "a": "↓↓",
                 "n": "Long-term cover",
                 "g": 0
               }
             ],
             "dx": -8,
             "dy": -8,
-            "mara": "A new town hall with a plaque. My boat is still broken.",
+            "mara": "They built a big road on the main island. Our island’s request was too small to read.",
             "mood": "worried"
+          },
+          {
+            "t": "Fund seawalls only; keep relocation off the table",
+            "d": "Rebuild in place. Planning for relocation looks like giving up, so don’t fund it.",
+            "term": "In-place adaptation only, no planned relocation",
+            "fx": [
+              {
+                "a": "↑",
+                "n": "Results shown",
+                "g": 1
+              },
+              {
+                "a": "↓↓",
+                "n": "Long-term cover",
+                "g": 0
+              }
+            ],
+            "dx": 8,
+            "dy": -12,
+            "mara": "A new seawall went up. Nobody would talk about what happens when the sea gets over it.",
+            "mood": "worried",
+            "prep": {
+              "good": false,
+              "mara": "Because donors funded only seawalls back then, nobody had planned for relocation. Families left one by one, with nothing ready."
+            }
+          },
+          {
+            "t": "Fund the regional insurers to keep island data",
+            "d": "Pay for the regional insurers to collect, store and analyse data for all members, so small islands don’t each need a big team.",
+            "term": "Regional pool data services",
+            "fx": [
+              {
+                "a": "↑↑",
+                "n": "Island control",
+                "g": 1
+              },
+              {
+                "a": "↑",
+                "n": "Cooperation",
+                "g": 1
+              }
+            ],
+            "dx": 10,
+            "dy": 14,
+            "mara": "The regional insurer keeps the data for all of us. Our small island finally has a full record.",
+            "mood": "happy"
           }
         ],
         [
@@ -1327,7 +1897,7 @@
             "fx": [
               {
                 "a": "↑↑",
-                "n": "Shared money",
+                "n": "Disaster finance",
                 "g": 1
               },
               {
@@ -1343,7 +1913,7 @@
           },
           {
             "t": "Fund the know-how swap, with islands in charge",
-            "d": "Pay for Caribbean experts to train Pacific and Indian Ocean teams.",
+            "d": "Pay for Caribbean experts to train Pacific and AIS teams.",
             "term": "Triangular cooperation",
             "fx": [
               {
@@ -1374,14 +1944,60 @@
               },
               {
                 "a": "↓↓",
-                "n": "Shared money",
+                "n": "Disaster finance",
                 "g": 0
               }
             ],
             "dx": -20,
             "dy": -6,
-            "mara": "The donor office in Suva closed. The new one is about coast guards.",
+            "mara": "The donor office in Suva closed. The money went to wars in other regions.",
             "mood": "worried"
+          },
+          {
+            "t": "Back the vulnerability index at the banks you fund",
+            "d": "Use your seat on bank boards to make vulnerability count in loan terms, not only credit ratings and debt levels.",
+            "term": "Mainstreaming the MVI in MDB lending",
+            "fx": [
+              {
+                "a": "↑↑",
+                "n": "Disaster finance",
+                "g": 1
+              },
+              {
+                "a": "↑",
+                "n": "Trust",
+                "g": 1
+              }
+            ],
+            "dx": 14,
+            "dy": 8,
+            "mara": "Somebody at the bank argued for us. Our next loan was cheaper because of the storms we face.",
+            "mood": "happy"
+          },
+          {
+            "t": "Pay into a relocation fund now",
+            "d": "Small yearly payments into a fund for planned relocation and host communities, before islands become unsafe.",
+            "term": "Relocation fund capitalised in advance (Loss and Damage Fund)",
+            "fx": [
+              {
+                "a": "↑↑",
+                "n": "Disaster finance",
+                "g": 1
+              },
+              {
+                "a": "↑",
+                "n": "Trust",
+                "g": 1
+              }
+            ],
+            "dx": 14,
+            "dy": 6,
+            "mara": "Money set aside, in case we ever have to relocate. It helps to know it’s there.",
+            "mood": "happy",
+            "prep": {
+              "good": true,
+              "mara": "Because donors paid into a relocation fund years earlier, families could relocate in stages, with homes ready."
+            }
           }
         ],
         [
@@ -1413,7 +2029,7 @@
             "fx": [
               {
                 "a": "↑↑",
-                "n": "Shared money",
+                "n": "Disaster finance",
                 "g": 1
               },
               {
@@ -1445,8 +2061,29 @@
             ],
             "dx": 12,
             "dy": -20,
-            "mara": "Their report says the cover works. Ask the school.",
+            "mara": "The contractor’s report says the insurance works. The school on the hill got nothing.",
             "mood": "worried"
+          },
+          {
+            "t": "Back micro-insurance for small businesses, taking the first loss",
+            "d": "Guarantee the first losses so insurers can offer cheap parametric cover to micro and small businesses.",
+            "term": "First-loss guarantee for MSME micro-insurance",
+            "fx": [
+              {
+                "a": "↑↑",
+                "n": "People protected",
+                "g": 1
+              },
+              {
+                "a": "↓",
+                "n": "Budget left",
+                "g": 0
+              }
+            ],
+            "dx": 12,
+            "dy": 8,
+            "mara": "The guesthouse next door had insurance for the first time. It paid when the hill came down.",
+            "mood": "happy"
           }
         ]
       ]
@@ -1476,7 +2113,7 @@
             },
             {
               "a": "↑",
-              "n": "Shared money",
+              "n": "Disaster finance",
               "g": 1
             }
           ],
@@ -1486,13 +2123,13 @@
           "mood": "happy"
         },
         {
-          "t": "Put up starter money for a new joint regional insurance pool",
-          "d": "Fund the first year of an Indian Ocean pool.",
+          "t": "Put up starter money for a new regional insurance scheme",
+          "d": "Fund the first year of AIS regional insurance.",
           "term": "Anchor capital for an AIS pool",
           "fx": [
             {
               "a": "↑↑",
-              "n": "Shared money",
+              "n": "Disaster finance",
               "g": 1
             },
             {
@@ -1503,7 +2140,7 @@
           ],
           "dx": 20,
           "dy": 10,
-          "mara": "Islands that had no cover now share a regional insurance pool.",
+          "mara": "Islands that had no cover now share regional insurance.",
           "mood": "happy"
         },
         {
@@ -1532,7 +2169,7 @@
       "decks": [
         [
           {
-            "t": "Turn pool payouts into cash for households",
+            "t": "Turn insurance payouts into cash for households",
             "d": "Finance a social-protection window that passes the payout on to families.",
             "term": "Shock-responsive social protection financing",
             "fx": [
@@ -1543,7 +2180,7 @@
               },
               {
                 "a": "↑",
-                "n": "Shared money",
+                "n": "Disaster finance",
                 "g": 1
               }
             ],
@@ -1591,7 +2228,49 @@
             ],
             "dx": -20,
             "dy": -8,
-            "mara": "The new loan costs more than the old one. Something has to give.",
+            "mara": "The new loan costs more than the old one, and we’re still repaying the last. When the next storm hit, the repayments didn’t stop.",
+            "mood": "worried"
+          },
+          {
+            "t": "Help islands build the data the vulnerability index needs",
+            "d": "Fund statistics offices and the regional insurers to collect and keep vulnerability data, so it can be used in loan terms.",
+            "term": "MVI data capacity",
+            "fx": [
+              {
+                "a": "↑↑",
+                "n": "Island control",
+                "g": 1
+              },
+              {
+                "a": "↑",
+                "n": "Projects that work",
+                "g": 1
+              }
+            ],
+            "dx": 8,
+            "dy": 16,
+            "mara": "Our statistics office has two new analysts, paid for five years. The vulnerability data is ours.",
+            "mood": "happy"
+          },
+          {
+            "t": "Price loans on credit ratings and debt levels only",
+            "d": "The usual rules: low ratings and high debt mean expensive loans. Vulnerability doesn’t count.",
+            "term": "Rating- and debt-based loan pricing",
+            "fx": [
+              {
+                "a": "↑",
+                "n": "Loans repaid",
+                "g": 1
+              },
+              {
+                "a": "↓↓",
+                "n": "Room in budgets",
+                "g": 0
+              }
+            ],
+            "dx": -14,
+            "dy": -10,
+            "mara": "Our debt is high because storms keep hitting us, so the bank charged us more. It goes round and round.",
             "mood": "worried"
           }
         ],
@@ -1608,7 +2287,7 @@
               },
               {
                 "a": "↑",
-                "n": "Shared money",
+                "n": "Disaster finance",
                 "g": 1
               }
             ],
@@ -1618,13 +2297,13 @@
             "mood": "happy"
           },
           {
-            "t": "Put up starter money for a new joint regional insurance pool",
-            "d": "Anchor capital so the Indian Ocean pool can launch.",
+            "t": "Put up starter money for a new regional insurance scheme",
+            "d": "Anchor capital so AIS regional insurance can launch.",
             "term": "Anchor capital for an AIS pool",
             "fx": [
               {
                 "a": "↑↑",
-                "n": "Shared money",
+                "n": "Disaster finance",
                 "g": 1
               },
               {
@@ -1635,13 +2314,13 @@
             ],
             "dx": 20,
             "dy": 10,
-            "mara": "The bank backed the new pool. The islands still run it.",
+            "mara": "The bank put up the starter money, but island governments still set the insurance rules.",
             "mood": "happy"
           },
           {
-            "t": "Lend only to good credit ratings",
-            "d": "Protect your balance sheet; low-rated islands wait.",
-            "term": "Rating-based lending",
+            "t": "Keep credit ratings and debt levels as the main test",
+            "d": "Protect your balance sheet. Islands that are indebted because storms keep hitting them pay more, or wait.",
+            "term": "Rating- and debt-based loan pricing (MVI not used)",
             "fx": [
               {
                 "a": "↑",
@@ -1658,6 +2337,31 @@
             "dy": -10,
             "mara": "Our rating was too low. No loan, no repairs.",
             "mood": "worried"
+          },
+          {
+            "t": "Seed a relocation fund with islands and Southern funders",
+            "d": "Put in starter money now, so planned relocation can be paid in phases later.",
+            "term": "Relocation fund capitalised in advance (MDB anchor)",
+            "fx": [
+              {
+                "a": "↑↑",
+                "n": "Disaster finance",
+                "g": 1
+              },
+              {
+                "a": "↑",
+                "n": "Projects that work",
+                "g": 1
+              }
+            ],
+            "dx": 14,
+            "dy": 6,
+            "mara": "The bank and our government set up a fund for relocation, just in case. Planning, not panic.",
+            "mood": "happy",
+            "prep": {
+              "good": true,
+              "mara": "Because the bank seeded a relocation fund back then, families could move in phases, with money already there."
+            }
           }
         ],
         [
@@ -1694,7 +2398,7 @@
               },
               {
                 "a": "↑",
-                "n": "Shared money",
+                "n": "Disaster finance",
                 "g": 1
               }
             ],
@@ -1704,9 +2408,9 @@
             "mood": "happy"
           },
           {
-            "t": "Lend with conditions written at head office",
-            "d": "Your standard terms, your consultants.",
-            "term": "Donor-drafted loan conditions",
+            "t": "Keep your minimum project size",
+            "d": "Only finance projects above US$20 million. Most island projects are too small to qualify.",
+            "term": "Minimum ticket size: small projects excluded",
             "fx": [
               {
                 "a": "↑",
@@ -1715,14 +2419,35 @@
               },
               {
                 "a": "↓↓",
-                "n": "Island control",
+                "n": "Projects that work",
                 "g": 0
               }
             ],
-            "dx": 14,
-            "dy": -18,
-            "mara": "The loan came with a manual. None of us wrote it.",
+            "dx": -14,
+            "dy": -8,
+            "mara": "The bank said our seawall was too small to fund. Too small for them, not for us.",
             "mood": "worried"
+          },
+          {
+            "t": "Fund micro-insurance for small businesses through local banks",
+            "d": "A credit line so local banks and credit unions can offer parametric cover to micro and small businesses.",
+            "term": "Parametric micro-insurance for MSMEs",
+            "fx": [
+              {
+                "a": "↑↑",
+                "n": "People protected",
+                "g": 1
+              },
+              {
+                "a": "↑",
+                "n": "Projects that work",
+                "g": 1
+              }
+            ],
+            "dx": 12,
+            "dy": 8,
+            "mara": "The credit union sold my cousin a small policy for her shop. It paid out on her phone.",
+            "mood": "happy"
           }
         ]
       ]
@@ -1794,7 +2519,7 @@
             },
             {
               "a": "↑",
-              "n": "Shared money",
+              "n": "Disaster finance",
               "g": 1
             }
           ],
@@ -1845,7 +2570,7 @@
               },
               {
                 "a": "↑",
-                "n": "Shared money",
+                "n": "Disaster finance",
                 "g": 1
               }
             ],
@@ -1874,6 +2599,31 @@
             "dy": -22,
             "mara": "‘The model worked,’ they said. It worked for someone.",
             "mood": "worried"
+          },
+          {
+            "t": "Write “rebuild in place only” into every policy",
+            "d": "Payouts can only repair the same building in the same place. Simpler to price.",
+            "term": "Rebuild-in-place-only policy wording",
+            "fx": [
+              {
+                "a": "↑",
+                "n": "Your profit",
+                "g": 1
+              },
+              {
+                "a": "↓↓",
+                "n": "People protected",
+                "g": 0
+              }
+            ],
+            "dx": 8,
+            "dy": -12,
+            "mara": "The policy only pays to rebuild the same house, in the same spot the sea keeps reaching.",
+            "mood": "worried",
+            "prep": {
+              "good": false,
+              "mara": "Because our policies only paid to rebuild in place, the insurance couldn’t help anyone relocate."
+            }
           }
         ],
         [
@@ -1904,24 +2654,24 @@
             "mood": "happy"
           },
           {
-            "t": "Sell tiny policies through credit unions",
-            "d": "Cheap cover for people the big policies miss.",
-            "term": "Parametric micro-insurance",
+            "t": "Deliver payouts by phone with mobile operators",
+            "d": "Partner with mobile networks and their agents, so payouts reach outer islands without a bank branch.",
+            "term": "Last-mile delivery via mobile network operators",
             "fx": [
               {
                 "a": "↑↑",
-                "n": "People protected",
+                "n": "Trust in your models",
                 "g": 1
               },
               {
                 "a": "↑",
-                "n": "Shared money",
+                "n": "Profit",
                 "g": 1
               }
             ],
-            "dx": 14,
-            "dy": 6,
-            "mara": "I still have my small policy. It paid after the flood.",
+            "dx": 12,
+            "dy": 8,
+            "mara": "No bank on our island, but the money came through my phone.",
             "mood": "happy"
           },
           {
@@ -1942,7 +2692,53 @@
             ],
             "dx": -12,
             "dy": -16,
-            "mara": "The premium doubled. The council dropped the cover.",
+            "mara": "The premium doubled, so our government stopped paying for the insurance. Now we have no cover at all.",
+            "mood": "worried"
+          },
+          {
+            "t": "Offer a relocation clause to the regional insurers",
+            "d": "Let regional insurance payouts fund relocation and host communities, priced in with your reinsurers.",
+            "term": "Mobility clauses in regional risk-pool policies",
+            "fx": [
+              {
+                "a": "↑",
+                "n": "People protected",
+                "g": 1
+              },
+              {
+                "a": "↑",
+                "n": "Trust in your models",
+                "g": 1
+              }
+            ],
+            "dx": 8,
+            "dy": 12,
+            "mara": "The reinsurer agreed the payout could help families relocate. That changes everything.",
+            "mood": "happy",
+            "prep": {
+              "good": true,
+              "mara": "Because the reinsurers had agreed a relocation clause back then, the payout could help families move."
+            }
+          },
+          {
+            "t": "Stop sharing loss data with island governments",
+            "d": "Your data is your edge. Keep it in-house.",
+            "term": "Proprietary risk data",
+            "fx": [
+              {
+                "a": "↑",
+                "n": "Your profit",
+                "g": 1
+              },
+              {
+                "a": "↓↓",
+                "n": "Island control",
+                "g": 0
+              }
+            ],
+            "dx": 6,
+            "dy": -16,
+            "mara": "We asked to see the loss data. They said it was theirs.",
             "mood": "worried"
           }
         ],
@@ -2014,6 +2810,27 @@
             "dy": -24,
             "mara": "Higher price, same secret model.",
             "mood": "worried"
+          },
+          {
+            "t": "Pay small businesses before the storm",
+            "d": "Parametric cover for micro and small businesses that pays on the forecast, through mobile operators.",
+            "term": "Anticipatory parametric micro-insurance for MSMEs",
+            "fx": [
+              {
+                "a": "↑↑",
+                "n": "People protected",
+                "g": 1
+              },
+              {
+                "a": "↑",
+                "n": "Profit",
+                "g": 1
+              }
+            ],
+            "dx": 12,
+            "dy": 8,
+            "mara": "The warning came, and so did the money. My neighbour saved her fridge stock and her shop.",
+            "mood": "happy"
           }
         ]
       ]
@@ -2038,7 +2855,7 @@
           "fx": [
             {
               "a": "↑↑",
-              "n": "Shared money",
+              "n": "Disaster finance",
               "g": 1
             },
             {
@@ -2053,8 +2870,8 @@
           "mood": "happy"
         },
         {
-          "t": "Broker the Caribbean → Indian Ocean know-how swap",
-          "d": "Experienced pools coach the newcomers.",
+          "t": "Broker the Caribbean → AIS know-how swap",
+          "d": "Experienced regional insurers coach the newcomers.",
           "term": "Triangular cooperation",
           "fx": [
             {
@@ -2074,9 +2891,9 @@
           "mood": "happy"
         },
         {
-          "t": "Make “islands own the data” a rule of every deal",
-          "d": "Partners must let islands keep and check their own data.",
-          "term": "Data-sovereignty condition",
+          "t": "Raise “islands own the data” in every deal you broker",
+          "d": "You cannot set the rules, but you can start the conversation every time.",
+          "term": "Brokered dialogue on data ownership",
           "fx": [
             {
               "a": "↑↑",
@@ -2099,8 +2916,8 @@
       "decks": [
         [
           {
-            "t": "Broker a fix between the pool and the islands",
-            "d": "Bring pool managers, governments and the auditors to one table.",
+            "t": "Broker a fix between the regional insurer and the islands",
+            "d": "Bring insurance managers, governments and the auditors to one table.",
             "term": "Triangular cooperation",
             "fx": [
               {
@@ -2116,50 +2933,92 @@
             ],
             "dx": 12,
             "dy": 12,
-            "mara": "The pool, the government and the auditors sat together. The rules changed.",
+            "mara": "The insurer, the government and the auditors sat together. The rules changed.",
             "mood": "happy"
           },
           {
-            "t": "Make ‘count everyone’ a condition of every deal",
-            "d": "Every deal needs a registry the islands own, covering the outer islands.",
-            "term": "Data-sovereignty condition",
+            "t": "Put ‘count everyone’ on every agenda you convene",
+            "d": "Make island-owned registries that reach the outer islands a standing topic in every dialogue you host.",
+            "term": "Agenda-setting on inclusive registries",
             "fx": [
               {
                 "a": "↑↑",
-                "n": "Island control",
+                "n": "Island ownership",
                 "g": 1
               },
               {
                 "a": "↓",
-                "n": "Speed of deals",
+                "n": "Deals made",
                 "g": 0
               }
             ],
             "dx": -2,
-            "dy": 24,
-            "mara": "Slower deals, but this time nobody on the outer islands was left off.",
+            "dy": 22,
+            "mara": "Someone in New York kept asking about the outer islands. Now they count us.",
             "mood": "happy"
           },
           {
-            "t": "Matchmake funders to close the gap",
-            "d": "Find partners to cover the people the pool missed.",
+            "t": "Help islands bundle small projects into fundable ones",
+            "d": "Each island’s project is too small for funders on its own. Help neighbours size a joint programme funders will back.",
             "term": "Global Alliance matchmaking",
             "fx": [
               {
                 "a": "↑↑",
-                "n": "Shared money",
+                "n": "Deals made",
                 "g": 1
               },
               {
                 "a": "↑",
-                "n": "Trust",
+                "n": "Island ownership",
                 "g": 1
               }
             ],
-            "dx": 18,
-            "dy": 6,
-            "mara": "New partners stepped in. The money finally reached our side of the island.",
+            "dx": 16,
+            "dy": 8,
+            "mara": "Our seawall was too small for the bank alone. Grouped with two other islands, it got funded.",
             "mood": "happy"
+          },
+          {
+            "t": "Broker a pilot on vulnerability data",
+            "d": "Connect island statistics offices with Southern partners that can help collect and analyse vulnerability data, and help them start a pilot quickly.",
+            "term": "South-South knowledge exchange · MVI pilot",
+            "fx": [
+              {
+                "a": "↑↑",
+                "n": "Island ownership",
+                "g": 1
+              },
+              {
+                "a": "↑",
+                "n": "Deals made",
+                "g": 1
+              }
+            ],
+            "dx": 8,
+            "dy": 16,
+            "mara": "A team from another island state showed ours how they collect the vulnerability numbers. We started the next month.",
+            "mood": "happy"
+          },
+          {
+            "t": "Chase a headline pledge at a big summit",
+            "d": "A big announcement looks good. Small island requests get lost in it.",
+            "term": "Pledging conference without follow-through",
+            "fx": [
+              {
+                "a": "↑",
+                "n": "Deals made",
+                "g": 1
+              },
+              {
+                "a": "↓↓",
+                "n": "Island ownership",
+                "g": 0
+              }
+            ],
+            "dx": 6,
+            "dy": -12,
+            "mara": "There was a big summit and a big pledge. Our island’s request was never in it.",
+            "mood": "worried"
           }
         ],
         [
@@ -2185,7 +3044,7 @@
             "mood": "happy"
           },
           {
-            "t": "Broker the Caribbean → Indian Ocean know-how swap",
+            "t": "Broker the Caribbean → AIS know-how swap",
             "d": "Keep South-South learning going when others pull back.",
             "term": "Triangular cooperation",
             "fx": [
@@ -2206,47 +3065,89 @@
             "mood": "happy"
           },
           {
-            "t": "Matchmake islands with new funders",
-            "d": "Find partners who are still investing.",
-            "term": "Global Alliance matchmaking",
+            "t": "Host a South-South exchange on phone payouts",
+            "d": "Bring island ministries together with Southern mobile operators that already pay people by phone, to share how it works.",
+            "term": "South-South knowledge exchange",
             "fx": [
               {
                 "a": "↑↑",
-                "n": "Shared money",
+                "n": "Island ownership",
                 "g": 1
               },
               {
                 "a": "↑",
-                "n": "Trust",
+                "n": "Deals made",
                 "g": 1
               }
             ],
-            "dx": 18,
-            "dy": 6,
-            "mara": "New partners came in when the old ones left.",
+            "dx": 8,
+            "dy": 16,
+            "mara": "Our ministry learned from Kenya how to pay us by phone. They run it themselves now.",
             "mood": "happy"
+          },
+          {
+            "t": "Broker a dialogue on lending by vulnerability",
+            "d": "Bring island finance ministries, lenders and Southern partners together on using the vulnerability index alongside debt levels in loan terms.",
+            "term": "MVI dialogue (Global Alliance)",
+            "fx": [
+              {
+                "a": "↑↑",
+                "n": "Deals made",
+                "g": 1
+              },
+              {
+                "a": "↑",
+                "n": "Island ownership",
+                "g": 1
+              }
+            ],
+            "dx": 12,
+            "dy": 10,
+            "mara": "Our finance minister sat with the bank and other islands. They talked about our storms, not just our debt.",
+            "mood": "happy"
+          },
+          {
+            "t": "Let the brokerage desk close to save money",
+            "d": "Cut the South-South brokerage team in the UN reform.",
+            "term": "UN80 cost cutting",
+            "fx": [
+              {
+                "a": "↑",
+                "n": "Budget saved",
+                "g": 1
+              },
+              {
+                "a": "↓↓",
+                "n": "Deals made",
+                "g": 0
+              }
+            ],
+            "dx": -10,
+            "dy": -10,
+            "mara": "The UN person who used to connect us with other islands left. Nobody replaced her.",
+            "mood": "worried"
           }
         ],
         [
           {
-            "t": "Make “islands own the data” a rule of every deal",
-            "d": "No deal you broker uses a model islands cannot inspect.",
-            "term": "Data-sovereignty condition",
+            "t": "Convene insurers and islands on sharing risk data",
+            "d": "Host talks where regional insurers and private modellers agree to share data with island governments for audit.",
+            "term": "Brokered data-sharing dialogue for audit",
             "fx": [
               {
                 "a": "↑↑",
-                "n": "Island control",
+                "n": "Island ownership",
                 "g": 1
               },
               {
                 "a": "↓",
-                "n": "Speed of deals",
+                "n": "Deals made",
                 "g": 0
               }
             ],
-            "dx": -4,
+            "dx": -2,
             "dy": 24,
-            "mara": "Slower deals, but now we can check the model.",
+            "mara": "The insurer finally showed our government its numbers. Our team checked them.",
             "mood": "happy"
           },
           {
@@ -2271,25 +3172,46 @@
             "mood": "happy"
           },
           {
-            "t": "Matchmake islands with new funders",
-            "d": "Find partners whose money comes with fewer strings.",
-            "term": "Global Alliance matchmaking",
+            "t": "Run a 2040 futures dialogue with islands and funders",
+            "d": "Bring islands, funders and insurers together to test which pathways still hold up to 2040, and what to start now.",
+            "term": "Triangular cooperation",
             "fx": [
               {
-                "a": "↑↑",
-                "n": "Shared money",
+                "a": "↑",
+                "n": "Deals made",
                 "g": 1
               },
               {
                 "a": "↑",
-                "n": "Trust",
+                "n": "Island ownership",
                 "g": 1
               }
             ],
-            "dx": 18,
-            "dy": 6,
-            "mara": "New partners, fewer strings.",
+            "dx": 10,
+            "dy": 12,
+            "mara": "They asked fishers what 2040 should look like. First time anyone asked.",
             "mood": "happy"
+          },
+          {
+            "t": "Broker the deal funders want, not what islands asked for",
+            "d": "A quick deal that solves the funder’s problem.",
+            "term": "Supply-driven brokerage",
+            "fx": [
+              {
+                "a": "↑",
+                "n": "Deals made",
+                "g": 1
+              },
+              {
+                "a": "↓↓",
+                "n": "Island ownership",
+                "g": 0
+              }
+            ],
+            "dx": 10,
+            "dy": -14,
+            "mara": "The deal was signed in New York. It solved the funder’s problem, not ours.",
+            "mood": "worried"
           }
         ]
       ]

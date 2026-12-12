@@ -18,10 +18,10 @@ You are building a static web game deployed on GitHub Pages. Read `docs/` before
 ## File layout (target)
 
 ```
-index.html            landing: the paper, visualised (Insights), with all references at the end
-play.html             game (role picker → rounds → 2040 debrief)
+index.html            landing: the game (cover → Mara's story → role picker → rounds → 2040 debrief); #anchors forward to insights.html
+insights.html         the paper, visualised (Insights), with all references at the end
 how-to-play.html      one-pager: how to play + about
-insights.html         redirect to index.html (keeps old links and #anchors working)
+play.html             redirect to index.html (keeps old links, ?seed and #anchors working)
 css/base.css          tokens and shared components
 css/game.css
 js/main.js            boots the game, loads content JSON

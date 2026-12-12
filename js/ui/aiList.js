@@ -12,10 +12,10 @@ export function dealOffers(C, state) {
 
 function dealButton(ui, state, r) {
   const deal = dealOf(state);
-  if (deal === r.id) return `<span class="taken">${esc(ui.ai.taken)}</span><span class="muted small">${esc(ui.ai.deal_hint)}</span>`;
+  if (deal === r.id) return `<span class="taken">${esc(ui.ai.taken)}</span>`;
   if (state.phase !== 'deal') return '';
   if (deal != null) return `<span class="muted small">${esc(ui.ai.one_deal)}</span>`;
-  return `<button type="button" class="btn take" data-act="deal" data-id="${r.id}" data-k="deal-${r.id}">${esc(ui.ai.take)}</button><span class="muted small">${esc(ui.ai.deal_hint)}</span>`;
+  return `<button type="button" class="btn take" data-act="deal" data-id="${r.id}" data-k="deal-${r.id}">${esc(ui.ai.take)}</button>`;
 }
 
 export function renderAiList(el, C, state, openId) {
@@ -30,7 +30,7 @@ export function renderAiList(el, C, state, openId) {
     if (state.phase === 'disaster' && picks) st = ui.ai.picked;
     if (dealOf(state) === r.id) st = ui.ai.deal_status;
     const open = openId === r.id, offering = !!offer && state.phase === 'deal' && dealOf(state) == null;
-    const deck = deckOf(r, state.round), d = deck[picks && picks[r.id] != null ? picks[r.id] : leanIndex(r, deck)];
+    const deck = deckOf(r, state.round, state.seed), d = deck[picks && picks[r.id] != null ? picks[r.id] : leanIndex(r, deck)];
     const x = offer || d;
     const panel = open ? `<div class="offer" id="offer-${r.id}"><span class="k">${esc(fill(offer ? ui.ai.deal_kicker : ui.ai.offer_kicker, { name: r.name }))}</span>` +
       `<b>${esc(x.t)}</b><span class="muted">${esc(x.d)}</span>${termLine(x.term)}${offer ? dealButton(ui, state, r) : ''}</div>` : '';

@@ -1,4 +1,4 @@
-// index.html (landing): the paper, visualised, with all 44 references.
+// insights.html: the paper, visualised, with all 45 references.
 import { loadContent } from '../content.js';
 import { esc, fill } from '../ui/dom.js';
 import { frame } from './common.js';
@@ -51,7 +51,7 @@ function linkify(text, urls) {
       </aside>
       <div>${I.hero.lede.map(t => `<p class="lede">${esc(t)}</p>`).join('')}
         <p class="key">${esc(I.key_message)}</p>
-        <p class="cta"><a class="btn-ghost" href="play.html">${esc(L.play)}</a></p></div>
+        <p class="cta"><a class="btn-ghost" href="index.html">${esc(L.play)}</a></p></div>
     </div>
   </section>
 
@@ -71,14 +71,16 @@ function linkify(text, urls) {
 
   ${askHTML(I, L)}
 
-  <section class="gloss-wrap"><details><summary><span class="h">${esc(L.glossary)}</span><span class="muted">${esc(fill(L.glossary_show, { n: C.glossary.length }))}</span></summary>
+  <section class="slide endmatter" id="more">
+  <div class="gloss-wrap"><details><summary><span class="h">${esc(L.glossary)}</span><span class="muted">${esc(fill(L.glossary_show, { n: C.glossary.length }))}</span></summary>
     <table class="gloss"><thead><tr><th scope="col">${esc(L.metaphor)}</th><th scope="col">${esc(L.term)}</th></tr></thead>
     <tbody>${C.glossary.map(([a, b]) => `<tr><td>${esc(a)}</td><td>${esc(b)}</td></tr>`).join('')}</tbody></table></details>
-  </section>
+  </div>
 
-  <section class="gloss-wrap refs-wrap" id="references"><details id="refsBox"><summary><span class="h">${esc(L.refs)}</span><span class="muted">${esc(fill(L.refs_show, { n: C.refs.references.length }))}</span></summary>
+  <div class="gloss-wrap refs-wrap" id="references"><details id="refsBox"><summary><span class="h">${esc(L.refs)}</span><span class="muted">${esc(fill(L.refs_show, { n: C.refs.references.length }))}</span></summary>
     <div class="refs"><ol>${C.refs.references.map(r => `<li id="ref-${r.n}" value="${r.n}">${linkify(r.text, r.urls)}</li>`).join('')}</ol>
     <h3>${esc(L.cite)}</h3>${cite}</div></details>
+  </div>
   </section>`;
   // Footnote links open the collapsed references, then jump to the note.
   const openRef = id => { const li = id && id.startsWith('ref-') && document.getElementById(id); if (!li) return; document.getElementById('refsBox').open = true; li.scrollIntoView({ block: 'center' }); };

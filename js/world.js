@@ -3,7 +3,7 @@
 // On the flat map only a small typhoon spins over the ocean (30 fps). Reduced motion: no animation at all.
 const reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
 export const reducedMotion = () => reduce.matches;
-const CLIP_SECONDS = 8, IDLE_MS = 1000 / 30;
+const CLIP_SECONDS = 6, IDLE_MS = 1000 / 30;
 
 export function createWorld(canvas, { onStatus, overview, onSpots }) {
   const w = window.HexWorld.create(canvas, { style: 'glass', clip: 'tour', maxDpr: 1.5, paused: true, miniStorm: true });

@@ -12,7 +12,7 @@ function ok(cond, name) {
 }
 
 /** Plays a whole game the way "Skip" does: first card each round, "Wait and see" on the wildcard. */
-export function playSkipGame(C, role, seed, pickFn = () => 0, wildOpt = 2) {
+export function playSkipGame(C, role, seed, pickFn = () => 0, wildOpt = C.wildcard.options.length - 1) {
   let s = G.createGame({ role, seed });
   for (let r = 0; r < C.rounds.length; r++) {
     if (r === s.wild.round && !s.wild.done) s = G.applyWildcard(s, wildOpt);
@@ -37,7 +37,8 @@ export function playSkipGame(C, role, seed, pickFn = () => 0, wildOpt = 2) {
   // Clamping
   ok(G.clamp(-20) === 6 && G.clamp(200) === 94 && G.clamp(50) === 50, 'clamp keeps the dot inside 6–94');
   let s = G.createGame({ role: 'pac', seed: 1 });
-  for (let i = 0; i < 6; i++) s = G.applyWildcard(s, 2);
+  const WAIT = C.wildcard.options.length - 1; // "Wait and see" is always the last option
+  for (let i = 0; i < 6; i++) s = G.applyWildcard(s, WAIT);
   const p = s.hist[s.hist.length - 1];
   ok(p.x === 6 && p.y === 6, 'repeated "Wait and see" stops at (6,6)');
 
@@ -66,8 +67,14 @@ export function playSkipGame(C, role, seed, pickFn = () => 0, wildOpt = 2) {
   ok(m.money === 46 && m.control === 44 && m.covered === 45, 'meters at the start: 46 / 44 / 45');
   ok(g.car > g.pac && g.pac > g.ind, 'Caribbean starts highest, Indian Ocean lowest');
   ok(g.gap === g.hi - g.lo, 'gap = best − worst');
-  s = G.applyPick(s, 0); s = G.applyRoundDrift(s);
+  const ind = C.roles.find(r => r.id === 'ind');
+  let sd = 3; while (!G.deckOf(ind, 0, sd).some(d => /\bAIS\b/.test(d.term))) sd++;
+  s = G.createGame({ role: 'ind', seed: sd });
+  s = G.applyPick(s, G.deckOf(ind, 0, sd).findIndex(d => /\bAIS\b/.test(d.term))); s = G.applyRoundDrift(s);
   ok(s.poolBonus >= 15, 'an AIS pool pick adds the pool bonus');
+  const pools = C.roles.every(r => r.decks.every((p, i) => { const d = G.deckOf(r, i, 7); return d.length === 3 && d.filter(c => c.dx + c.dy < 0).length === 1; }));
+  ok(pools, 'every round shows 3 cards: 2 helpful, 1 tempting');
+  ok(JSON.stringify(G.deckOf(ind, 1, 7)) === JSON.stringify(G.deckOf(ind, 1, 7)), 'the same seed draws the same cards');
 
   // Deals: one per round, the partner plays its offer and counts in full
   let dg = G.createGame({ role: 'pac', seed: 21 });
@@ -77,14 +84,16 @@ export function playSkipGame(C, role, seed, pickFn = () => 0, wildOpt = 2) {
   const ro = G.roundOffers(dg);
   ok(ro.length === 3 && new Set(ro.map(o => o.from)).size === 3, 'each round draws 3 offers from different partners');
   ok(JSON.stringify(G.roundOffers(G.createGame({ role: 'pac', seed: 21 }))) === JSON.stringify(ro), 'the same seed draws the same offers');
-  ok(G.dealOf(G.takeDeal(G.createGame({ role: 'mdb', seed: 1 }), 'nth')) == null, 'no deal with a partner that made your role no offer');
+  const me = C.roles.find(m => C.roles.some(r => r.id !== m.id && !G.offersFor(m.id).some(o => o.from === r.id))).id;
+  const none = C.roles.find(r => r.id !== me && !G.offersFor(me).some(o => o.from === r.id)).id;
+  ok(G.dealOf(G.takeDeal(G.createGame({ role: me, seed: 1 }), none)) == null, 'no deal with a partner that made your role no offer');
   ok(G.offersFor('mdb').some(o => o.from === 'risk' && /first-loss/i.test(o.term)), 'Risk Market can offer Dev Banks a first-loss deal');
   const sth = C.roles.find(r => r.id === p1);
   dg = G.applyAiPicks(G.applyPick(dg, 0), G.rngFor(21, 0));
-  ok(dg.aiPicks[0][p1] === leanIndex(sth, G.deckOf(sth, 0)), 'the deal partner plays the offer it made');
+  ok(dg.aiPicks[0][p1] === leanIndex(sth, G.deckOf(sth, 0, dg.seed)), 'the deal partner plays the offer it made');
   const noDeal = G.applyRoundDrift(G.applyAiPicks(G.applyPick(G.createGame({ role: 'pac', seed: 21 }), 0), G.rngFor(21, 0)));
   const withDeal = G.applyRoundDrift(dg);
-  const d0 = G.deckOf(sth, 0), off = G.offerFrom(dg, p1);
+  const d0 = G.deckOf(sth, 0, dg.seed), off = G.offerFrom(dg, p1);
   const want = G.clamp(noDeal.hist[1].x - 0.25 * d0[noDeal.aiPicks[0][p1]].dx + off.dx);
   ok(Math.abs(withDeal.hist[1].x - want) < 1e-9, 'the deal partner\'s move counts 1× instead of 0.25×');
 
@@ -93,8 +102,8 @@ export function playSkipGame(C, role, seed, pickFn = () => 0, wildOpt = 2) {
   ok(q1 === q2, `seed 42 (Pacific, Skip-only) always ends in the same quadrant: ${q1} · ${C.outcomes.outcomes[q1].name}`);
   const qs = C.roles.map(r => G.outcome(playSkipGame(C, r.id, 42)));
   ok(qs.every(q => /^(tr|tl|br|bl)$/.test(q)), `seed 42, every role ends in a valid future (${qs.join(' ')})`);
-  const bad = G.outcome(playSkipGame(C, 'car', 42, () => 2, 2));
-  ok(typeof bad === 'string', `Caribbean always borrowing after disasters ends in ${C.outcomes.outcomes[bad].name}`);
+  const bad = G.outcome(playSkipGame(C, 'car', 42, () => 2));
+  ok(typeof bad === 'string', `Caribbean always picking its third card ends in ${C.outcomes.outcomes[bad].name}`);
 
   // who gained what
   s = playSkipGame(C, 'mdb', 9);

@@ -1,28 +1,24 @@
 {
-  "_note": "ai = per-round drift [dx,dy] applied by the AI world. clip = the disaster shown in Climate News before the round. mara = [line if the round moved toward Cooperative Resilience, line otherwise]. event = the event card shown after Climate News (the round's action cards respond to it).",
+  "_note": "ai = per-round drift [dx,dy] applied by the AI world. clip = the disaster shown in Climate News before the round. event = the event card shown after Climate News (the round's action cards respond to it); event.mara = Mara's reaction to the event, shown beside the card. mara_up = the line Mara adds at impact only if the round moved the world toward Cooperative Resilience (top-right).",
   "timing_seconds": {
-    "cartoon": 8,
+    "cartoon": 6,
     "deal": 60,
-    "decide": 40,
-    "disaster_debrief": 30,
+    "decide": 30,
+    "disaster_debrief": 20,
     "wildcard": 20
   },
   "rounds": [
     {
       "years": "2026–30",
       "clip": "typhoon",
-      "news": "A Category 5 cyclone hits. The regional pool pays out in 72 hours.",
+      "news": "A Category 5 cyclone hits. The regional insurance pays out in 72 hours.",
       "ai": [
         -8,
         -10
       ],
-      "mara": [
-        "The second count found us. This time the money reached the outer islands too.",
-        "The pool paid the government in three days. Out here on the outer island, we got nothing."
-      ],
       "ai_status": [
         "AI · ready",
-        "AI · wants a pool with you",
+        "AI · wants joint insurance with you",
         "AI · thinking…",
         "AI · thinking…",
         "AI · ready",
@@ -33,29 +29,29 @@
         "kicker": "Event card 1 · from Scenario 1: Cooperative Resilience",
         "title": "Fast money, wrong people",
         "body": [
-          "A Category 5 cyclone hits and the regional pool pays out in 72 hours, as designed. A civil-society audit then finds that outer-island fishers and informal market workers received nothing: they are not in the registry, and the trigger data was too coarse to capture their damage. Newspapers call it “fast money, wrong people.”"
+          "A Category 5 cyclone hits. The regional insurance pays out in 72 hours, as designed.",
+          "But outer-island fishers and market workers get nothing. They are not on the registry, and the trigger data was too coarse to see their damage.",
+          "Newspapers call it “fast money, wrong people.”"
         ],
-        "term": "Basis risk · exclusion from social registries"
-      }
+        "term": "Basis risk · exclusion from social registries",
+        "mara": "The insurance paid the government in three days. Out here on the outer island, we got nothing."
+      },
+      "mara_up": "The second count found us. This time the money reached the outer islands too."
     },
     {
       "years": "2030–35",
       "clip": "sea",
-      "news": "Heavy rains and a king tide flood low-lying towns. Help is slower to come.",
+      "news": "Heavy rain and a king tide flood low-lying towns. There is no pre-arranged cover, so the government borrows again.",
       "ai": [
         -6,
         -8
-      ],
-      "mara": [
-        "Prices went up everywhere, but our pool held. The flood payout still came.",
-        "Every country is on its own now. We borrowed again after the flood."
       ],
       "ai_status": [
         "AI · offering you a deal",
         "AI · ready",
         "AI · ready",
         "AI · thinking…",
-        "AI · wants a pool with you",
+        "AI · wants joint insurance with you",
         "AI · thinking…",
         "AI · ready"
       ],
@@ -63,11 +59,14 @@
         "kicker": "Event card 2 · from Scenario 4: Retrenchment & Exposure",
         "title": "Every country for itself",
         "body": [
-          "A new UN Secretary-General puts business continuity first (UN80), and candidates campaign on peace and security; climate resilience moves to the back burner. Knowledge sharing between islands stays at the surface, and countries turn inward.",
-          "Reinsurers raise risk premiums. Private investors attach strings and bargain for tax breaks, so governments collect less. Debt keeps rising, and countries with low credit ratings make no progress. Islands cannot keep pace with the losses, and more people leave."
+          "The flood hit an island with no pre-arranged cover, so it borrows again while still repaying the last loan.",
+          "Wars in other regions push climate resilience off the UN agenda. Reinsurers raise their prices and keep their data.",
+          "Lenders still price loans on credit ratings and debt, not on how exposed an island is. Some islands can’t join a regional insurance: nobody will pay their premium."
         ],
-        "term": "Decline of multilateralism · risk-based pricing · debt distress · displacement"
-      }
+        "term": "Decline of multilateralism · risk-based pricing · debt distress · low pre-arranged finance · MVI not mainstreamed",
+        "mara": "Every country is on its own now: the donor projects stopped, and islands no longer share data or lessons. We borrowed again at high interest, and we’re still repaying the last loan."
+      },
+      "mara_up": "Premiums went up everywhere, but our regional insurance still paid out after the flood."
     },
     {
       "years": "2035–40",
@@ -76,10 +75,6 @@
       "ai": [
         -4,
         -6
-      ],
-      "mara": [
-        "This time our own team checked the model. The payout came, and we could see why.",
-        "The model said it wasn’t a disaster. The hill came down on the school road anyway, and we waited months for help."
       ],
       "ai_status": [
         "AI · thinking…",
@@ -94,11 +89,14 @@
         "kicker": "Event card 3 · from Scenario 3: Managed Dependency",
         "title": "Insured on paper",
         "body": [
-          "Weeks of heavy rain bring a hillside down onto the main road and a school. The government is fully insured: a donor paid most of the premium, on condition that its contractor ran the risk model. But the proprietary model, calibrated on data from elsewhere, says the rainfall stayed below the trigger, and nothing pays out.",
-          "When the government asks to see the model, it is told the model is commercially confidential. The same month, a new resilience loan arrives, with conditions written abroad."
+          "Weeks of rain bring a hillside down onto the school road. The government is insured: a donor paid the premium, on condition that its contractor ran the model.",
+          "The contractor’s model, built on its own data, says the rain stayed below the trigger, so nothing pays out.",
+          "The government asks to see the model and is told it is confidential. A new loan arrives the same month, with conditions written abroad."
         ],
-        "term": "Basis risk · proprietary parametric model · tied aid and donor-drafted terms"
-      }
+        "term": "Basis risk · proprietary parametric model · tied aid and donor-drafted terms",
+        "mara": "The contractor’s model, not ours, said it wasn’t a disaster, so nothing paid out and we couldn’t check why. The hill came down on the school road anyway, and we waited months for help."
+      },
+      "mara_up": "This time our own team checked the model. The payout came, and we could see why."
     }
   ]
 }

@@ -18,7 +18,8 @@ function trap(e) {
 }
 document.addEventListener('keydown', trap, true);
 
-export function renderWildcard(el, C, visible) {
+/** role: only the options this role can lead on are shown (plus "Wait and see"). */
+export function renderWildcard(el, C, visible, role) {
   const ui = C.ui.wild, w = C.wildcard;
   el.hidden = !visible;
   if (!visible) { el._html = null; el.innerHTML = ''; trapped = null; clearTimeout(miniT); miniT = 0; el.classList.remove('mini'); return; }
@@ -32,7 +33,7 @@ export function renderWildcard(el, C, visible) {
     `<span class="vote">${esc(ui.vote)}</span></div>` +
     `<div class="main"><span class="sr-only">${esc(ui.banner)}</span><h2 id="wildH">${esc(w.title)}</h2>` +
     `<div class="bd" id="wildB">${esc(w.body)}</div>${termLine(w.term, 'wterm')}` +
-    `<div class="opts">${w.options.map((o, i) => `<button type="button" data-act="wild" data-i="${i}" data-k="wild-${i}">` +
+    `<div class="opts">${w.options.map((o, i) => (o.roles && !o.roles.includes(role)) ? '' : `<button type="button" data-act="wild" data-i="${i}" data-k="wild-${i}">` +
       `<span class="t">${esc(o.t)}</span><span class="d">${esc(o.d)}</span><span class="r">${esc(o.term)}</span></button>`).join('')}</div>` +
     `</div></div></section>`);
   if (fresh) {

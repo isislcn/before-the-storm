@@ -1,5 +1,5 @@
 {
-  "_note": "offers[your role] = deals AI players may offer you. Each round up to 3 are drawn at random (seeded, one per partner). Taking one: that partner's move this round is the offer, counted in full (dx/dy ×1) instead of its own card at 0.25×.",
+  "_note": "offers[your role] = deals AI players may offer you. Each round up to 3 are drawn at random (seeded, one per partner) from the offers whose rounds include that round (no rounds = any round). prep = a deal that matters later if the wildcard comes.",
   "offers": {
     "pac": [
       {
@@ -12,8 +12,8 @@
       },
       {
         "from": "sth",
-        "t": "We co-pay your pool premium",
-        "d": "Southern partners pay part of your regional pool premium for five years.",
+        "t": "We co-pay your insurance premium",
+        "d": "Southern partners pay part of your regional insurance premium for five years.",
         "term": "South-South co-financing of premiums",
         "dx": 16,
         "dy": 6
@@ -36,7 +36,7 @@
       },
       {
         "from": "ind",
-        "t": "Pool our data and analytics through the regional pools",
+        "t": "Share data and analytics through the regional insurers",
         "d": "Collect and analyse risk data together across both regions; each government keeps its own data.",
         "term": "Regional pool data and analytics collaboration",
         "dx": 10,
@@ -57,21 +57,113 @@
         "term": "SIDS collective negotiation of climate-resilient debt clauses",
         "dx": 10,
         "dy": 12
+      },
+      {
+        "from": "un",
+        "t": "Ask the insurers to open their data",
+        "d": "We convene the regional insurer and the private modellers so your team can request the data to audit a payout.",
+        "term": "Brokered data-sharing dialogue for audit",
+        "dx": 0,
+        "dy": 18
+      },
+      {
+        "from": "mdb",
+        "t": "Fund five data analysts for five years",
+        "d": "Permanent posts in your ministry to collect, maintain and check risk data; the data stays yours.",
+        "term": "SIDS-owned risk data and triggers",
+        "dx": 6,
+        "dy": 18
+      },
+      {
+        "from": "sth",
+        "t": "Start a relocation fund with us, years early",
+        "d": "We pay in a little every year, so money for planned relocation is there before it is needed.",
+        "term": "Relocation fund capitalised in advance",
+        "dx": 14,
+        "dy": 6,
+        "rounds": [
+          0,
+          1
+        ],
+        "prep": {
+          "good": true,
+          "mara": "And the relocation fund Southern partners started with us back then paid out, so families could move together."
+        }
+      },
+      {
+        "from": "un",
+        "t": "Let us broker a habitability data partnership",
+        "d": "We connect your surveyors with Southern space and data agencies, so habitability is judged on data your government owns.",
+        "term": "Staged habitability triggers on SIDS-owned data",
+        "dx": 2,
+        "dy": 18,
+        "rounds": [
+          0,
+          1
+        ],
+        "prep": {
+          "good": true,
+          "mara": "And because the habitability data partnership started back then, our government could check the reinsurer’s claim with its own numbers."
+        }
+      },
+      {
+        "from": "sth",
+        "t": "Pilot the vulnerability index with your statistics office",
+        "d": "Our statisticians work alongside yours to collect and analyse the data lenders need for the vulnerability index.",
+        "term": "South-South MVI data pilot",
+        "dx": 8,
+        "dy": 16,
+        "rounds": [
+          1,
+          2
+        ]
+      },
+      {
+        "from": "risk",
+        "t": "Pay fishers before the storm",
+        "d": "Parametric micro-insurance for fishers and small shops that pays on the forecast, by phone.",
+        "term": "Anticipatory parametric micro-insurance for MSMEs",
+        "dx": 12,
+        "dy": 8
+      },
+      {
+        "from": "nth",
+        "t": "We fund the regional insurer’s data service",
+        "d": "Five years of funding so the Pacific regional insurer collects and keeps hazard data for every member.",
+        "term": "Regional pool data services (time series)",
+        "dx": 10,
+        "dy": 14
+      },
+      {
+        "from": "nth",
+        "t": "Agree host arrangements now, in case relocation is needed",
+        "d": "We agree in advance how we would host families, share the costs, and keep their rights and links with home.",
+        "term": "Pre-agreed host-community arrangements and cost sharing",
+        "dx": 8,
+        "dy": 14,
+        "rounds": [
+          0,
+          1
+        ],
+        "prep": {
+          "good": true,
+          "mara": "And because a host country had agreed back then how it would welcome us and share the costs, families arrived to homes, schools and jobs."
+        }
       }
     ],
     "car": [
       {
         "from": "mdb",
         "t": "Swap debt for resilience",
-        "d": "We refinance part of your debt; the savings pay your pool premiums.",
+        "d": "We refinance part of your debt; the savings pay your insurance premiums.",
         "term": "Debt-for-resilience swap",
         "dx": 14,
         "dy": 8
       },
       {
         "from": "ind",
-        "t": "Teach us how your pool works",
-        "d": "We cover your experts’ time; you train our new pool team.",
+        "t": "Teach us how your regional insurance works",
+        "d": "We cover your experts’ time; you train our new regional insurance team.",
         "term": "South-South knowledge exchange",
         "dx": 6,
         "dy": 14
@@ -94,8 +186,8 @@
       },
       {
         "from": "pac",
-        "t": "Pool our data and analytics through the regional pools",
-        "d": "Pacific and Caribbean pools share data collection and analytics; each government keeps its own data.",
+        "t": "Share data and analytics through the regional insurers",
+        "d": "The Pacific and Caribbean regional insurers share data collection and analytics; each government keeps its own data.",
         "term": "Regional pool data and analytics collaboration",
         "dx": 10,
         "dy": 16
@@ -115,21 +207,89 @@
         "term": "SIDS collective negotiation of climate-resilient debt clauses",
         "dx": 10,
         "dy": 12
+      },
+      {
+        "from": "un",
+        "t": "Size a joint programme with your neighbours",
+        "d": "We help you and two neighbours group small projects into one programme funders will back.",
+        "term": "Global Alliance matchmaking",
+        "dx": 14,
+        "dy": 8
+      },
+      {
+        "from": "sth",
+        "t": "Train your team to maintain the hazard models",
+        "d": "Our engineers train your statisticians; the software and the data stay with your government.",
+        "term": "South-South technology transfer",
+        "dx": 4,
+        "dy": 20
+      },
+      {
+        "from": "risk",
+        "t": "Add a relocation clause to your regional insurance",
+        "d": "We reinsure a clause that lets payouts fund relocation and host communities, not only rebuilding.",
+        "term": "Mobility clause in regional risk-pool policies",
+        "dx": 8,
+        "dy": 12,
+        "rounds": [
+          0,
+          1
+        ],
+        "prep": {
+          "good": true,
+          "mara": "And because the relocation clause was agreed with the reinsurers back then, the payout could help families move."
+        }
+      },
+      {
+        "from": "mdb",
+        "t": "Price your next loan on vulnerability",
+        "d": "We use the vulnerability index alongside your debt level, not just your credit rating.",
+        "term": "Multidimensional Vulnerability Index (MVI)",
+        "dx": 14,
+        "dy": 8,
+        "rounds": [
+          1,
+          2
+        ]
+      },
+      {
+        "from": "risk",
+        "t": "Parametric cover for your small businesses",
+        "d": "Policies for micro and small businesses through your credit unions, paid by phone.",
+        "term": "Parametric micro-insurance for MSMEs",
+        "dx": 12,
+        "dy": 8
+      },
+      {
+        "from": "nth",
+        "t": "Start talks on hosting, before anyone has to relocate",
+        "d": "We open a discussion with your government on who would host whom, and who pays, if an island becomes unsafe.",
+        "term": "Host-community dialogue and cost-sharing principles",
+        "dx": 6,
+        "dy": 12,
+        "rounds": [
+          0,
+          1
+        ],
+        "prep": {
+          "good": true,
+          "mara": "And because the hosting talks had started years earlier, nobody had to negotiate in a hurry."
+        }
       }
     ],
     "ind": [
       {
         "from": "mdb",
-        "t": "Starter capital for your pool",
-        "d": "We put up anchor capital so your joint regional insurance pool can launch.",
+        "t": "Starter capital for your regional insurance",
+        "d": "We put up anchor capital so your regional insurance can launch.",
         "term": "Anchor capital for an AIS pool",
         "dx": 18,
         "dy": 10
       },
       {
         "from": "car",
-        "t": "Learn from our pool, run your own",
-        "d": "Caribbean experts help you design your pool; you keep the rules and the data.",
+        "t": "Learn from our regional insurance, run your own",
+        "d": "Caribbean experts help you design your regional insurance; you keep the rules and the data.",
         "term": "Triangular cooperation",
         "dx": 8,
         "dy": 16
@@ -152,8 +312,8 @@
       },
       {
         "from": "pac",
-        "t": "Pool our data and analytics through the regional pools",
-        "d": "Join the Pacific pool’s data and analytics work while your own pool gets started.",
+        "t": "Share data and analytics through the regional insurers",
+        "d": "Join the Pacific regional insurer’s data and analytics work while your own regional insurance gets started.",
         "term": "Regional pool data and analytics collaboration",
         "dx": 10,
         "dy": 16
@@ -173,6 +333,90 @@
         "term": "SIDS collective negotiation of climate-resilient debt clauses",
         "dx": 10,
         "dy": 12
+      },
+      {
+        "from": "un",
+        "t": "Host a data-capacity dialogue for your islands",
+        "d": "We bring Caribbean and Pacific data teams to share how they built theirs, and what it costs.",
+        "term": "South-South knowledge exchange",
+        "dx": 6,
+        "dy": 16
+      },
+      {
+        "from": "nth",
+        "t": "Fund the posts, not just the training",
+        "d": "Five years of salaries for your new data team, so trained people stay.",
+        "term": "SIDS-owned risk data and triggers",
+        "dx": 8,
+        "dy": 16
+      },
+      {
+        "from": "mdb",
+        "t": "A small-ticket window for your islands",
+        "d": "We finance projects under US$5 million when islands apply together.",
+        "term": "Global Alliance matchmaking",
+        "dx": 12,
+        "dy": 8
+      },
+      {
+        "from": "risk",
+        "t": "Add a relocation clause to your new insurance",
+        "d": "We reinsure a clause that lets AIS payouts fund relocation, not only rebuilding.",
+        "term": "Mobility clause in a new AIS risk pool",
+        "dx": 8,
+        "dy": 12,
+        "rounds": [
+          0,
+          1
+        ],
+        "prep": {
+          "good": true,
+          "mara": "And because the relocation clause was in our insurance from early on, the payout could help families relocate."
+        }
+      },
+      {
+        "from": "car",
+        "t": "Let our regional insurer keep your data while you build your own",
+        "d": "CCRIF’s data team collects and stores your hazard records over time, and trains your people to take over.",
+        "term": "Regional pool data services (time series, MVI data)",
+        "dx": 10,
+        "dy": 14
+      },
+      {
+        "from": "un",
+        "t": "Let us broker a fast vulnerability-data pilot",
+        "d": "We connect your statistics offices with partners who can help collect the vulnerability data, and help you start quickly.",
+        "term": "South-South knowledge exchange · MVI pilot",
+        "dx": 8,
+        "dy": 16,
+        "rounds": [
+          1,
+          2
+        ]
+      },
+      {
+        "from": "sth",
+        "t": "Co-finance payouts for small businesses before storms",
+        "d": "We put up money that pays guesthouses and fishers when a forecast crosses the trigger.",
+        "term": "Anticipatory finance for MSMEs",
+        "dx": 14,
+        "dy": 8
+      },
+      {
+        "from": "nth",
+        "t": "Share hosting costs with us in advance",
+        "d": "Host countries, funders and your islands agree now how hosting costs would be shared if relocation is required.",
+        "term": "Shared host costs (pre-agreed)",
+        "dx": 8,
+        "dy": 12,
+        "rounds": [
+          0,
+          1
+        ],
+        "prep": {
+          "good": true,
+          "mara": "And because hosting costs were agreed back then, the towns that took families in were ready, not overwhelmed."
+        }
       }
     ],
     "sth": [
@@ -186,15 +430,15 @@
       },
       {
         "from": "un",
-        "t": "Co-finance through the Global Alliance",
-        "d": "We match your premium support with the pools that need it most.",
+        "t": "Let us pair your premium support with the right islands",
+        "d": "We hold no money. We introduce you to the island governments and regional insurers where your co-financing would work best, and help size it with them.",
         "term": "Global Alliance matchmaking",
         "dx": 16,
         "dy": 6
       },
       {
         "from": "ind",
-        "t": "Share your technology know-how with our new pool",
+        "t": "Share your technology know-how with our new regional insurance",
         "d": "Help us build the payment and data systems; our government runs them.",
         "term": "South-South technology transfer",
         "dx": 8,
@@ -215,21 +459,53 @@
         "term": "South-South transfer: last-mile delivery model",
         "dx": 8,
         "dy": 14
+      },
+      {
+        "from": "un",
+        "t": "Join a dialogue on habitability data",
+        "d": "We bring your space and data agencies together with island governments to verify habitability on island-owned data.",
+        "term": "Brokered dialogue: habitability data",
+        "dx": 4,
+        "dy": 16,
+        "rounds": [
+          0,
+          1
+        ],
+        "prep": {
+          "good": true,
+          "mara": "And because Southern data agencies had started verifying island habitability data back then, the government could check the claim."
+        }
+      },
+      {
+        "from": "mdb",
+        "t": "Co-fund a relocation fund before it is needed",
+        "d": "Yearly payments now, with us as anchor, so relocation can be paid in phases later.",
+        "term": "Relocation fund capitalised in advance",
+        "dx": 14,
+        "dy": 6,
+        "rounds": [
+          0,
+          1
+        ],
+        "prep": {
+          "good": true,
+          "mara": "And because the relocation fund was filled years earlier, families moved in stages, with homes ready."
+        }
       }
     ],
     "nth": [
       {
         "from": "un",
         "t": "Fund the know-how swaps",
-        "d": "Pay for Caribbean experts to train Pacific and Indian Ocean teams; the islands set the agenda.",
+        "d": "Pay for Caribbean experts to train Pacific and AIS teams; the islands set the agenda.",
         "term": "Triangular cooperation",
         "dx": 8,
         "dy": 16
       },
       {
         "from": "car",
-        "t": "Pay premiums through our pool for five years",
-        "d": "Multi-year premium support through the Caribbean pool, not one-off grants.",
+        "t": "Pay premiums through our regional insurance for five years",
+        "d": "Multi-year premium support through the Caribbean regional insurer, not one-off grants.",
         "term": "Multi-year premium support",
         "dx": 16,
         "dy": 8
@@ -257,12 +533,72 @@
         "term": "First-loss guarantee (blended finance)",
         "dx": 14,
         "dy": 6
+      },
+      {
+        "from": "mdb",
+        "t": "Co-fund a relocation fund before it is needed",
+        "d": "Yearly payments now, with us as anchor, so relocation can be paid in phases later.",
+        "term": "Relocation fund capitalised in advance (Loss and Damage Fund)",
+        "dx": 14,
+        "dy": 6,
+        "rounds": [
+          0,
+          1
+        ],
+        "prep": {
+          "good": true,
+          "mara": "And because donors helped fill a relocation fund years earlier, families moved in stages, with homes ready."
+        }
+      },
+      {
+        "from": "un",
+        "t": "Back the vulnerability index on bank boards",
+        "d": "Join islands and Southern partners in a dialogue on using the vulnerability index in loan terms.",
+        "term": "MVI dialogue (Global Alliance)",
+        "dx": 12,
+        "dy": 8,
+        "rounds": [
+          1,
+          2
+        ]
+      },
+      {
+        "from": "pac",
+        "t": "Agree host arrangements with us now",
+        "d": "Agree in calm times how you would host families if our islands become unsafe, and how the costs are shared.",
+        "term": "Pre-agreed host-community arrangements and cost sharing",
+        "dx": 8,
+        "dy": 14,
+        "rounds": [
+          0,
+          1
+        ],
+        "prep": {
+          "good": true,
+          "mara": "And because host countries had agreed arrangements back then, families moved with rights and the costs were shared."
+        }
+      },
+      {
+        "from": "un",
+        "t": "Join a host-community dialogue",
+        "d": "We convene host countries, islands and funders to start talks on sharing hosting costs, before relocation is needed.",
+        "term": "Brokered host-community dialogue",
+        "dx": 6,
+        "dy": 12,
+        "rounds": [
+          0,
+          1
+        ],
+        "prep": {
+          "good": true,
+          "mara": "And because the hosting talks had started early, host towns had plans and money ready."
+        }
       }
     ],
     "mdb": [
       {
         "from": "risk",
-        "t": "Build a pool together: you take the first loss",
+        "t": "Build regional insurance together: you take the first loss",
         "d": "We bring reinsurance capacity; you absorb the first layer of losses so cover stays affordable.",
         "term": "Blended finance: first-loss layer",
         "dx": 18,
@@ -287,7 +623,7 @@
       {
         "from": "ind",
         "t": "Fund our debt-for-resilience swap",
-        "d": "Refinance part of our debt; the savings capitalise our new pool.",
+        "d": "Refinance part of our debt; the savings capitalise our new regional insurance.",
         "term": "Debt-for-resilience swap",
         "dx": 14,
         "dy": 8
@@ -299,12 +635,72 @@
         "term": "Co-designed earth observation and risk analytics",
         "dx": 6,
         "dy": 18
+      },
+      {
+        "from": "un",
+        "t": "Co-host a dialogue on small-project finance",
+        "d": "Explore with islands and other funders how to bundle projects to a size you can finance.",
+        "term": "Global Alliance matchmaking",
+        "dx": 12,
+        "dy": 10
+      },
+      {
+        "from": "sth",
+        "t": "Co-fund a relocation fund with us",
+        "d": "Southern funders and the bank fill a relocation fund in small yearly payments.",
+        "term": "Relocation fund capitalised in advance",
+        "dx": 14,
+        "dy": 6,
+        "rounds": [
+          0,
+          1
+        ],
+        "prep": {
+          "good": true,
+          "mara": "And because the bank and Southern funders filled a relocation fund back then, families could move in phases."
+        }
+      },
+      {
+        "from": "un",
+        "t": "Join a dialogue on lending by vulnerability",
+        "d": "Island finance ministries ask you to use the vulnerability index alongside debt levels.",
+        "term": "MVI dialogue (Global Alliance)",
+        "dx": 14,
+        "dy": 8,
+        "rounds": [
+          1,
+          2
+        ]
+      },
+      {
+        "from": "risk",
+        "t": "A credit line for small-business micro-insurance",
+        "d": "You lend to local banks; we design parametric cover for micro and small businesses.",
+        "term": "Parametric micro-insurance for MSMEs",
+        "dx": 12,
+        "dy": 8
+      },
+      {
+        "from": "nth",
+        "t": "Co-finance host towns with us",
+        "d": "Northern hosts and the bank agree now to fund housing and services in towns that may host families.",
+        "term": "Host-community financing (pre-agreed)",
+        "dx": 12,
+        "dy": 8,
+        "rounds": [
+          0,
+          1
+        ],
+        "prep": {
+          "good": true,
+          "mara": "And because host towns had financing agreed back then, families found homes ready."
+        }
       }
     ],
     "risk": [
       {
         "from": "mdb",
-        "t": "Reinsure a pool we anchor",
+        "t": "Reinsure regional insurance we anchor",
         "d": "We take the first loss; you cover the layers above, at a lower price.",
         "term": "Blended finance: first-loss layer",
         "dx": 16,
@@ -341,21 +737,53 @@
         "term": "First-loss guarantee (blended finance)",
         "dx": 14,
         "dy": 6
+      },
+      {
+        "from": "un",
+        "t": "Join a dialogue on sharing model data with islands",
+        "d": "Sit with island governments and the regional insurers to agree what data you share for audits.",
+        "term": "Open methodology and local calibration",
+        "dx": 2,
+        "dy": 18
+      },
+      {
+        "from": "car",
+        "t": "Price a relocation clause into our policies",
+        "d": "Let our regional insurance pay for relocation and host communities.",
+        "term": "Mobility clauses in regional risk-pool policies",
+        "dx": 8,
+        "dy": 12,
+        "rounds": [
+          0,
+          1
+        ],
+        "prep": {
+          "good": true,
+          "mara": "And because a relocation clause was already priced into the policies, the payout could help families move."
+        }
+      },
+      {
+        "from": "mdb",
+        "t": "We fund micro-insurance for small businesses",
+        "d": "A credit line to local banks so your parametric cover reaches micro and small businesses.",
+        "term": "Parametric micro-insurance for MSMEs",
+        "dx": 12,
+        "dy": 8
       }
     ],
     "un": [
       {
         "from": "sth",
-        "t": "Broker our premium support",
-        "d": "Help us route co-financing to the island pools that need it.",
+        "t": "Pair our premium support with the right islands",
+        "d": "We pay; you introduce us to the island insurers where our co-financing would work best.",
         "term": "South-South co-financing of premiums",
         "dx": 18,
         "dy": 6
       },
       {
         "from": "ind",
-        "t": "Broker our pool’s launch",
-        "d": "Connect us with the Caribbean and Pacific pools and with anchor investors.",
+        "t": "Broker our regional insurance launch",
+        "d": "Connect us with the Caribbean and Pacific regional insurers and with anchor investors.",
         "term": "Triangular cooperation",
         "dx": 10,
         "dy": 14
@@ -383,6 +811,30 @@
         "term": "Triangular cooperation",
         "dx": 8,
         "dy": 16
+      },
+      {
+        "from": "nth",
+        "t": "Broker host-country cost sharing",
+        "d": "Help us agree with island governments how host costs are shared when families relocate.",
+        "term": "Portable registries with shared host costs",
+        "dx": 8,
+        "dy": 14,
+        "rounds": [
+          0,
+          1
+        ],
+        "prep": {
+          "good": true,
+          "mara": "And because host countries had agreed to share costs back then, support followed families to their new homes."
+        }
+      },
+      {
+        "from": "pac",
+        "t": "Broker a pool data service for small islands",
+        "d": "Connect our regional insurer with funders to keep long data records for every member.",
+        "term": "Regional pool data services (time series, MVI data)",
+        "dx": 10,
+        "dy": 14
       }
     ]
   }

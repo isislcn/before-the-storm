@@ -27,7 +27,8 @@
     "skip": "Skip ▸",
     "skip_aria": "Skip to the end of this phase",
     "aria": "{phase}: {time} left",
-    "announce_phase": "{phase} has started. {time} left."
+    "announce_phase": "{phase} has started. {time} left.",
+    "final": "{n} seconds left"
   },
   "picker": {
     "title": "Pick your role",
@@ -38,15 +39,8 @@
       "market": "Private market",
       "broker": "Broker"
     },
-    "kicker": "A foresight game · 2026 → 2040",
-    "headline": "Can disaster money reach islands before the storm?",
-    "context": [
-      "Small island developing states (SIDS) face some of the world’s highest disaster losses relative to the size of their economies: Hurricane Maria cost Dominica 226% of its GDP in 2017. Yet most disaster response is still financed after the event, through emergency borrowing, reallocated budgets and humanitarian appeals. Only about 1% of crisis finance is arranged in advance, international aid fell 23% in 2025, and most SIDS carry high debt.",
-      "Pre-arranged insurance and financing can reach governments and households within days, but only where the agreements, funding and data are already in place. Over three rounds, you and seven AI players decide how funds are shared, how far islands build their own data and expertise, and which of four futures emerges by 2040."
-    ],
     "roles_line": "**8 players:** 3 island regions facing the storms · 3 funders holding the money · the Risk Market selling cover · UNOSSC, the broker connecting them.",
-    "mara_title": "Meet Mara",
-    "mara": "A fisher on Kadavu, Fiji. Whatever role you play, after each round she tells you how your choices landed on her boat, her roof and her phone."
+    "back": "← Back to Mara’s story"
   },
   "role": {
     "you_play": "You play",
@@ -64,7 +58,6 @@
     "taken": "Deal taken ✓",
     "one_deal": "You already took a deal this round.",
     "deal_status": "AI · deal with you",
-    "deal_hint": "Its move counts in full on the map this round.",
     "offer_badge": "Deal offer",
     "deal_kicker": "{name} offers you a deal",
     "offering": "AI · offering you a deal",
@@ -73,21 +66,21 @@
   "map": {
     "title": "Where is 2040 heading?",
     "sub": "all 8 players",
-    "x_axis": "Shared money on the table →",
+    "x_axis": "Disaster finance on the table →",
     "y_axis": "Islands’ control ↑",
     "start_line": "Start of 2026: lock in a move to see the world shift",
-    "shift": "Latest shift: money {dx} · island control {dy}",
+    "shift": "Latest shift: disaster finance {dx} · island control {dy}",
     "heading": "Heading for",
     "start_point": "S",
     "wild_point": "W",
-    "aria": "Future map. The world is at money {x}, island control {y}: heading for {q}."
+    "aria": "Future map. The world is at disaster finance {x}, island control {y}: heading for {q}."
   },
   "meters": {
     "title": "World meters · all out of 100",
     "of": "/ 100",
     "items": [
       {
-        "n": "Shared money on the table",
+        "n": "Climate disaster finance on the table",
         "term": "International cooperation and finance"
       },
       {
@@ -98,7 +91,9 @@
         "n": "People covered before a disaster",
         "term": "Pre-arranged disaster-risk finance"
       }
-    ]
+    ],
+    "low": "at risk",
+    "high": "strong"
   },
   "gap": {
     "title": "Island gap",
@@ -106,7 +101,7 @@
     "rows": [
       "Caribbean",
       "Pacific",
-      "Indian Ocean"
+      "AIS"
     ],
     "gap": "Gap"
   },
@@ -153,11 +148,11 @@
     "moods": {
       "happy": "relieved",
       "worried": "worried",
-      "neutral": "thinking"
+      "neutral": "thinking",
+      "sad": "sad",
+      "determined": "determined"
     },
-    "intro": "I’m Mara. I fish off Kadavu. Whatever {name} decides, I’ll tell you how it lands out here.",
     "tags": {
-      "intro": "Meet the person your choices reach",
       "pick": "After your move",
       "typhoon": "After the typhoon",
       "drought": "After the drought",
@@ -171,7 +166,9 @@
     "banner": "WILDCARD · EMERGENCY SESSION",
     "to_decide": "to decide",
     "vote": "All 8 players vote now",
-    "aria": "Wildcard: emergency session"
+    "aria": "Wildcard: emergency session",
+    "prep_good": "Wildcard · your round-{n} move helped: “{t}”",
+    "prep_bad": "Wildcard · your round-{n} move hurt: “{t}”"
   },
   "end": {
     "kicker": "It’s 2040 · your table reached",
@@ -193,7 +190,7 @@
   "insights_page": {
     "drivers": "Six drivers of change",
     "futures": "Four futures for 2040",
-    "x_axis": "Shared money on the table →",
+    "x_axis": "Disaster finance on the table →",
     "y_axis": "Islands’ control ↑",
     "wildcard": "The Wildcard",
     "five": "Five moves that work in every future",
@@ -244,5 +241,114 @@
     "got_it": "Respond to it →",
     "reopen": "Event card",
     "term_lbl": "Real-world terms"
-  }
+  },
+  "cover": {
+    "kicker": "A foresight game for small island states · 2026 → 2040",
+    "title": "Before the Storm",
+    "hook": "The storms are coming. The money to recover has to be agreed before they hit. You have three rounds to get it there.",
+    "chips": [
+      [
+        "role",
+        "Pick a role"
+      ],
+      [
+        "deal",
+        "Strike deals"
+      ],
+      [
+        "storm",
+        "Survive the storms"
+      ],
+      [
+        "map",
+        "See your 2040"
+      ]
+    ],
+    "start": "Start",
+    "howto": "How to play",
+    "hint": "Click anywhere or press Enter to begin",
+    "fine": "You + 7 players · about 8 minutes · based on *Financing Resilience Toward 2040*, NYU Center for Global Affairs × UNOSSC",
+    "resume": "Resume your game"
+  },
+  "brief": {
+    "kicker": "Mara’s story",
+    "step": "{n} of {total}",
+    "back": "Back",
+    "next": "Next",
+    "pick": "Pick your role →",
+    "story": [
+      {
+        "mood": "sad",
+        "t": "I’m Mara, a fisher on Kadavu in Fiji. The last cyclone took half my roof. Help came months later, as a loan with high interest to repay, and I’m still paying off the loan for my boat from the storm before."
+      },
+      {
+        "mood": "happy",
+        "t": "Now imagine it agreed before the storm: when the wind passes a set speed, an insurance payment reaches my phone within days. No interest, nothing to repay. My country pays the insurance premium, and the terms rest on data we own and rules we negotiated."
+      },
+      {
+        "mood": "determined",
+        "t": "That’s your part. Over three rounds to 2040, you and 7 other players decide who pays the premiums, who owns and shares the data, who has the skills to collect it and check the payout model, and who sets the price and the payout rule. After each round, I’ll tell you how it landed."
+      }
+    ],
+    "howto_title": "How to play",
+    "howto": [
+      {
+        "h": "Pick a role",
+        "t": "An island region, a funder, the Risk Market or the Broker. 7 other players take the rest."
+      },
+      {
+        "h": "Watch the news",
+        "t": "Each round covers five years and opens with the storm ahead."
+      },
+      {
+        "h": "Deal, then decide",
+        "t": "Take up to one deal, then lock in one move. ↑ shows what it improves, ↓ what it costs."
+      },
+      {
+        "h": "See your 2040",
+        "t": "The map shows where the world is heading. Aim for the top right: Cooperative Resilience."
+      }
+    ],
+    "more": "Full rules",
+    "close": "Close Mara’s story",
+    "skip": "Skip to roles →"
+  },
+  "gloss": {
+    "open": "Glossary",
+    "title": "Glossary",
+    "sub": "Plain words first, the technical term underneath.",
+    "close": "Close glossary"
+  },
+  "guide": {
+    "open": "Guide",
+    "open_aria": "Show the screen guide again",
+    "skip": "Skip guide ✕",
+    "next": "Next",
+    "done": "Start the round",
+    "count": "{n} of {total}",
+    "foot": "The clock starts when the guide ends. Hover to pause.",
+    "steps": [
+      {
+        "sel": "#rolePanel",
+        "h": "Your role",
+        "t": "Who you play, your goal and what you can offer."
+      },
+      {
+        "sel": "#aiList",
+        "h": "The 7 other players",
+        "t": "Their deal offers appear here. You can take one deal per round."
+      },
+      {
+        "sel": "#futureMap",
+        "h": "Where 2040 is heading",
+        "t": "Right means more cooperation and finance; up means more island ownership. Aim for the top right."
+      },
+      {
+        "sel": "#tray",
+        "h": "Your moves",
+        "t": "Pick one move, then lock it in. ↑ shows what it improves, ↓ what it costs."
+      }
+    ]
+  },
+  "ais": "Atlantic, Indian Ocean and South China Sea"
 }

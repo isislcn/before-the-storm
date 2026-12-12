@@ -2,12 +2,12 @@
   "wildcards": [
     {
       "id": "habitability",
-      "title": "An atoll nation is losing its home. Half its people now live abroad.",
-      "body": "The disaster money still pays into wallets on the home island, so it can’t reach the families who moved.",
-      "term": "Habitability threshold · residence-based payouts",
+      "title": "A reinsurer declares an atoll nation uninhabitable.",
+      "body": "On an atoll nation, the sea now washes over the islands several times a year. At high tide the health centre and the airstrip are under water. Fresh water is short, and the wells get saltier every year. A reinsurer then declares the nation uninhabitable and stops renewing cover. The government cannot check that claim: it owns no habitability data and has no team to audit the model.",
+      "term": "Overwash · saltwater intrusion · habitability declared on an external model",
       "clip": "move",
       "seconds": 20,
-      "trigger": "random: start of round 2 or round 3, once per game",
+      "trigger": "random: between rounds 1 and 2 or between rounds 2 and 3, once per game",
       "paper_ref": [
         38,
         39,
@@ -19,22 +19,171 @@
       ],
       "options": [
         {
-          "t": "Let the money follow people",
-          "d": "Payouts reach families wherever they move.",
-          "term": "Portable registries and mobility clauses",
-          "dx": 6,
-          "dy": 16,
-          "mara": "My sister in Auckland got the payment on her new phone. That’s how it should work.",
-          "mood": "happy"
+          "t": "Keep the relocation decision on your own data",
+          "d": "Agree staged habitability triggers on data your government owns: overwash, high tides, salt in the wells. Otherwise an external model decides the timing for you.",
+          "term": "Staged habitability triggers on SIDS-owned data",
+          "dx": 2,
+          "dy": 18,
+          "mara": "Our own surveyors measure the wells and the shoreline. When the day comes, it will be our decision.",
+          "mood": "determined",
+          "roles": [
+            "pac",
+            "ind"
+          ]
         },
         {
-          "t": "Set up a moving fund with host countries",
-          "d": "Share the cost of resettling families with Fiji, Australia and New Zealand.",
-          "term": "Relocation fund and triangular burden-sharing",
+          "t": "Agree a relocation pathway with a neighbour",
+          "d": "Families can relocate in stages, with citizenship and land rights kept at home.",
+          "term": "Planned relocation agreement (e.g. Falepili Union)",
+          "dx": 6,
+          "dy": 14,
+          "mara": "If we have to relocate, we go together, and we stay citizens of our islands.",
+          "mood": "determined",
+          "roles": [
+            "pac"
+          ]
+        },
+        {
+          "t": "Help the atoll check the reinsurer’s model",
+          "d": "Send your data team to audit the model with the atoll’s government, island to island.",
+          "term": "SIDS peer audit of habitability models",
+          "dx": 4,
+          "dy": 16,
+          "mara": "A team from Barbados came to check the model with ours. Islands checking for islands.",
+          "mood": "determined",
+          "roles": [
+            "car"
+          ]
+        },
+        {
+          "t": "Let insurance pay for relocation, not only rebuilding",
+          "d": "Add relocation clauses to the regional insurance, so payouts can fund relocation and help host communities.",
+          "term": "Mobility clauses in regional risk-pool policies",
+          "dx": 10,
+          "dy": 10,
+          "mara": "The insurance paid for our relocation, not for a roof we were leaving.",
+          "mood": "happy",
+          "roles": [
+            "car",
+            "ind",
+            "risk"
+          ]
+        },
+        {
+          "t": "Open your habitability model to island audit",
+          "d": "Publish how the model judges habitability and recalibrate it on island data.",
+          "term": "Open methodology: habitability models",
+          "dx": 2,
+          "dy": 18,
+          "mara": "They showed our government the model. Our surveyors found where it was wrong.",
+          "mood": "determined",
+          "roles": [
+            "risk"
+          ]
+        },
+        {
+          "t": "Keep cover going while families relocate",
+          "d": "Don’t walk away: keep insuring the islands through a phased relocation.",
+          "term": "Transitional cover during planned relocation",
+          "dx": 10,
+          "dy": 6,
+          "mara": "The insurance stayed while we moved, island by island. Nobody was left without cover.",
+          "mood": "happy",
+          "roles": [
+            "risk"
+          ]
+        },
+        {
+          "t": "Fill a relocation fund before the tipping point",
+          "d": "Pay in gradually from now, so the fund pays out in phases as homes become unlivable. Money raised later arrives too late, on worse terms.",
+          "term": "Relocation fund capitalised in advance (Loss and Damage Fund, MDBs, Southern funders)",
           "dx": 16,
           "dy": 6,
           "mara": "Families could move together, with homes ready when they arrived.",
-          "mood": "happy"
+          "mood": "happy",
+          "roles": [
+            "sth",
+            "nth",
+            "mdb"
+          ]
+        },
+        {
+          "t": "Lend Southern satellites and surveyors to check the data",
+          "d": "Your space and data agencies help the atoll measure overwash and salt, and the data stays with its government.",
+          "term": "South-South space and data cooperation",
+          "dx": 4,
+          "dy": 16,
+          "mara": "Satellite pictures from India, our own surveyors on the ground. The data is ours.",
+          "mood": "determined",
+          "roles": [
+            "sth"
+          ]
+        },
+        {
+          "t": "Finance the towns that welcome families",
+          "d": "Fund homes, schools and clinics in host towns, planned with the families who relocate.",
+          "term": "Host-community financing",
+          "dx": 14,
+          "dy": 6,
+          "mara": "The town that took us in got a new school too. Nobody saw us as a burden.",
+          "mood": "happy",
+          "roles": [
+            "sth",
+            "mdb"
+          ]
+        },
+        {
+          "t": "Open safe, legal pathways for people who relocate",
+          "d": "Visas that let people relocate with rights, keep their citizenship and vote at home.",
+          "term": "Climate mobility pathways",
+          "dx": 8,
+          "dy": 12,
+          "mara": "My sister moved to Auckland legally, and she still votes at home.",
+          "mood": "happy",
+          "roles": [
+            "nth"
+          ]
+        },
+        {
+          "t": "Let the money follow people",
+          "d": "Link registries and mobile wallets with host countries and remittance firms, so support reaches citizens wherever they settle.",
+          "term": "Portable registries with shared host costs",
+          "dx": 8,
+          "dy": 14,
+          "mara": "My sister in Auckland got the payment on her new phone. That’s how it should work.",
+          "mood": "happy",
+          "roles": [
+            "pac",
+            "car",
+            "ind",
+            "nth",
+            "mdb",
+            "un"
+          ]
+        },
+        {
+          "t": "Convene a dialogue on who decides habitability",
+          "d": "Bring the government, the reinsurer and Southern data agencies to one table. You can’t decide, but you can make sure the island’s data is heard.",
+          "term": "Brokered dialogue on habitability data",
+          "dx": 4,
+          "dy": 16,
+          "mara": "Our government sat at the same table as the reinsurer, with our own numbers.",
+          "mood": "determined",
+          "roles": [
+            "un"
+          ]
+        },
+        {
+          "t": "Broker cost sharing with host countries",
+          "d": "Help host countries, funders and the atoll agree who pays for what when families relocate.",
+          "term": "Triangular cooperation on host costs",
+          "dx": 10,
+          "dy": 10,
+          "mara": "The host country, the funders and our government agreed who pays. We weren’t left waiting.",
+          "mood": "happy",
+          "roles": [
+            "un"
+          ]
         },
         {
           "t": "Wait and see",

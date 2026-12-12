@@ -25,14 +25,30 @@ const clamp100 = v => Math.max(0, Math.min(100, Math.round(v)));
 const roleById = id => C.roles.find(r => r.id === id);
 const last = s => s.hist[s.hist.length - 1];
 
-/** The action cards a role holds in a round: the round's event deck if it has one, else its standing cards. */
-export function deckOf(role, round) { return (role.decks && role.decks[round]) || role.dec; }
+/** The action cards a role holds in a round. Each round deck is a pool: a game shows 2 helpful cards and 1 tempting one
+ *  (dx + dy < 0), drawn and ordered with the game seed, so replays differ but a reload shows the same three. */
+const drawn = new Map();
+const isBad = c => c.dx + c.dy < 0;
+export function deckOf(role, round, seed = 0) {
+  const pool = (role.decks && role.decks[round]) || role.dec;
+  if (pool.length <= 3) return pool;
+  const key = `${role.id}|${round}|${seed}`;
+  if (!drawn.has(key)) {
+    let h = 0; for (const ch of role.id) h = (h * 31 + ch.charCodeAt(0)) | 0;
+    const rng = mulberry32(((seed >>> 0) ^ 0xdec0) + 31337 * (round + 1) + h);
+    const mix = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(rng() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+    let pick = mix(pool.filter(c => !isBad(c))).slice(0, 2).concat(mix(pool.filter(isBad)).slice(0, 1));
+    if (pick.length < 3) pick = pick.concat(mix(pool.filter(c => !pick.includes(c))).slice(0, 3 - pick.length));
+    drawn.set(key, mix(pick));
+  }
+  return drawn.get(key);
+}
 
 export function createGame({ role, seed, wildRound }) {
   const wr = wildRound === 1 || wildRound === 2 ? wildRound : (mulberry32(seed >>> 0)() < 0.5 ? 1 : 2);
   const st = C.outcomes.start;
   return {
-    v: 1, seed, role, round: 0, phase: 'cartoon', phaseEndsAt: 0, pausedLeft: 0,
+    v: 2, seed, role, round: 0, phase: 'cartoon', phaseEndsAt: 0, pausedLeft: 0,
     sel: null, picks: [], aiPicks: [], deals: [], hist: [{ x: st.x, y: st.y, k: 'S' }],
     pool: { ais: false, tri: false }, poolBonus: 0,
     wild: { round: wr, done: false, choice: null },
@@ -56,7 +72,7 @@ export function offersFor(roleId) { return (C.deals && C.deals[roleId]) || []; }
 /** This round's offers: up to 3 drawn at random from the role's list (seeded, so a reload shows the same), one per partner. */
 export const MAX_OFFERS = 3;
 export function roundOffers(state, round = state.round) {
-  const all = offersFor(state.role).slice(), rng = mulberry32(((state.seed || 0) ^ 0x5eed) + 104729 * (round + 1));
+  const all = offersFor(state.role).filter(o => !o.rounds || o.rounds.includes(round)), rng = mulberry32(((state.seed || 0) ^ 0x5eed) + 104729 * (round + 1));
   for (let i = all.length - 1; i > 0; i--) { const j = Math.floor(rng() * (i + 1)); [all[i], all[j]] = [all[j], all[i]]; }
   const out = [];
   all.forEach(o => { if (out.length < MAX_OFFERS && !out.some(x => x.from === o.from)) out.push(o); });
@@ -94,7 +110,7 @@ export function applyAiPicks(state, rng) {
   const pos = last(state);
   C.roles.forEach(r => {
     if (r.id === state.role) return;
-    const deck = deckOf(r, state.round);
+    const deck = deckOf(r, state.round, state.seed);
     let i = aiPick(r, pos, rng, deck);
     if (dealOf(state) === r.id) i = leanIndex(r, deck); // a deal locks the AI into the offer it made
     picks[r.id] = i;
@@ -107,21 +123,34 @@ export function applyAiPicks(state, rng) {
 /** Move the world: 2× player move + round drift + 0.25× each AI move (1× for the AI you made a deal with). */
 export function applyRoundDrift(state) {
   const R = roleById(state.role), rd = C.rounds[state.round], m = C.outcomes.move_multiplier;
-  const d = deckOf(R, state.round)[state.picks[state.round] ?? 0];
+  const d = deckOf(R, state.round, state.seed)[state.picks[state.round] ?? 0];
   let ax = 0, ay = 0;
   const ai = state.aiPicks[state.round] || {};
   const deal = dealOf(state);
   // The deal partner's move this round is its offer to you, counted in full (4 × 0.25).
-  Object.keys(ai).forEach(id => { const x = (id === deal && offerFrom(state, id)) || deckOf(roleById(id), state.round)[ai[id]], wgt = id === deal ? 4 : 1; ax += wgt * x.dx; ay += wgt * x.dy; });
+  Object.keys(ai).forEach(id => { const x = (id === deal && offerFrom(state, id)) || deckOf(roleById(id), state.round, state.seed)[ai[id]], wgt = id === deal ? 4 : 1; ax += wgt * x.dx; ay += wgt * x.dy; });
   const p = last(state);
   const np = { x: clamp(p.x + m * d.dx + rd.ai[0] + 0.25 * ax), y: clamp(p.y + m * d.dy + rd.ai[1] + 0.25 * ay), k: String(state.round + 1) };
   return withPool({ ...state, hist: state.hist.concat([np]) }, poolFrom(state.pool, d.term));
 }
 
-/** Apply the wildcard option (×2 move) and mark the wildcard as done. */
+/** Cards and deals the player took before the wildcard that matter once it comes (prep: { good, mara }), latest first. */
+export function prepBefore(state) {
+  const R = roleById(state.role), out = [];
+  for (let r = Math.min(state.round, state.picks.length) - 1; r >= 0; r--) {
+    const id = dealOf(state, r), o = id != null && offerFrom(state, id, r);
+    if (o && o.prep) out.push({ round: r, t: o.t, ...o.prep });
+    const c = state.picks[r] != null && deckOf(R, r, state.seed)[state.picks[r]];
+    if (c && c.prep) out.push({ round: r, t: c.t, ...c.prep });
+  }
+  return out;
+}
+
+/** Apply the wildcard option (×2 move), plus a small push from earlier preparation (±3 per prep), and mark the wildcard as done. */
 export function applyWildcard(state, optionIdx) {
   const o = C.wildcard.options[optionIdx], m = C.outcomes.move_multiplier, p = last(state);
-  const np = { x: clamp(p.x + m * o.dx), y: clamp(p.y + m * o.dy), k: 'W' };
+  const b = prepBefore(state).reduce((a, x) => a + (x.good ? 3 : -3), 0);
+  const np = { x: clamp(p.x + m * o.dx + b), y: clamp(p.y + m * o.dy + b), k: 'W' };
   return { ...state, hist: state.hist.concat([np]), wild: { ...state.wild, done: true, choice: optionIdx } };
 }
 
@@ -156,7 +185,7 @@ export function meters(state) {
   let covered = Math.round(0.5 * p.x + 0.5 * p.y);
   const lastRound = state.picks.length - 1;
   if (lastRound >= 0 && state.picks[lastRound] != null) {
-    const d = deckOf(roleById(state.role), lastRound)[state.picks[lastRound]];
+    const d = deckOf(roleById(state.role), lastRound, state.seed)[state.picks[lastRound]];
     const f = d.fx.find(f => f.n === 'People protected');
     if (f) covered += f.a.includes('↑') ? 6 : -6;
   }
@@ -190,7 +219,7 @@ export function whoGained(state, round = state.round) {
     const tally = {};
     Object.keys(all).forEach(id => {
       const r = roleById(id); if (GROUP[r.kind] !== g) return;
-      deckOf(r, round)[all[id]].fx.forEach(f => { tally[f.n] = (tally[f.n] || 0) + ARROW(f.a); });
+      deckOf(r, round, state.seed)[all[id]].fx.forEach(f => { tally[f.n] = (tally[f.n] || 0) + ARROW(f.a); });
     });
     const items = Object.keys(tally).map(n => ({ n, v: tally[n] })).filter(i => i.v !== 0);
     out[g] = {
@@ -211,7 +240,7 @@ export function nextRound(state, now) {
   return startPhase({ ...s, round: s.round + 1 }, 'cartoon', now);
 }
 
-/** Is the wildcard due in this round (round 2 or 3, once per game)? It interrupts the deal window. */
+/** Is the wildcard due before this round (round 2 or 3, once per game)? It runs as an interlude between rounds. */
 export function wildDue(state) { return state.round === state.wild.round && !state.wild.done; }
 
 /** Interrupt the current phase with the wildcard; remember where to resume and how much time was left. */

@@ -11,7 +11,7 @@ function whoHtml(C, state) {
     return `<div class="row"><b>${esc(ui.rows[g])}</b>${items || `<span class="muted">${esc(ui.nothing)}</span>`}</div>`;
   };
   const deal = (state.deals || [])[state.round];
-  const ai = C.roles.filter(r => picks[r.id] != null).map(r => `<li>${fill(esc(ui.ai_row), { name: `<b>${esc(r.name)}</b>`, t: esc(((r.id === deal && offerFrom(state, r.id)) || deckOf(r, state.round)[picks[r.id]]).t) })}${r.id === deal ? ` <span class="pill g">${esc(ui.deal)}</span>` : ''}</li>`).join('');
+  const ai = C.roles.filter(r => picks[r.id] != null).map(r => `<li>${fill(esc(ui.ai_row), { name: `<b>${esc(r.name)}</b>`, t: esc(((r.id === deal && offerFrom(state, r.id)) || deckOf(r, state.round, state.seed)[picks[r.id]]).t) })}${r.id === deal ? ` <span class="pill g">${esc(ui.deal)}</span>` : ''}</li>`).join('');
   return `<div class="gained" aria-label="${esc(ui.title)}"><span class="kicker">${esc(ui.title)}</span>` +
     ['islands', 'funders', 'market'].map(row).join('') +
     `<details data-k="who-ai"><summary>${esc(ui.ai_title)}</summary><ul>${ai}</ul></details></div>`;
@@ -22,7 +22,7 @@ function dealStrip(C, state) {
   const ui = C.ui.tray, taken = dealOf(state);
   if (taken != null) {
     const r = C.roles.find(x => x.id === taken);
-    return `<div class="deals done"><span class="pill g">${esc(fill(ui.deal_taken, { name: r.name }))}</span><span class="muted">${esc(C.ui.ai.deal_hint)}</span></div>`;
+    return `<div class="deals done"><span class="pill g">${esc(fill(ui.deal_taken, { name: r.name }))}</span></div>`;
   }
   const offers = dealOffers(C, state);
   return `<div class="deals"><span class="lbl">${esc(ui.deal_lbl)}</span>` +
@@ -39,7 +39,7 @@ export function renderTray(el, C, state) {
   else btn = `<button type="button" class="btn" data-act="lock" data-k="main"${ph === 'decide' && state.sel != null ? '' : ' disabled'}>${esc(ui.lock)}</button>`;
   const open = el.querySelector('details[open]') != null;
   const body = locked && state.who ? whoHtml(C, state) :
-    `<div class="cards" role="group" aria-label="${esc(fill(ui.title, { n: state.round + 1, years: rd.years, name: R.name }))}">` + deckOf(R, state.round).map((d, i) => {
+    `<div class="cards" role="group" aria-label="${esc(fill(ui.title, { n: state.round + 1, years: rd.years, name: R.name }))}">` + deckOf(R, state.round, state.seed).map((d, i) => {
       const on = state.sel === i;
       return `<button type="button" class="card${locked && !on ? ' dim' : ''}" data-act="card" data-i="${i}" data-k="card-${i}" aria-pressed="${on}"${canPick ? '' : ' disabled'}>` +
         `<span class="t">${esc(d.t)}</span><span class="d">${esc(d.d)}</span>` +

@@ -52,7 +52,7 @@
 @media (min-width:900px){
   html:has(main.insights){scroll-snap-type:y proximity}
   .insights .slide{min-height:calc(100vh - 46px);scroll-snap-align:start}
-  .insights .gloss-wrap{scroll-snap-align:start}
+  .insights .endmatter.slide{display:flex;flex-direction:column;justify-content:flex-start;gap:14px;padding-top:24px}
   html:has(main.insights) .tokens{scroll-snap-align:end}
   .insights .hero.slide{min-height:calc(100vh - 114px);display:flex;flex-direction:column;justify-content:center;scroll-snap-align:none}
 }
@@ -351,3 +351,4 @@
 .abbr b{font-weight:700;color:var(--muted)}
 .scard .abbr{margin-top:3px!important}
 #ask .wfoot{margin-top:16px}
+.gloss-wrap details > .abbr{padding:0 16px 12px}
