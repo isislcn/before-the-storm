@@ -218,7 +218,8 @@
 .wild .opts .d{font-size:12.5px;line-height:1.4;color:#ffd2c2}
 .wild .opts .r{font-size:11px;color:#ffb7a3}
 
-/* wildcard minimised to a thin bar under the clip bar */
+/* wildcard minimised: below 900 px a thin bar (the phone turns it into a bottom sheet in phone.css) */
+@media (max-width:899px){
 #wildcard.mini .wild-veil,#wildcard.mini .wild-frame{display:none}
 #wildcard.mini .wild-stripe{height:4px}
 #wildcard.mini .wild{left:var(--cl);right:var(--cl);top:156px;width:auto;max-width:none;max-height:none;border-radius:11px;border-width:1px;animation:none;box-shadow:0 0 0 2px rgba(239,68,68,.25),0 10px 24px rgba(0,0,0,.45)}
@@ -232,7 +233,30 @@
 #wildcard.mini .opts{flex:1;margin-top:0;gap:6px}
 #wildcard.mini .opts button{padding:6px 8px;border-radius:8px;justify-content:center;min-height:36px}
 #wildcard.mini .opts .t{font-size:12px;line-height:1.2}
-@media (max-width:1150px){#wildcard.mini h2{display:none}}
+}
+/* laptop: it folds to a panel on the left of the map (titles only, still votable); the arrow opens the full options again */
+.wild .wfold{display:none}
+@media (min-width:900px){
+  .wild{position:fixed}
+  .wild .wfold{display:flex;position:absolute;right:10px;top:38px;width:36px;height:36px;align-items:center;justify-content:center;border-radius:10px;border:1px solid rgba(251,191,36,.6);background:rgba(80,18,12,.95);color:var(--warn);font:700 20px/1 var(--body);cursor:pointer;z-index:2}
+  .wild .wfold:hover{background:rgba(110,26,16,.95)}
+  #wildcard.mini .wild-veil,#wildcard.mini .wild-frame{display:none}
+  #wildcard.mini .wild-stripe{height:4px}
+  #wildcard.mini .wild{left:var(--cl);top:190px;width:300px;max-height:calc(100vh - 210px);border-radius:14px;border-width:1px;animation:bts-in-m .3s ease-out;box-shadow:0 0 0 2px rgba(239,68,68,.25),0 10px 24px rgba(0,0,0,.45)}
+  #wildcard.mini .band{height:6px}
+  #wildcard.mini .band span,#wildcard.mini .vote,#wildcard.mini .ring small,#wildcard.mini .bd,#wildcard.mini .wterm,#wildcard.mini .opts .d,#wildcard.mini .opts .r{display:none}
+  #wildcard.mini .wfold{top:12px;right:10px}
+  #wildcard.mini .in{flex-direction:column;align-items:stretch;padding:12px 12px 14px;gap:10px}
+  #wildcard.mini .clock{flex-direction:row;align-self:flex-start}
+  #wildcard.mini .ring,#wildcard.mini .ring svg{width:52px;height:52px}
+  #wildcard.mini .ring .v{font-size:15px}
+  #wildcard.mini .main{gap:8px}
+  #wildcard.mini h2{font-size:16px;line-height:1.25;padding-right:34px}
+  #wildcard.mini .opts{display:flex;flex-direction:column;gap:6px;margin-top:0}
+  #wildcard.mini .opts button{padding:9px 11px;border-radius:9px}
+  #wildcard.mini .opts .t{font-size:13px;line-height:1.25}
+  body.final5w .count{z-index:24;color:rgba(239,68,68,.55)}
+}
 
 /* 2040 debrief */
 .end{position:absolute;left:var(--cl);right:var(--cl);top:102px;max-height:calc(100vh - 118px);overflow-y:auto;padding:16px 20px;display:flex;flex-direction:column;gap:8px;border-top-width:4px;animation:bts-in .5s ease-out;z-index:4}
@@ -595,7 +619,6 @@ body.rfold .tray .hd .h{font-size:16px}
 .wildfx .wp small{color:#ffb7a3}
 .wildfx .hint{font-size:11px;color:#ffb7a3}
 .wildfx .wnext{align-self:flex-end;margin-top:4px;min-height:40px}
-body.rfold #wildcard.mini .wild{right:156px}
 @media (max-width:899px){.wildfx{position:relative;left:auto;top:auto;width:auto}}
 
 /* Debrief: the wildcard summary under your moves, and the finding across the bottom */
@@ -748,3 +771,56 @@ body.rfold .card .rt{font-size:11px}
 .end .mv .later b{width:auto;color:#f6c177;font-style:normal;font-weight:700;font-size:11px;margin-right:2px}
 .end .mv .later .pill{font-style:normal;font-size:10.5px;padding:0 6px;margin-left:4px;border-radius:9px;white-space:nowrap}
 .end .mv .later .pill.b{background:rgba(248,113,113,.16);color:#fca5a5}
+
+/* Decide (laptop): a call to pick a card, and the card edges shimmer until one is picked, every round */
+.tray .ask{display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 8px;margin-top:3px}
+.tray .ask b{font-family:var(--head);font-size:15px;color:var(--warn)}
+.tray .ask .note{font-size:12.5px}
+.tray .ask .aar{color:var(--warn);font-weight:700;animation:askbob 1.2s ease-in-out 7}
+.tray .ask.picked b{color:var(--accent)}.tray .ask.picked .aar{color:var(--accent);animation-name:asknudge}
+@keyframes askbob{0%,100%{transform:translateY(-2px)}50%{transform:translateY(3px)}}
+@keyframes asknudge{0%,100%{transform:translateX(-2px)}50%{transform:translateX(4px)}}
+.tray.asking .card{position:relative;border-color:rgba(251,191,36,.35)}
+.tray.asking .card::after{content:"";position:absolute;inset:-1px;border-radius:inherit;padding:2px;pointer-events:none;
+  background:linear-gradient(105deg,transparent 35%,rgba(251,191,36,.9) 45%,#fff8dc 50%,rgba(94,234,212,.9) 56%,transparent 66%) 0 0/300% 100%;
+  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;
+  animation:edgeshine 4s linear 2} /* a slow sweep for about 8 s, then the cards rest */
+.tray.asking .card:nth-child(2)::after{animation-delay:.4s}.tray.asking .card:nth-child(3)::after{animation-delay:.8s}
+@keyframes edgeshine{from{background-position:100% 0}to{background-position:-200% 0}}
+.tray.lockready [data-act=lock]{position:relative}
+.tray.lockready [data-act=lock]::after{content:"";position:absolute;inset:-3px;border-radius:12px;padding:2px;pointer-events:none;
+  background:linear-gradient(105deg,transparent 35%,rgba(94,234,212,.95) 45%,#fff 50%,rgba(251,191,36,.95) 56%,transparent 66%) 0 0/300% 100%;
+  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;
+  animation:edgeshine 1.8s linear infinite}
+@media (prefers-reduced-motion:reduce){.tray.asking .card::after,.tray.lockready [data-act=lock]::after{animation:none;background:rgba(251,191,36,.75)}.tray .ask .aar{animation:none}}
+.tray .dealsdone{border-color:rgba(94,234,212,.55);color:var(--accent);white-space:nowrap}
+.tray .autolock{padding:8px 12px;border-radius:9px;background:rgba(251,191,36,.12);border:1px solid rgba(251,191,36,.45);color:#fde68a;font-size:13px}
+/* deal window (laptop): the prompt, the deal you took, then the cards shimmer slowly and Done with deals turns gold */
+.tray .dealask .aar{animation:none;display:inline-flex;align-self:center}
+.tray .deals.done{gap:10px}
+.tray .dealt{display:inline-flex;align-items:center;gap:7px;padding:5px 12px;border-radius:99px;font:700 13.5px var(--body);color:#eafff8;background:rgba(74,222,128,.16);border:1px solid rgba(74,222,128,.6);box-shadow:inset 4px 0 0 var(--c)}
+.tray .dealsdone.go{white-space:nowrap;color:#2a1a02;border-color:transparent}
+.tray.dealt .card{position:relative}
+.tray.dealt .card::after{content:"";position:absolute;inset:-1px;border-radius:inherit;padding:2px;pointer-events:none;
+  background:linear-gradient(105deg,transparent 35%,rgba(251,191,36,.75) 45%,#fff8dc 50%,rgba(94,234,212,.75) 56%,transparent 66%) 0 0/300% 100%;
+  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;
+  animation:edgeshine 6.5s linear infinite}
+.tray.dealt .card:nth-child(2)::after{animation-delay:.5s}.tray.dealt .card:nth-child(3)::after{animation-delay:1s}
+.tray.r1.lockready [data-act=lock]::after{animation-duration:3.2s} /* round 1: a slower, calmer shimmer */
+@media (prefers-reduced-motion:reduce){.tray.dealt .card::after{animation:none;background:rgba(251,191,36,.6)}}
+/* role picker (laptop): Play sits top right of each card; the players line is gone */
+@media (min-width:641px){
+  .picker .players{display:none}
+  .rolecard{position:relative;min-height:0;padding-bottom:12px}
+  .rolecard .w{padding-right:70px}
+  .rolecard .go{position:absolute;top:14px;right:14px;margin:0;padding:4px 10px;border-radius:99px;border:1px solid currentColor;font-size:12.5px;line-height:1.2}
+  .rolecard:hover .go,.rolecard:focus-visible .go{background:var(--cg)}
+}
+/* news bar (laptop): a › arrow (no "Event card" label) opens the event card; it glows as the closing card lands in it */
+.clip .ntab{font-size:22px;line-height:1;padding:0 4px 0 12px}
+.clip .nbox.caught{animation:caught .9s ease-out}
+@keyframes caught{0%{box-shadow:0 0 0 0 rgba(245,193,140,.9)}100%{box-shadow:0 0 0 12px rgba(245,193,140,0)}}
+/* laptop: only the decision cards shimmer (not Lock in); Wait and see sits beside Lock in */
+body:not(.phone) .tray.lockready [data-act=lock]::after{content:none}
+.tray .waitsee{height:44px;color:var(--muted2);border-color:rgba(255,255,255,.2)}
+.tray .waitsee:hover{color:#fff}

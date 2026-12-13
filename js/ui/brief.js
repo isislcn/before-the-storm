@@ -1,6 +1,7 @@
 // Mara's story: a popup over the cover. Three short beats, her face changes with each; How to play underneath.
 import { esc, fill, patch } from './dom.js';
 import { face } from './mara.js';
+import { isPhone } from './phone.js';
 
 export function renderBrief(el, C, visible, beat) {
   el.hidden = !visible;
@@ -20,7 +21,7 @@ export function renderBrief(el, C, visible, beat) {
       <span class="hs-links"><button type="button" class="btn2 hs-gloss" data-act="gloss">${esc(C.ui.gloss.open)}</button>
       <a class="btn2 alink" href="how-to-play.html">${esc(u.more)}</a>
       ${last ? '' : `<button type="button" class="btn2 skipto" data-act="to-picker">${esc(u.skip)}</button>`}</span></div>
-      <ol>${u.howto.map((s, i) => `<li><span class="no">${i + 1}</span><b>${esc(s.h)}</b><span>${esc(s.t)}</span></li>`).join('')}</ol></section></div>`);
+      <ol>${(isPhone() && u.howto_phone || u.howto).map((s, i) => `<li><span class="no">${i + 1}</span><b>${esc(s.h)}</b><span>${esc(s.t)}</span></li>`).join('')}</ol>${isPhone() ? `<p class="rhint">${esc(u.rules_hint)}</p>` : ''}</section></div>`);
   el._open = true;
   if (changed) { const f = el.querySelector('.bface'); f.style.animation = 'none'; void f.offsetWidth; f.style.animation = ''; }
 }

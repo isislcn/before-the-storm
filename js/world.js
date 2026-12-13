@@ -81,6 +81,8 @@ export function createWorld(canvas, { onStatus, overview, onSpots, onHomes }) {
       if (!raf && id && current !== id) { load(id, { hold: true }); t = t1; }
       cancelAnimationFrame(raf); raf = 0; loopSec = 0; onDone = null; stopIdle(); onMap = false; t1 = t; draw();
     },
+    /** Lift the whole map picture by px CSS pixels (overlays that use spots() follow). */
+    setShift(px) { if (w.setShift) { w.setShift(px); if (!raf) w.renderAt(t, anim()); } },
     /** The player's role: its land glows on the map. */
     hideBeams(ids) { if (w.hideBeams) { w.hideBeams(ids); if (!raf) w.renderAt(t, anim()); } },
     setRole(id) { if (w.setRole) { w.setRole(id); if (!raf) w.renderAt(t, anim()); } }

@@ -38,6 +38,8 @@ export function renderRolePanel(el, C, state) {
 
 /** Folded: stretch the card to the bottom of the news bar so the two line up. */
 export function sizeRolePanel(el, clip) {
-  if (!el.classList.contains('folded') || !clip || clip.hidden) { el.style.height = ''; return; }
-  el.style.height = Math.max(70, Math.round(clip.getBoundingClientRect().bottom - el.getBoundingClientRect().top)) + 'px';
+  el.style.height = '';
+  if (!el.classList.contains('folded') || !clip || clip.hidden) { el.style.minHeight = ''; return; }
+  // At least down to the news bar; taller when a long role name wraps, so both bars always fit.
+  el.style.minHeight = Math.max(70, Math.round(clip.getBoundingClientRect().bottom - el.getBoundingClientRect().top)) + 'px';
 }

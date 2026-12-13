@@ -4,7 +4,7 @@
 // layout; this module only draws the phone's own pieces.
 import { esc, fill, patch, pills, dealIcon } from './dom.js';
 import { face } from './mara.js';
-import { PHASES, deckOf, dealOf, offerFrom, meters, islandGap, isLastRound } from '../state.js';
+import { PHASES, deckOf, myDeck, myCard, dealOf, offerFrom, meters, islandGap, isLastRound } from '../state.js';
 import { playerItems, dealOffers } from './aiList.js';
 
 const MQ = matchMedia('(max-width:640px)');
@@ -66,13 +66,19 @@ function hint(el) {
 function place() {
   const clip = $('clip'), tk = $('phTaken');
   if (clip && !clip.hidden) document.body.style.setProperty('--nb', Math.round(clip.getBoundingClientRect().bottom) + 'px');
+  // The event card sits in the middle of the space between the news bar and the status panel.
+  const ev = $('event'), nb = clip && !clip.hidden ? clip.getBoundingClientRect().bottom : 150;
+  const stEl = $('phStat');
+  if (ev && !ev.hidden && stEl && !stEl.hidden && ev.scrollHeight > innerHeight - (innerHeight - stEl.getBoundingClientRect().top) - nb - 18) stEl.hidden = true; // short phone: the event card needs the room
+  if (ev && !ev.hidden) { const sbPx = $('phStat') && !$('phStat').hidden ? innerHeight - $('phStat').getBoundingClientRect().top : 0, room = innerHeight - sbPx - nb - 18; document.body.style.setProperty('--evt', Math.round(nb + 8 + Math.max(0, (room - ev.offsetHeight) / 2)) + 'px'); }
+  const st = $('phStat'); document.body.style.setProperty('--sb', st && !st.hidden ? Math.round(innerHeight - st.getBoundingClientRect().top) + 'px' : '0px');
   if (tk && !tk.hidden) document.body.style.setProperty('--nb2', Math.round(tk.getBoundingClientRect().bottom) + 'px');
   else document.body.style.removeProperty('--nb2');
 }
 
 export function renderPhone(S) {
   const on = isPhone() && !!S, ph = S && S.phase, ui = C.ui.phone;
-  ['phTop', 'phDeal', 'phImpact', 'phTaken'].forEach(id => { $(id).hidden = !on; });
+  ['phTop', 'phDeal', 'phImpact', 'phTaken', 'phStat'].forEach(id => { $(id).hidden = !on; });
   if (!on) { delete document.body.dataset.ph; document.body.classList.remove('nomap'); if (S == null) { ix = 0; ixRound = -1; from = null; } return; }
   if (S.round !== ixRound) { ixRound = S.round; ix = 0; }
   const R = C.roles.find(r => r.id === S.role), items = playerItems(C, S);
@@ -82,15 +88,24 @@ export function renderPhone(S) {
   document.body.classList.toggle('nomap', ph === 'deal' || ph === 'decide' || ph === 'disaster' || (ph === 'cartoon' && (evOpen || maraSheet)));
 
   // Line 1: Round 1 of 3 · Deal ●●○○ · 0:24, and the pause button.
-  const cur = PHASES.indexOf(ph), pdots = PHASES.map((p, i) => `<i class="${i <= cur ? 'on' : ''}"></i>`).join('');
-  const step = ph === 'debrief' ? '' : `<span class="sep">·</span><b>${esc(ui.phases[ph] || '')}</b>${cur >= 0 ? `<span class="pp" aria-hidden="true">${pdots}</span>` : ''}`;
+  // The event card belongs to the news: while it is open the status line still says News (the deal clock waits).
+  const stepPh = evOpen ? 'cartoon' : ph;
+  const cur = PHASES.indexOf(stepPh), pdots = PHASES.map((p, i) => `<i class="${i <= cur ? 'on' : ''}"></i>`).join('');
+  const step = ph === 'debrief' ? '' : `<span class="sep">·</span><b>${esc(ui.phases[stepPh] || '')}</b>${cur >= 0 ? `<span class="pp" aria-hidden="true">${pdots}</span>` : ''}`;
   const l1 = `<div class="l1"><span class="st">${esc(fill(ui.round, { n: Math.min(S.round + 1, C.rounds.length), total: C.rounds.length }))}${step}` +
-    (ph === 'debrief' ? '' : `<span class="sep">·</span><span class="ck" id="phClock">${esc(clock)}</span>`) + `</span>` +
+    (ph === 'debrief' || evOpen ? '' : `<span class="sep">·</span><span class="ck" id="phClock">${esc(clock)}</span>`) + `</span>` +
     (ph === 'debrief' ? '' : `<button type="button" class="pz" data-act="pause" aria-label="${esc(C.ui.pause.btn)}"><svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><rect x="3" y="2" width="3" height="10" rx="1" fill="currentColor"/><rect x="8" y="2" width="3" height="10" rx="1" fill="currentColor"/></svg></button>`) + `</div>`;
   // Line 2: your role, then the other players' readiness dots (a flashing dot has a deal for you).
   const dots = items.map(({ r, st, offering, ready }) =>
     `<span class="pdot${ready ? ' on' : ''}${offering ? ' offer' : ''}" style="--c:${r.color}" role="img" aria-label="${esc(`${r.name}: ${offering ? C.ui.ai.offering : st}`)}"></span>`).join('');
-  const l2 = `<div class="l2"><span class="mine" style="--c:${R.color}"><i></i>${esc(R.short || R.name)}</span><span class="pdots" aria-label="${esc(ui.players)}">${dots}</span></div>`;
+  // The news and the event card: a status panel at the bottom (where 2040 is heading + the four world bars).
+  // The rest of the round: a tiny copy of the square at the end of the player row.
+  const showStat = (ph === 'cartoon' || evOpen) && !maraSheet;
+  const now = S.hist[S.hist.length - 1];
+  const tiny = showStat ? '' : `<span class="phq" role="img" aria-label="${esc(C.ui.map.title)}">${quads()}<b style="left:${now.x}%;bottom:${now.y}%"></b></span>`;
+  const l2 = `<div class="l2"><span class="mine" style="--c:${R.color}"><i></i>${esc(R.short || R.name)}</span><span class="pdots" aria-label="${esc(ui.players)}">${dots}</span>${tiny}</div>`;
+  $('phStat').hidden = !showStat;
+  if (showStat) status(S, now); else $('phStat')._html = null;
   patch($('phTop'), l1 + (ph === 'debrief' ? '' : l2));
   $('phTop').hidden = ph === 'debrief';
 
@@ -111,7 +126,7 @@ export function renderPhone(S) {
   if (showTaken) { const tr = C.roles.find(r => r.id === taken), o = offerFrom(S, taken); patch($('phTaken'), `<span class="ic" style="color:${tr.color}">${dealIcon(16)}</span><span><b>${esc(fill(ui.deal_taken, { name: tr.short || tr.name }))}</b>${o ? ` · ${esc(o.t)}` : ''}</span>`); }
 
   // Decide: a line that asks for the move on top, then the cards, Mara's reaction to the card in view, the dots, Lock in.
-  const deck = deckOf(R, S.round, S.seed), row = document.querySelector('#tray .cards'), tray = $('tray');
+  const deck = myDeck(S), row = document.querySelector('#tray .cards'), tray = $('tray');
   if (tray && !tray.querySelector('.phask')) tray.insertAdjacentHTML('afterbegin', `<div class="phask"><h2 class="h">${esc(ui.ask)}</h2><p>${esc(ui.ask_sub)}</p></div>`);
   if (row && row._ix !== ix) { row._ix = ix; const k = row.children[ix]; if (k) row.scrollLeft = k.offsetLeft - (row.clientWidth - k.offsetWidth) / 2; }
   if (row) {
@@ -131,7 +146,16 @@ export function renderPhone(S) {
   const showI = ph === 'disaster' && S.who;
   $('phImpact').hidden = !showI;
   if (showI) impact(S, R); else { $('phImpact')._html = null; shownImpact = ''; }
-  document.querySelectorAll('.evcard, .mara, .phimp, .phdeal, .end .pg').forEach(hint);
+  document.querySelectorAll('.evcard, .mara, .phdeal, .end .pg').forEach(hint); // Impact: Next stays pinned at the bottom instead
+}
+
+const quads = () => ['tl', 'tr', 'bl', 'br'].map(q => `<i style="--qc:${QCOL[q]}"></i>`).join('');
+function status(S, now) {
+  const m = meters(S), v = [m.money, m.control, m.covered, islandGap(S).gap], q = C.outcomes.outcomes[(now.y >= 50 ? 't' : 'b') + (now.x >= 50 ? 'r' : 'l')];
+  const el = $('phStat'); el.setAttribute('aria-label', C.ui.map.title);
+  patch(el, `<div class="sq" aria-hidden="true">${quads()}<b style="left:${now.x}%;bottom:${now.y}%"></b></div>` +
+    `<div class="sv"><p class="sh">${esc(C.ui.map.title)} <span style="color:${q.color}">${esc(q.name)}</span></p>` +
+    `<ul>${C.ui.map.mini.map(([h], i) => `<li><span>${esc(h)}</span><span class="bar"><i style="width:${v[i]}%;background:${COLS[i]}"></i></span><b>${v[i]}</b></li>`).join('')}</ul></div>`);
 }
 
 function impact(S, R) {
@@ -141,7 +165,7 @@ function impact(S, R) {
   const v0 = [f.m.money, f.m.control, f.m.covered, f.gap], v1 = [m.money, m.control, m.covered, gap];
   const bars = C.ui.map.mini.map(([h], i) => bar(h, i, v0[i], v1[i], COLS[i], i === 3)).join('');
   const goal = `<div class="igoal" style="--c:${R.color}"><span class="gk">${esc(ui.goal)}</span><p>${esc(R.goal)}</p><ul class="ibars">${R.m.map((h, i) => bar(h, i, f.m.mine[i], m.mine[i], i ? '#fbbf24' : R.color)).join('')}</ul></div>`;
-  const mine = S.picks[S.round] != null ? deckOf(R, S.round, S.seed)[S.picks[S.round]] : null;
+  const mine = myCard(S);
   const hid = mine && mine.hidden && mine.hidden.length ? `<p class="hidcost"><b>⚠ ${esc(ui.hidden)}:</b> ${mine.hidden.map(x => `<span class="pill b">${esc(x.a)} ${esc(x.n)}</span>`).join(' ')}</p>` : '';
   const O = C.outcomes.outcomes, sq = ['tl', 'tr', 'bl', 'br'].map(q => `<i class="q" style="--qc:${QCOL[q]}"><span>${esc(O[q].name)}</span></i>`).join('');
   // The arrow from where the world stood to where it is now (drawn once the dot has moved). The square is 100×100, y up.

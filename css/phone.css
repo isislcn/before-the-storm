@@ -35,7 +35,34 @@
   .phone:not(.in-game) .top .rounds,.phone:not(.in-game) .top .timer{display:none}
   .cover .fine{font-size:11.5px;padding:0 10px}
   .cover .inner{padding:72px 16px 24px;max-width:100%}
+  /* role cards, phone: Play sits beside the icon, the name on the next row; no empty space at the bottom */
+  .rolecard{position:relative;min-height:0;padding:10px 12px 12px;gap:4px}
+  .rolecard .w{flex-direction:column;align-items:flex-start;gap:6px}
+  .rolecard .go{position:absolute;top:14px;right:12px;margin:0;padding:5px 10px;border-radius:99px;border:1px solid currentColor;font-size:12.5px;line-height:1.2}
+  .rolecard .who{font-size:11.5px}.rolecard .goal{font-size:12.5px;line-height:1.35}
   .picker .chips,.brief .hs-gloss{display:none} /* phone: no phase-time chips on the role page, no Glossary button by How to play */
+
+  /* Mara's story, phone: a smaller story box (face beside the kicker) and How to play as a 2x2 grid, all on one screen */
+  .brief{padding:8px}.bbox{padding:40px 12px 12px;gap:12px;max-height:calc(100dvh - 16px)}
+  .brief .bx{top:8px;right:8px;width:30px;height:30px}
+  .brief .story{grid-template-columns:52px minmax(0,1fr);grid-template-areas:"f k" "s s" "n n";gap:10px 12px;justify-items:stretch;text-align:left;padding:14px 16px 12px}
+  .brief .btext{display:contents}
+  .brief .bface{grid-area:f}.brief .bface svg{width:52px;height:52px;box-shadow:0 0 0 3px rgba(251,191,36,.22)}
+  .brief .btext .kicker{grid-area:k;align-self:center;margin:0}
+  .brief .say{grid-area:s;font-size:17px;line-height:1.4;min-height:11.2em} /* tallest beat, so the grid below stays put */
+  @media (max-height:700px){.brief .say{font-size:15.5px;min-height:12.6em}.bbox{padding-top:34px}}
+  .brief .bnav{grid-area:n;flex-wrap:nowrap;justify-content:flex-start;margin-top:0}
+  .brief .bnav .dots{width:auto;margin:0 auto 0 0}
+  .brief .bnav .btn2.lg.arr,.brief .bnav .btn.arr{width:48px;min-width:48px;height:44px;font-size:19px}
+  .brief .bnav .btn{min-width:0;min-height:44px}
+  .brief .hs-hd{margin-bottom:8px}.brief .hs-hd h2{font-size:15px}
+  .brief .hs-links .btn2{font-size:12px;padding:6px 9px}
+  .brief .howstrip ol{grid-template-columns:1fr 1fr;gap:8px}
+  .brief .howstrip li{grid-template-columns:22px minmax(0,1fr);gap:6px 8px;padding:10px;align-content:start}
+  .brief .howstrip .no{grid-row:auto;width:22px;height:22px;border-radius:6px;font-size:12px}
+  .brief .howstrip b{font-size:13.5px;line-height:1.2;align-self:center}
+  .brief .howstrip li span:last-child{grid-column:1/-1;font-size:12.5px;line-height:1.35}
+  .brief .rhint{margin:8px 0 0;text-align:center;font-size:12.5px;color:var(--muted2)}
 
   /* ---------- in a game: hide the laptop chrome ---------- */
   .phone.in-game .top,.phone.in-game #phase,.phone #left,.phone #right,.phone #minimap,.phone #minimeters,.phone #rtab,
@@ -119,7 +146,8 @@
   .phone #tray .phask .h{margin:0;font-size:20px;color:var(--warn)}
   .phone #tray .phask p{margin:3px 0 0;font-size:12.5px;line-height:1.4;color:var(--muted2)}
   .phone[data-ph=decide] #tray .tbody{flex:1;min-height:0;display:flex;flex-direction:column;justify-content:center;gap:10px;overflow-y:auto}
-  .phone[data-ph=decide] #tray .hd .note{display:none}
+  .phone[data-ph=decide] #tray .hd .note,.phone #tray .ask{display:none} /* phone has its own "Make your move" line */
+  .phone #tray.asking .card::after,.phone #tray.dealt .card::after,.phone #tray.lockready:not(.r1) [data-act=lock]::after{content:none} /* phone: Lock in shimmers in round 1 only */
   .phone #tray .card .t{font-size:17px}
   .phone #tray .card .d{font-size:14px}
   .phone #tray .phm{display:flex;align-items:flex-start;gap:10px;margin:0 16px;padding:10px 14px 10px 8px;border-radius:14px;background:rgba(10,28,48,.85);border:1px solid rgba(110,231,220,.25);position:relative}
@@ -146,7 +174,7 @@
   .phone #mara .face span{display:none}
   .phone #mara .act button{width:100%;min-height:48px}
 
-  .phone #event{position:fixed!important;left:10px!important;right:10px!important;top:calc(var(--nb, 150px) + 8px)!important;bottom:auto!important;width:auto!important;max-height:calc(100dvh - var(--nb, 150px) - 18px)!important;overflow:auto;
+  .phone #event{position:fixed!important;left:10px!important;right:10px!important;top:var(--evt, calc(var(--nb, 150px) + 8px))!important;bottom:auto!important;width:auto!important;max-height:calc(100dvh - var(--nb, 150px) - var(--sb, 0px) - 18px)!important;overflow:auto;
     transform:none!important;margin:0!important;z-index:40;display:block;border-radius:16px;padding:18px 16px 0;background:#f5c18c;animation:phdrop .25s ease-out}
   @keyframes phdrop{from{opacity:0;transform:translateY(-10px)}to{opacity:1;transform:none}}
   .phone #event .evmara{background:rgba(42,23,8,.08);border-color:rgba(42,23,8,.2)}
@@ -161,7 +189,7 @@
     background:rgba(8,22,40,.88);border:1px solid rgba(251,191,36,.45);animation:phdrop .25s ease-out}
   .phdeal .h{display:flex;align-items:center;gap:8px;font-size:17px;margin:0;color:var(--warn)}
   .phdeal .ds{margin:4px 0 10px;font-size:12px;color:var(--muted2)}
-  .phdeal .nodeal{width:100%;min-height:48px;margin-top:4px;justify-content:center}
+  .phdeal .nodeal{width:100%;min-height:48px;margin-top:4px;justify-content:center;border-color:rgba(94,234,212,.55);color:var(--accent);font-weight:700} /* same as the laptop's Done with deals */
   .phdeal .drow{display:flex;align-items:center;gap:10px;padding:10px 10px 10px 12px;margin-bottom:8px;border-radius:12px;border-left:4px solid var(--c);background:rgba(255,255,255,.05)}
   .phdeal .dt{flex:1;min-width:0;display:flex;flex-direction:column;gap:3px}
   .phdeal .who{font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--c)}
@@ -174,8 +202,8 @@
   .phimp .kicker{margin:0;color:var(--warn)}
   .phimp .isub{margin:-6px 0 0;font-size:13px;color:var(--muted2)}
   .phimp .isq{position:relative;align-self:center;width:min(58vw,220px);aspect-ratio:1;display:grid;grid-template-columns:1fr 1fr;gap:2px;border-radius:12px;overflow:hidden;background:#04101e;flex:none}
-  .phimp .isq .q{position:relative;display:flex;align-items:flex-start;padding:6px;font-style:normal;font-size:10.5px;font-weight:800;line-height:1.15;color:#06121f}
-  .phimp .isq .q::before{content:"";position:absolute;inset:0;background:var(--qc);opacity:.9}
+  .phimp .isq .q{position:relative;display:flex;align-items:flex-start;padding:6px;font-style:normal;font-size:10.5px;font-weight:800;line-height:1.15;color:#fff;text-shadow:0 1px 3px rgba(0,0,0,.7)}
+  .phimp .isq .q::before{content:"";position:absolute;inset:0;background:var(--qc);opacity:.5}
   .phimp .isq .q span{position:relative}
   .phimp .iarrow{position:absolute;inset:0;width:100%;height:100%;z-index:1;overflow:visible}
   .phimp .iarrow line{stroke:#fff;stroke-width:2.2;stroke-linecap:round;stroke-dasharray:1;stroke-dashoffset:1;filter:drop-shadow(0 0 2px rgba(0,0,0,.8))}
@@ -251,4 +279,31 @@
   #phTaken{position:fixed!important;left:10px!important;right:10px!important;top:calc(var(--nb, 150px) + 6px)!important;width:auto!important;margin:0!important}
   #phDeal{position:fixed!important;left:10px!important;right:10px!important;top:calc(var(--nb, 150px) + 8px)!important;bottom:auto!important;width:auto!important;max-height:calc(100dvh - var(--nb, 150px) - 18px)!important;margin:0!important}
   #phImpact{position:fixed!important;inset:0!important;width:auto!important;max-height:none!important;margin:0!important}
+}
+
+@media (max-width:640px){
+  /* news + event card: a translucent status panel at the bottom; the event card sits centred between it and the news bar */
+  .phstat{position:fixed;left:10px;right:10px;bottom:calc(10px + env(safe-area-inset-bottom));z-index:31;display:flex;gap:12px;align-items:center;padding:10px 12px;border-radius:14px;
+    background:rgba(4,14,28,.74);border:1px solid rgba(255,255,255,.1);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+  .phstat .sq,.phtop .phq{position:relative;flex:none;display:grid;grid-template-columns:1fr 1fr;gap:1px;overflow:hidden;background:#04101e}
+  .phstat .sq{width:clamp(64px,11dvh,92px);aspect-ratio:1;border-radius:8px}
+  .phstat .sq i,.phtop .phq i{background:var(--qc);opacity:.5}
+  .phstat .sq b,.phtop .phq b{position:absolute;width:12px;height:12px;margin:0 0 -6px -6px;border-radius:50%;background:#fff;border:2px solid #06121f;box-sizing:border-box;box-shadow:0 0 0 2px rgba(255,255,255,.5)}
+  .phstat .sv{flex:1;min-width:0}
+  .phstat .sh{margin:0 0 6px;font-size:12px;font-weight:700;color:#e6f4f7}
+  .phstat ul{list-style:none;margin:0;padding:0;display:grid;gap:4px}
+  .phstat li{display:grid;grid-template-columns:minmax(0,1fr) 56px 24px;gap:6px;align-items:center;font-size:11px;color:var(--muted2)}
+  .phstat li span:first-child{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .phstat .bar{height:6px;border-radius:4px;background:rgba(255,255,255,.12);overflow:hidden}.phstat .bar i{display:block;height:100%;border-radius:4px}
+  .phstat li b{font-size:11.5px;text-align:right;color:#e6f4f7;font-variant-numeric:tabular-nums}
+  @media (max-height:680px){.phimp .igoal p{display:none}} /* the smallest phones: the goal's wording is on the role card already */
+  .phone #phStat{position:fixed!important;left:10px!important;right:10px!important;width:auto!important;margin:0!important;max-height:none!important}
+  @media (max-height:600px){.phstat{display:none!important}}
+  /* the rest of the round: a tiny square at the end of the player row */
+  .phtop .phq{margin-left:auto;width:30px;height:30px;border-radius:5px}
+  .phtop .phq b{width:9px;height:9px;margin:0 0 -4.5px -4.5px;border-width:1.5px;box-shadow:none}
+  /* Impact: a smaller square on shorter phones; Next stays pinned at the bottom so nothing hides behind it */
+  .phimp .isq{width:min(58vw,220px,26dvh)}
+  .phimp .inext{position:sticky;bottom:0;z-index:3;box-shadow:0 -12px 16px 4px rgba(4,12,24,.92)}
+  @media (max-height:760px){.phimp .isq{width:min(58vw,200px,21dvh)}.phimp .isq .q{font-size:8.5px;padding:4px}.phimp .isub{display:none}.phimp .ibars li{row-gap:2px}.phimp .bh{font-size:12px}.phimp .dv{font-size:14px}.phimp{gap:8px}.phimp .ibars{gap:6px}.phimp .igoal{padding:8px 10px}.phimp .igoal p{margin-bottom:5px}.phimp .im{padding:8px}.phimp .im p{font-size:13px}}
 }

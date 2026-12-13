@@ -18,7 +18,7 @@ import { renderClipStrip } from './ui/clipStrip.js';
 import { renderTray } from './ui/tray.js';
 import { renderMara } from './ui/mara.js';
 import { renderEvent } from './ui/event.js';
-import { renderWildcard, setWildTime, FLASH_MS } from './ui/wildcard.js';
+import { renderWildcard, setWildTime, flashMs } from './ui/wildcard.js';
 import { renderDebrief } from './ui/debrief.js';
 import { renderPicker } from './ui/picker.js';
 import { renderBeams } from './ui/beams.js';
@@ -47,6 +47,7 @@ let C, S = null, world, timer, clipSt, aiOpen = null, momentT = 0, wildT = 0, la
 let nextSeed = urlSeed ?? (Date.now() >>> 0);
 let wildStep = 0; // after the wildcard vote: 0 = the result card, 1 = Mara (one at a time)
 let paused = null; // ms left on the clock while the game is paused (tab hidden or ⏸)
+const MAP_LIFT = 32; // CSS px (about 1/3 inch)
 let screen = 'cover', beat = 0, guide, resumeS = null, coverBg, coverCur, flat = null; // before a game: cover → brief (Mara's story + how to play) → picker
 
 function set(s) { S = s; save(S); render(); }
@@ -76,7 +77,7 @@ function render() {
   const evOpen = inGame && !!(S.ev && S.ev.open) && ph !== 'wildcard' && ph !== 'debrief';
   renderEvent($('event'), C, S, evOpen);
   renderMara($('mara'), C, S || {}, inGame && !evOpen && S.mara.open && (ph !== 'wildcard' || (voted && wildStep === 1)) && ph !== 'debrief' && !(isPhone() && ph === 'disaster')); // phone: Mara speaks on the Impact screen
-  renderWildcard($('wildcard'), C, inGame && ph === 'wildcard' && !voted, S && S.role);
+  renderWildcard($('wildcard'), C, inGame && ph === 'wildcard' && !voted, S && S.role, S);
   renderWildFx($('wildfx'), C, S, voted && S.wild.choice != null && !(isPhone() && wildStep === 1), isPhone() && wildStep === 0);
   placeWildFx($('wildfx'), $('mara'));
   $('rtab').setAttribute('aria-label', C.ui.map.fold); $('rtab').title = C.ui.map.fold;
@@ -150,7 +151,7 @@ function afterPhaseStart() {
   if ((ph === 'deal' || ph === 'decide' || ph === 'disaster') && world.current() === 'overview') world.show(rd.clip);
   if (ph === 'disaster' && !S.who) momentT = setTimeout(revealMoment, reducedMotion() || isPhone() ? 300 : 1200); // phone: no map to watch, go straight to Impact
   // Wildcard: the alert flashes first; once it shrinks to a bar, the camera flies to Tuvalu: 3 s of sea rise, then the boats.
-  if (ph === 'wildcard') wildT = setTimeout(() => { if (S && S.phase === 'wildcard') world.play(C.wildcard.clip, null, { seconds: 15.2, hold: true, loop: 9 }); }, reducedMotion() ? 0 : FLASH_MS);
+  if (ph === 'wildcard') wildT = setTimeout(() => { if (S && S.phase === 'wildcard') world.play(C.wildcard.clip, null, { seconds: 15.2, hold: true, loop: 9 }); }, reducedMotion() ? 0 : flashMs());
   if (ph === 'debrief') { timer.stop(); if (/^b/.test(G.outcome(S))) world.play('move'); else world.show('overview'); render(); return; }
   lastSpoken = -1;
   announce(fill(C.ui.timer.announce_phase, { phase: C.ui.phases[ph], time: fmt(G.phaseSeconds(ph)) }));
@@ -173,7 +174,9 @@ function onTick(sec) {
 }
 /** Last 5 seconds of the deal window or Decide: a large number over the map and a red, pulsing clock. */
 function finalCount(sec) {
-  const on = !!S && (S.phase === 'deal' || S.phase === 'decide') && sec > 0 && sec <= 5 && !(S.ev && S.ev.open) && !guide.running();
+  const wildVote = !!S && S.phase === 'wildcard' && !S.wild.done && !isPhone(); // laptop: the wildcard vote counts down too
+  const on = !!S && (S.phase === 'deal' || S.phase === 'decide' || wildVote) && sec > 0 && sec <= 5 && !(S.ev && S.ev.open) && !guide.running();
+  document.body.classList.toggle('final5w', on && wildVote);
   const el = $('count');
   document.body.classList.toggle('final5', on);
   if (!on) { el.hidden = true; return; }
@@ -187,7 +190,7 @@ function onEnd() {
   const ph = S.phase;
   if (ph === 'cartoon') enter('deal');
   else if (ph === 'deal') enter('decide');
-  else if (ph === 'decide') lockIn(S.sel ?? 0);
+  else if (ph === 'decide') lockIn(S.sel ?? 0, S.sel == null); // nothing picked: wait and see, and Impact says what it cost
   else if (ph === 'disaster') next();
   else if (ph === 'wildcard') { if (S.wild.done) afterWildVote(); else wildChoose(C.wildcard.options.length - 1); } // timeout = "Wait and see"
 }
@@ -199,7 +202,7 @@ function refocus(prefer) {
   if (a && a !== document.body && !a.disabled && document.contains(a) && a.offsetParent !== null) return;
   const q = s => document.querySelector(s);
   const t = (prefer && q(prefer)) || q('#tray .card[aria-pressed=true]:not(:disabled)') || q('#tray .card:not(:disabled)') || q('#tray .btn:not(:disabled)') || q('#skipBtn');
-  if (t && !t.hidden) t.focus();
+  if (t && !t.hidden) t.focus({ preventScroll: true }); // a sheet opens at its top, not scrolled to its button
 }
 function closeMaraNow() {
   if (S.phase === 'wildcard' && S.wild.done) { afterWildVote(); return; }
@@ -224,7 +227,7 @@ function triggerWild(resumePhase, leftMs) {
 function pickRole(id) {
   const R = C.roles.find(r => r.id === id);
   resumeS = null;
-  G.setQuick(quickMode); applyLite(C, quickMode); setGuideMode(quickMode);
+  G.setQuick(quickMode); G.setWide(!isPhone()); applyLite(C, quickMode); setGuideMode(quickMode);
   let s = G.createGame({ role: id, seed: nextSeed, wildRound: urlWild, quick: quickMode });
   nextSeed = Date.now() >>> 0;
   aiOpen = null;
@@ -256,7 +259,7 @@ function replayGuide() {
 function resumeGame() {
   if (!resumeS) return;
   const r = resumeS; resumeS = null;
-  G.setQuick(!!r.quick); quickMode = !!r.quick; applyLite(C, quickMode);
+  G.setQuick(!!r.quick); G.setWide(!isPhone()); quickMode = !!r.quick; applyLite(C, quickMode);
   S = r.phase === 'debrief' ? r : { ...r, pausedLeft: 0, phaseEndsAt: Date.now() + (r.pausedLeft || G.phaseSeconds(r.phase) * 1000) };
   afterPhaseStart(); refocus();
 }
@@ -298,8 +301,21 @@ function showPending() {
   }
   showPendingMara();
 }
+/** Laptop: the closing event card shrinks and flies up into the news bar, so players see where to reopen it. */
+function flyToNews() {
+  const card = document.getElementById('event'), bar = document.querySelector('#clip .nbox');
+  if (!card || !bar || isPhone() || reducedMotion()) return;
+  const a = card.getBoundingClientRect(), b = bar.getBoundingClientRect(), ghost = card.cloneNode(true);
+  ghost.removeAttribute('id'); ghost.setAttribute('aria-hidden', 'true');
+  Object.assign(ghost.style, { position: 'fixed', left: a.left + 'px', top: a.top + 'px', width: a.width + 'px', height: a.height + 'px', margin: 0, transform: 'none', zIndex: 30, pointerEvents: 'none', transformOrigin: '0 0', animation: 'none' });
+  document.body.appendChild(ghost);
+  const sx = b.width / a.width, sy = b.height / a.height;
+  const anim = ghost.animate([{ transform: 'none', opacity: 1 }, { transform: `translate(${b.left - a.left}px, ${b.top - a.top}px) scale(${sx}, ${sy})`, opacity: 0.15 }], { duration: 520, easing: 'cubic-bezier(.5,0,.2,1)' });
+  anim.onfinish = () => { ghost.remove(); const n = document.querySelector('#clip .nbox'); if (n) { n.classList.remove('caught'); void n.offsetWidth; n.classList.add('caught'); } };
+}
 function closeEventNow() {
   const held = S.ev && S.ev.left != null;
+  flyToNews();
   set(G.closeEvent(S, Date.now()));
   if (held) timer.run(S.phaseEndsAt);
   showPendingMara();
@@ -314,15 +330,15 @@ function showPendingMara() {
 }
 function choose(i) {
   if (!S || (S.phase !== 'deal' && S.phase !== 'decide')) return;
-  const d = G.deckOf(C.roles.find(r => r.id === S.role), S.round, S.seed)[i];
+  const d = G.myDeck(S)[i];
   const wasDeal = S.phase === 'deal';
   let s = G.openMara(G.selectCard(S, i), d.mara, d.mood, C.ui.mara.tags.pick);
   if (wasDeal) enter('decide', s); else set(s);
 }
-function lockIn(i) {
+function lockIn(i, auto = false) {
   if (!S || S.phase !== 'decide') return;
   markImpactFrom(S);
-  let s = G.applyPick(S, i);
+  let s = G.applyPick({ ...S, auto }, auto ? G.IDLE : i); // time ran out (or Wait and see): the role's idle card
   s = G.applyAiPicks(s, G.rngFor(s.seed, s.round));
   s = G.applyRoundDrift(s);
   s = { ...G.closeMara(s), who: false };
@@ -348,7 +364,7 @@ function revealMoment() {
   clearTimeout(momentT); momentT = 0;
   if (!S || S.phase !== 'disaster' || S.who) return;
   const rd = C.rounds[S.round], up = G.movedUp(S);
-  const card = G.deckOf(C.roles.find(r => r.id === S.role), S.round, S.seed)[S.picks[S.round] ?? 0];
+  const card = G.myCard(S) || G.myDeck(S)[0];
   // Mara reacts to your move. Her hopeful round line is added only when your own move helped (a tempting card never gets it,
   // even if other players pulled the world up) and the world moved toward Cooperative Resilience.
   const good = card.dx + card.dy >= 0, cheer = up && good && rd.mara_up;
@@ -407,6 +423,8 @@ function bind() {
     const a = b.dataset.act;
     if (a === 'role') pickRole(b.dataset.id);
     else if (a === 'card') choose(Number(b.dataset.i));
+    else if (a === 'deals-done') toDecide();
+    else if (a === 'wait') { if (S && S.phase === 'decide') lockIn(G.IDLE); }
     else if (a === 'lock') lockIn(S.sel ?? (isPhone() ? phoneIx() : 0));
     else if (a === 'pause') pause();
     else if (a === 'unpause') unpause();
@@ -480,6 +498,8 @@ async function boot() {
   $('foot').innerHTML = inline(C.ui.footer);
   clipSt = C.ui.clip.overview;
   world = createWorld($('world'), { onStatus, overview: C.ui.clip.overview, onSpots: sp => { lastSpots = sp; renderBeams($('beams'), C, sp, S && S.role); renderDealPops($('dealpops'), C, S, sp); }, onHomes: h => renderPings($('pings'), h) });
+  const lift = () => world.setShift(isPhone() ? 0 : MAP_LIFT); // laptop: the whole map sits 1/3 inch higher, clear of the tray
+  lift(); addEventListener('resize', lift);
   timer = createTimer({ onTick, onEnd });
   guide = createGuide(C);
   watchAIS(C.ui.ais);

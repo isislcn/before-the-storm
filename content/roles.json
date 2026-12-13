@@ -3268,12 +3268,13 @@
           }
         ]
       ],
-      "who_pick": "Reinsurers · InsurTech · Earth-observation tech (e.g. ESA)"
+      "who_pick": "Reinsurers · InsurTech · Earth-observation tech"
     },
     {
       "id": "un",
       "name": "UNOSSC · The Broker",
       "short": "UNOSSC",
+      "pick_name": "UNOSSC",
       "who": "UN Office for South-South Cooperation",
       "color": "#faf089",
       "kind": "broker",
@@ -3714,6 +3715,217 @@
       "picker.roles_line": "**5 players (quick game):** the Pacific Islands facing the storms · Southern Partners and Northern Funders holding the money · the Risk Market selling cover · UNOSSC, the broker connecting them.",
       "map.sub": "all 5 players",
       "clip.overview.where": "5 player groups"
+    }
+  },
+  "idle": {
+    "_note": "Time ran out with no card picked: the player waited to see. Someone else moved instead, and it cost everyone. dx/dy push the world toward Retrenchment & Exposure (bottom left).",
+    "pac": {
+      "t": "The insurer raised the payout line on its own data",
+      "d": "You said nothing, so the insurer repriced with its own model and moved the trigger higher. Fewer storms will pay out.",
+      "term": "Inaction · risk-based repricing of the trigger",
+      "fx": [
+        {
+          "a": "↓",
+          "n": "People protected",
+          "g": 0
+        },
+        {
+          "a": "↓",
+          "n": "Island control",
+          "g": 0
+        },
+        {
+          "a": "↓",
+          "n": "Disaster finance",
+          "g": 0
+        }
+      ],
+      "dx": -6,
+      "dy": -6,
+      "mara": "Nobody from our side spoke up. Now the storm has to be bigger before anything pays.",
+      "mood": "worried"
+    },
+    "car": {
+      "t": "Your lender raised the interest rate",
+      "d": "No one asked for a pause clause, so the next loan came at a higher rate, with no pause if a storm hits.",
+      "term": "Inaction · non-concessional refinancing",
+      "fx": [
+        {
+          "a": "↓",
+          "n": "National budget",
+          "g": 0
+        },
+        {
+          "a": "↓",
+          "n": "Island control",
+          "g": 0
+        },
+        {
+          "a": "↓",
+          "n": "People protected",
+          "g": 0
+        }
+      ],
+      "dx": -6,
+      "dy": -6,
+      "mara": "My cousin in Grenada says the government is paying the bank before it pays the clinic.",
+      "mood": "worried"
+    },
+    "ind": {
+      "t": "The start-up money for your insurance went elsewhere",
+      "d": "Without your call, the funders moved on. Your islands stay uninsured for another season.",
+      "term": "Inaction · no pool, ex-post financing",
+      "fx": [
+        {
+          "a": "↓",
+          "n": "Disaster finance",
+          "g": 0
+        },
+        {
+          "a": "↓",
+          "n": "People protected",
+          "g": 0
+        },
+        {
+          "a": "↓",
+          "n": "Cooperation",
+          "g": 0
+        }
+      ],
+      "dx": -6,
+      "dy": -6,
+      "mara": "The Comoros still wait for help after every storm. Another year of waiting.",
+      "mood": "worried"
+    },
+    "sth": {
+      "t": "Your premium co-pay quietly lapsed",
+      "d": "No one renewed it, so some island premiums went unpaid and their cover lapsed.",
+      "term": "Inaction · lapsed premium support",
+      "fx": [
+        {
+          "a": "↓",
+          "n": "Disaster finance",
+          "g": 0
+        },
+        {
+          "a": "↓",
+          "n": "Cooperation",
+          "g": 0
+        },
+        {
+          "a": "↓",
+          "n": "People protected",
+          "g": 0
+        }
+      ],
+      "dx": -6,
+      "dy": -6,
+      "mara": "Our cover lapsed in the spring. Nobody even told us.",
+      "mood": "worried"
+    },
+    "nth": {
+      "t": "Premium support lapsed",
+      "d": "The budget line was not renewed, so premium support stopped and island cover shrank.",
+      "term": "Inaction · lapsed premium support (ODA)",
+      "fx": [
+        {
+          "a": "↓",
+          "n": "Disaster finance",
+          "g": 0
+        },
+        {
+          "a": "↓",
+          "n": "People protected",
+          "g": 0
+        },
+        {
+          "a": "↓",
+          "n": "Trust",
+          "g": 0
+        }
+      ],
+      "dx": -6,
+      "dy": -6,
+      "mara": "The donors went quiet, and the insurance went with them.",
+      "mood": "worried"
+    },
+    "mdb": {
+      "t": "Loans stayed priced on credit ratings",
+      "d": "Nothing changed, so the most exposed islands paid more to borrow after the storm.",
+      "term": "Inaction · rating-based loan pricing",
+      "fx": [
+        {
+          "a": "↓",
+          "n": "National budget",
+          "g": 0
+        },
+        {
+          "a": "↓",
+          "n": "Disaster finance",
+          "g": 0
+        },
+        {
+          "a": "↓",
+          "n": "People protected",
+          "g": 0
+        }
+      ],
+      "dx": -6,
+      "dy": -6,
+      "mara": "We rebuilt with borrowed money again, at a higher rate than before.",
+      "mood": "worried"
+    },
+    "risk": {
+      "t": "The model repriced every low-lying island",
+      "d": "With no new data and no review, premiums rose on their own. Fewer islands can afford cover, and trust falls.",
+      "term": "Inaction · risk-based repricing",
+      "fx": [
+        {
+          "a": "↓",
+          "n": "Trust in your models",
+          "g": 0
+        },
+        {
+          "a": "↓",
+          "n": "People protected",
+          "g": 0
+        },
+        {
+          "a": "↓",
+          "n": "Island control",
+          "g": 0
+        }
+      ],
+      "dx": -6,
+      "dy": -6,
+      "mara": "The price went up again. Nobody can tell us why.",
+      "mood": "worried"
+    },
+    "un": {
+      "t": "The brokerage desk went quiet",
+      "d": "No one was convened, so funders and islands each went their own way.",
+      "term": "Inaction · no brokerage",
+      "fx": [
+        {
+          "a": "↓",
+          "n": "Cooperation",
+          "g": 0
+        },
+        {
+          "a": "↓",
+          "n": "Disaster finance",
+          "g": 0
+        },
+        {
+          "a": "↓",
+          "n": "Island control",
+          "g": 0
+        }
+      ],
+      "dx": -6,
+      "dy": -6,
+      "mara": "Everyone talks about us. Nobody talks to us.",
+      "mood": "worried"
     }
   }
 }

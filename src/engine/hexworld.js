@@ -456,9 +456,9 @@ var HexWorld = (function () {
     { id: 'car', lon: -70, lat: 16, c: [0.96, 0.68, 0.33] },
     { id: 'ind', lon: 62, lat: -9, c: [0.39, 0.70, 0.93] },
     { id: 'sth', lon: 92, lat: 28, c: [0.96, 0.53, 0.70] },
-    { id: 'nth', lon: 6, lat: 49, c: [0.72, 0.58, 0.96] },
+    { id: 'nth', lon: 134, lat: -25, c: [0.72, 0.58, 0.96] }, // Australia (a donor and host for the Pacific)
     { id: 'mdb', lon: -4, lat: 6, c: [0.41, 0.83, 0.57] },
-    { id: 'risk', lon: -64.8, lat: 32.3, c: [0.99, 0.51, 0.51] },
+    { id: 'risk', lon: -3.5, lat: 40.5, c: [0.99, 0.51, 0.51] }, // over Spain, so the icon reads as Zurich (the reinsurers) once the beam rises
     { id: 'un', lon: -74, lat: 40.7, c: [0.98, 0.94, 0.54] }
   ];
   // Beams: thin shafts (with base rings) for every player; a thick shaft per player, drawn only for the player's own role.
@@ -710,7 +710,7 @@ var HexWorld = (function () {
       var arr = new Float32Array(m.d), nn = Math.min(arr.length, SHIPMAX); gl.bindBuffer(gl.ARRAY_BUFFER, shipBuf.b); gl.bufferSubData(gl.ARRAY_BUFFER, 0, arr.subarray(0, nn)); shipN = nn / 13;
     }
     var BOATMAX = 13 * 6000, boatBuf = buf(gl, new Float32Array(BOATMAX), true), boatN = 0;
-    var paused = !!opts.paused, lastVP = null, lastBeamA = 0, lastSt = null, role = [0, 0, 0]; var tl = timeline(opts.clip || 'tour'), t0 = performance.now(), raf = 0, lastKey = '', dead = false, speed = opts.speed || 1, clock = 0, last = performance.now();
+    var shiftPx = 0, paused = !!opts.paused, lastVP = null, lastBeamA = 0, lastSt = null, role = [0, 0, 0]; var tl = timeline(opts.clip || 'tour'), t0 = performance.now(), raf = 0, lastKey = '', dead = false, speed = opts.speed || 1, clock = 0, last = performance.now();
     function resize() {
       var dpr = Math.min(window.devicePixelRatio || 1, opts.maxDpr || 1.5), w = canvas.clientWidth || 800, h = canvas.clientHeight || 500;
       if (canvas.width !== Math.round(w * dpr) || canvas.height !== Math.round(h * dpr)) { canvas.width = Math.round(w * dpr); canvas.height = Math.round(h * dpr); }
@@ -753,6 +753,7 @@ var HexWorld = (function () {
       var P = c.pitch * D2R, Y = c.yaw * D2R;
       var tgt = [c.x, 0, c.z], eye = [c.x + c.dist * Math.cos(P) * Math.sin(Y), c.dist * Math.sin(P), c.z + c.dist * Math.cos(P) * Math.cos(Y)];
       var asp = canvas.width / canvas.height, vp = mul(persp(34 * D2R, asp, Math.max(0.05, c.dist * 0.02), c.dist * 6 + 60), look(eye, tgt, [0, 1, 0]));
+      if (shiftPx) { var ty = 2 * shiftPx / Math.max(1, canvas.clientHeight); for (var k = 0; k < 4; k++) vp[k * 4 + 1] += ty * vp[k * 4 + 3]; } // lift the whole picture (and the beam spots) by shiftPx
       lastVP = vp; lastSt = st; lastBeamA = clamp((c.dist - 22) / 50, 0, 1);
       var fogD = S.fogK / Math.max(c.dist, 4), fogC = S.haze ? mix3(S.bg, S.haze, 0.32) : S.bg;
       var fxc = st.fx ? [st.cx, st.cz, st.rad] : [9999, 9999, 1];
@@ -837,6 +838,8 @@ var HexWorld = (function () {
     return {
       destroy: function () { dead = true; cancelAnimationFrame(raf); var ext = gl.getExtension('WEBGL_lose_context'); if (ext) ext.loseContext(); },
       setClip: function (id) { tl = timeline(id || 'tour'); clock = 0; lastKey = ''; },
+      /* Move the rendered picture up by px CSS pixels (spots() follow), e.g. to clear a panel at the bottom. */
+      setShift: function (px) { shiftPx = px || 0; },
       renderAt: function (t, animT) { draw(state(t), animT == null ? t : animT); },
       pause: function () { paused = true; if (raf) cancelAnimationFrame(raf); raf = 0; },
       /* Screen position (CSS px) of each player beam at height h (default: its base) in the last drawn frame; a = beam opacity. */

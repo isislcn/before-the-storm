@@ -11,7 +11,7 @@ export function renderClipStrip(el, C, st, currentClip, state) {
     `<span class="sep" aria-hidden="true">|</span><span class="st">${esc(st.status)}</span></span>`;
   const txt = `<span class="txt" aria-live="polite">${head}</span>`;
   const news = showEv
-    ? `<button type="button" class="panel nbox go" data-act="event-open" data-k="event-open" title="${esc(C.ui.event.reopen)}">${txt}<span class="ntab"><span>${esc(C.ui.event.reopen)}</span> ›</span></button>`
+    ? `<button type="button" class="panel nbox go" data-act="event-open" data-k="event-open" title="${esc(C.ui.event.reopen)}">${txt}<span class="ntab"><span class="sr-only">${esc(C.ui.event.reopen)}</span><span aria-hidden="true">›</span></span></button>`
     : `<div class="panel nbox">${txt}</div>`;
   el.classList.toggle('has-ev', showEv);
   patch(el, news);

@@ -84,7 +84,9 @@ export function playSkipGame(C, role, seed, pickFn = () => 0, wildOpt = C.wildca
   const ro = G.roundOffers(dg);
   ok(ro.length === 3 && new Set(ro.map(o => o.from)).size === 3, 'each round draws 3 offers from different partners');
   ok(JSON.stringify(G.roundOffers(G.createGame({ role: 'pac', seed: 21 }))) === JSON.stringify(ro), 'the same seed draws the same offers');
-  ok(C.roles.every(r => [1, 2, 3, 4, 5].every(sd => { const g = G.createGame({ role: r.id, seed: sd }), all = [0, 1, 2].flatMap(k => G.roundOffers(g, k)); return new Set(all).size === all.length; })), 'no deal offer repeats within a game');
+  // An offer comes back only when a round would otherwise have none (and then only one you did not take).
+  ok(C.roles.every(r => [1, 2, 3, 4, 5].every(sd => { const g = G.createGame({ role: r.id, seed: sd }); const seen = new Set(); return [0, 1, 2].every(k => { const o = G.roundOffers(g, k), fresh = o.filter(x => !seen.has(x)); o.forEach(x => seen.add(x)); return fresh.length === o.length || fresh.length === 0; }); })), 'no deal offer repeats within a game unless the fresh offers ran out');
+  ok(C.roles.every(r => [1, 2, 3, 4, 5].every(sd => [0, 1, 2].every(k => G.roundOffers(G.createGame({ role: r.id, seed: sd }), k).length > 0))), 'every round has at least one deal offer');
   const me = C.roles.find(m => C.roles.some(r => r.id !== m.id && !G.offersFor(m.id).some(o => o.from === r.id))).id;
   const none = C.roles.find(r => r.id !== me && !G.offersFor(me).some(o => o.from === r.id)).id;
   ok(G.dealOf(G.takeDeal(G.createGame({ role: me, seed: 1 }), none)) == null, 'no deal with a partner that made your role no offer');

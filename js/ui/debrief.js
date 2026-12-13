@@ -1,14 +1,14 @@
 // 2040 debrief: outcome, Mara in 2040, the player's moves, the five moves that hold up, buttons.
 import { esc, inline, patch, rgba } from './dom.js';
 import { face } from './mara.js';
-import { outcome, deckOf, offerFrom, prepBefore } from '../state.js';
+import { outcome, deckOf, myCard, offerFrom, prepBefore } from '../state.js';
 import { isPhone } from './phone.js';
 
 export function renderDebrief(el, C, state, visible) {
   el.hidden = !visible;
   if (!visible) { el._html = null; return; }
   const ui = C.ui.end, q = outcome(state), O = C.outcomes.outcomes[q], R = C.roles.find(r => r.id === state.role);
-  const card = (role, r, i) => deckOf(role, r, state.seed)[i];
+  const card = (role, r, i) => role.id === state.role ? myCard(state, r) : deckOf(role, r, state.seed)[i];
   const made = new Set(state.picks.map((i, r) => card(R, r, i).term));
   const dealLine = r => {
     const id = (state.deals || [])[r], ap = state.aiPicks[r] || {}, role = C.roles.find(x => x.id === id);

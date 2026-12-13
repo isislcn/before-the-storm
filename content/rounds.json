@@ -3,9 +3,11 @@
   "timing_seconds": {
     "cartoon": 6,
     "deal": 60,
+    "deal_laptop": 45,
     "decide": 30,
     "disaster_debrief": 12,
-    "wildcard": 20
+    "wildcard": 20,
+    "wildcard_laptop": 30
   },
   "rounds": [
     {

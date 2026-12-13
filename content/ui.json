@@ -32,7 +32,7 @@
   },
   "picker": {
     "title": "Pick your role",
-    "play_as": "Play as {name} →",
+    "play_as": "Play →",
     "kinds": {
       "island": "Island nation",
       "funder": "Funder",
@@ -144,14 +144,22 @@
     "news": "Climate News"
   },
   "tray": {
-    "title": "Round {n} · {years} · your move as {name}",
+    "title": "Round {n} · {years} · {name}",
     "news": "Climate News: {news}",
     "deal_note": "Deal window: click an AI player to see its offer. You can take one deal per round.",
     "decide_note": "Decide: each card shows what it does for you now. The cost shows after you lock in.",
     "locked_note": "Locked in. See how it landed, and how Mara fares.",
-    "lock": "Lock in my move",
+    "ask": "Your move: pick one card",
+    "ask_lock": "Good. Now lock it in",
+    "deals_done": "Done with deals → Decide",
+    "lock": "Lock in",
+    "wait": "Wait and see",
+    "wait_tip": "Make no move this round and see what happens",
+    "lock_long": "Lock in my move",
     "next": "Next round →",
     "see2040": "See 2040 →",
+    "deal_ask": "Pick a deal. Decide your move.",
+    "deal_next": "Next: pick your move below.",
     "deal_lbl": "Deal offers:",
     "deal_more": "One deal per round.",
     "deal_taken": "Deal with {name} ✓",
@@ -171,6 +179,8 @@
     "ai_row": "{name} → {t}",
     "deal": "your deal",
     "hidden": "Hidden cost of your move",
+    "timeout": "Time ran out. You waited to see, and so did everyone: {t}.",
+    "waited": "You chose to wait and see. So did everyone: {t}.",
     "goal": "Your private goal"
   },
   "mara": {
@@ -195,8 +205,11 @@
     }
   },
   "wild": {
+    "speed_up": "Speed up: {t}",
     "banner": "WILDCARD · EMERGENCY SESSION",
     "to_decide": "to decide",
+    "expand": "Show the full options",
+    "collapse": "Fold to the side",
     "vote": "All 8 players vote now",
     "aria": "Wildcard: emergency session",
     "prep_good": "Wildcard · your round-{n} move helped: “{t}”",
@@ -360,6 +373,13 @@
         "t": "The map shows where the world is heading. Aim for the top right: Cooperative Resilience."
       }
     ],
+    "howto_phone": [
+      { "h": "Pick a role", "t": "An island, a funder, the Risk Market or the Broker." },
+      { "h": "Watch the news", "t": "Each round is five years and opens with the storm ahead." },
+      { "h": "Deal, then decide", "t": "Take up to one deal, then lock in one move." },
+      { "h": "See your 2040", "t": "Aim for the top right: Cooperative Resilience." }
+    ],
+    "rules_hint": "Need the rules mid-game? Tap ⏸.",
     "more": "Full rules",
     "close": "Close Mara’s story",
     "skip": "Skip to roles →"
@@ -414,11 +434,11 @@
       "wildcard": "Wildcard"
     },
     "players": "Players",
-    "deal_title": "Deals on the table",
+    "deal_title": "Pick a deal. Decide your move.",
     "deal_sub": "You can take one deal per round. Each comes from the player in that colour.",
     "deal_taken": "Deal agreed with {name}",
     "take": "Take",
-    "no_deal": "No deal this round ›",
+    "no_deal": "Done with deals → Decide",
     "ask": "Make your move",
     "ask_sub": "Swipe to compare the 3 choices, then lock one in. Costs show after you lock in.",
     "goal": "Your private goal",

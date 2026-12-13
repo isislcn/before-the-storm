@@ -29,19 +29,71 @@ const last = s => s.hist[s.hist.length - 1];
  *  (dx + dy < 0), drawn and ordered with the game seed, so replays differ but a reload shows the same three. */
 const drawn = new Map();
 const isBad = c => c.dx + c.dy < 0;
-export function deckOf(role, round, seed = 0) {
+export function deckOf(role, round, seed = 0, avoid = null) {
   const pool = (role.decks && role.decks[round]) || role.dec;
   if (pool.length <= 3) return pool;
-  const key = `${role.id}|${round}|${seed}`;
+  const av = avoid && avoid.size ? [...avoid].sort().join(',') : '';
+  const key = `${role.id}|${round}|${seed}|${av}`;
   if (!drawn.has(key)) {
     let h = 0; for (const ch of role.id) h = (h * 31 + ch.charCodeAt(0)) | 0;
     const rng = mulberry32(((seed >>> 0) ^ 0xdec0) + 31337 * (round + 1) + h);
     const mix = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(rng() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
-    let pick = mix(pool.filter(c => !isBad(c))).slice(0, 2).concat(mix(pool.filter(isBad)).slice(0, 1));
-    if (pick.length < 3) pick = pick.concat(mix(pool.filter(c => !pick.includes(c))).slice(0, 3 - pick.length));
+    // Cards that repeat a deal on the table (or one already taken) go to the back of the pool: used only if the pool runs short.
+    let pick;
+    if (!av) {
+      pick = mix(pool.filter(c => !isBad(c))).slice(0, 2).concat(mix(pool.filter(isBad)).slice(0, 1));
+      if (pick.length < 3) pick = pick.concat(mix(pool.filter(c => !pick.includes(c))).slice(0, 3 - pick.length));
+    } else {
+      // Avoid repeats first; if too few cards are left, a second tempting card comes before a repeat.
+      const ok = pool.filter(c => !overlaps(c, avoid)), okG = mix(ok.filter(c => !isBad(c))), okB = mix(ok.filter(isBad));
+      pick = okG.slice(0, 2).concat(okB.slice(0, 1));
+      const rest = okG.slice(2).concat(okB.slice(1), mix(pool.filter(c => !ok.includes(c))));
+      pick = pick.concat(rest.slice(0, 3 - pick.length));
+    }
     drawn.set(key, mix(pick));
   }
   return drawn.get(key);
+}
+
+/** What a card, deal or wildcard option is about (e.g. a debt pause clause, the vulnerability index), from its words.
+ *  Two items that share a topic are the same idea, so the game never offers it twice in one round or after it is taken. */
+const TOPICS = [
+  ['swap', /debt-for-resilience|swap debt/], ['pause', /pause clause|climate-resilient debt|snooze/],
+  ['mvi', /\bmvi\b|vulnerability index|on vulnerability|by vulnerability/], ['relfund', /relocation fund/],
+  ['mobility', /mobility clause|relocation clause/], ['relocate', /relocation pathway|planned relocation/], ['host', /\bhost/],
+  ['firstloss', /first[- ]loss/], ['micro', /micro-insurance|msme/], ['lastmile', /last-mile delivery|delivery model|mobile money|mobile network|phone payouts|through phones/],
+  ['riskdata', /data analysts|fund the posts|own data team|risk-data team/], ['pooldata', /pool data services|hazard records|long data records/],
+  ['eo', /earth observation/], ['premium', /co-?pay|co-financing of premiums|multi-year premium support|pay premiums|pay your premium/],
+  ['habit', /habitability/], ['open', /open methodology|open the model|open your model/], ['matchmaking', /matchmaking/]
+];
+export function topics(x) { const s = `${x.t || ''} ${x.term || ''}`.toLowerCase().replace(/\([^)]*not used\)/g, ''); return TOPICS.filter(([, re]) => re.test(s)).map(([k]) => k); }
+const overlaps = (x, set) => topics(x).some(k => set.has(k));
+
+/** Does this (e.g. a wildcard option) repeat a move the player already made or a deal they took? Then it reads "Speed up: …". */
+export function repeats(state, x) {
+  const done = new Set();
+  state.picks.forEach((_, r) => { const c = myCard(state, r); if (c && !c.idle) topics(c).forEach(k => done.add(k)); });
+  (state.deals || []).forEach((id, r) => { const o = id != null && offerFrom(state, id, r); if (o) topics(o).forEach(k => done.add(k)); });
+  return overlaps(x, done);
+}
+
+/** Time ran out with no card picked: the player "waited to see". picks[round] = IDLE; the role's idle card says what that cost. */
+export const IDLE = -1;
+const idleOf = role => ({ fx: [], hidden: [], dx: 0, dy: 0, ...((C.idle || {})[role.id] || {}), idle: true });
+/** Topics the player's cards should not repeat in a round: this round's offers. */
+function avoidFor(state, round) {
+  const set = new Set();
+  firstPerPartner(drawOffers(state, round)).forEach(o => topics(o).forEach(k => set.add(k)));
+  return set;
+}
+/** The player's three cards this round (with repeats of deals swapped out). */
+export function myDeck(state, round = state.round) { return deckOf(roleById(state.role), round, state.seed, avoidFor(state, round)); }
+/** Any role's cards: the player's own deck for the player's role. */
+export function deckFor(state, role, round = state.round) { return role.id === state.role ? myDeck(state, round) : deckOf(role, round, state.seed); }
+/** The card the player locked in for a round (the idle card if time ran out), or null. */
+export function myCard(state, round = state.round) {
+  const i = state.picks[round];
+  return i === IDLE ? idleOf(roleById(state.role)) : i == null ? null : myDeck(state, round)[i];
 }
 
 export function createGame({ role, seed, wildRound, quick = false }) {
@@ -59,10 +111,14 @@ export function createGame({ role, seed, wildRound, quick = false }) {
 
 /** Quick game: the same three rounds on a shorter clock (set when a game starts or resumes). */
 const QUICK = { cartoon: 6, deal: 30, decide: 20, disaster_debrief: 10, wildcard: 15 };
-let quickClock = false;
+let quickClock = false, wideClock = false;
 export function setQuick(on) { quickClock = !!on; }
+/** Laptop (≥ 900 px): the wildcard vote gets the longer clock (timing_seconds.wildcard_laptop). */
+export function setWide(on) { wideClock = !!on; }
 export function phaseSeconds(phase) {
   const t = quickClock ? QUICK : C.timing;
+  if (phase === 'wildcard' && wideClock && t.wildcard_laptop) return t.wildcard_laptop;
+  if (phase === 'deal' && wideClock && t.deal_laptop) return t.deal_laptop; // laptop: a 45 s deal window
   return phase === 'disaster' ? t.disaster_debrief : t[phase] || 0;
 }
 
@@ -72,17 +128,54 @@ export function startPhase(state, phase, now) {
 
 /** Take one AI player's offer this round (one deal per round). */
 /** The offers made to the player's role (AI partners that would actually approach this role). */
-export function offersFor(roleId) { return ((C.deals && C.deals[roleId]) || []).filter(o => !(roleById(o.from) || {}).merged); } // quick game: merged roles make no offers
+// Quick game: a role folded into a seat (Development Banks → Northern Funders) makes its offers through that seat;
+// roles acting in the background ("bg") make none. Re-labelled offers are made once, so they stay the same objects.
+const seatOffers = new Map();
+export function offersFor(roleId) {
+  return ((C.deals && C.deals[roleId]) || []).map(o => {
+    const m = (roleById(o.from) || {}).merged;
+    if (!m) return o;
+    if (m === 'bg' || !roleById(m) || m === roleId) return null;
+    if (!seatOffers.has(o)) seatOffers.set(o, { ...o, from: m });
+    return seatOffers.get(o);
+  }).filter(Boolean);
+}
 /** This round's offers: up to 3 drawn at random from the role's list (seeded, so a reload shows the same), one per partner. */
 export const MAX_OFFERS = 3;
-export function roundOffers(state, round = state.round) {
+/** Before the player's deck is drawn: the shuffled offers open this round (none seen before; a partner never re-offers what you already agreed with it). */
+function drawOffers(state, round) {
   // Offers already shown in an earlier round are not drawn again, so no deal repeats in one game.
   const seen = new Set(); for (let r = 0; r < round; r++) roundOffers(state, r).forEach(o => seen.add(o));
-  const all = offersFor(state.role).filter(o => (!o.rounds || o.rounds.includes(round)) && !seen.has(o)), rng = mulberry32(((state.seed || 0) ^ 0x5eed) + 104729 * (round + 1));
+  const all = offersFor(state.role).filter(o => (!o.rounds || o.rounds.includes(round)) && !seen.has(o) && !overlaps(o, takenTopics(state, round, o.from))), rng = mulberry32(((state.seed || 0) ^ 0x5eed) + 104729 * (round + 1));
   for (let i = all.length - 1; i > 0; i--) { const j = Math.floor(rng() * (i + 1)); [all[i], all[j]] = [all[j], all[i]]; }
-  const out = [];
-  all.forEach(o => { if (out.length < MAX_OFFERS && !out.some(x => x.from === o.from)) out.push(o); });
-  return out;
+  if (all.length) return all;
+  // Never a round without a deal: once the fresh offers have run out, an earlier offer you did not take comes back.
+  const took = new Set(); for (let r = 0; r < round; r++) { const id = (state.deals || [])[r], o = id != null && roundOffers(state, r).find(x => x.from === id); if (o) took.add(o); }
+  const again = offersFor(state.role).filter(o => (!o.rounds || o.rounds.includes(round)) && !took.has(o) && !overlaps(o, takenTopics(state, round, o.from)));
+  const rng2 = mulberry32(((state.seed || 0) ^ 0xa9a1) + 7907 * (round + 1));
+  for (let i = again.length - 1; i > 0; i--) { const j = Math.floor(rng2() * (i + 1)); [again[i], again[j]] = [again[j], again[i]]; }
+  return again;
+}
+/** Topics of the deals the player took before this round (only those with one partner, if given). The same idea with a
+ *  different partner in a later round is fine: e.g. a pause clause agreed with the Caribbean, then asked of the Development Banks. */
+function takenTopics(state, round, from = null) {
+  const took = new Set();
+  for (let r = 0; r < round; r++) { const id = (state.deals || [])[r], o = id != null && (from == null || id === from) && roundOffers(state, r).find(x => x.from === id); if (o) topics(o).forEach(k => took.add(k)); }
+  return took;
+}
+const firstPerPartner = (list, keep = () => true) => { const out = []; list.forEach(o => { if (out.length < MAX_OFFERS && keep(o) && !out.some(x => x.from === o.from)) out.push(o); }); return out; };
+const offerCache = new Map(); // offers depend only on role, seed, game type and the deals taken before the round
+export function roundOffers(state, round = state.round) {
+  const key = `${state.role}|${state.seed}|${!!state.quick}|${round}|${(state.deals || []).slice(0, round).join(',')}`;
+  if (!offerCache.has(key)) offerCache.set(key, freshOffers(state, round));
+  return offerCache.get(key);
+}
+function freshOffers(state, round) {
+  const all = drawOffers(state, round);
+  // An offer that repeats one of the player's cards this round (when the deck could not avoid it) is dropped and another drawn.
+  const deck = myDeck(state, round), dt = new Set(deck.flatMap(topics));
+  const out = firstPerPartner(all, o => !overlaps(o, dt));
+  return out.length ? out : firstPerPartner(all).slice(0, 1); // the deck could not avoid every offer: keep one deal rather than none
 }
 /** What this AI player proposes to the player this round, or null if it makes no offer. */
 export function offerFrom(state, fromId, round = state.round) { return roundOffers(state, round).find(o => o.from === fromId) || null; }
@@ -129,7 +222,7 @@ export function applyAiPicks(state, rng) {
 /** Move the world: 2× player move + round drift + 0.25× each AI move (1× for the AI you made a deal with). */
 export function applyRoundDrift(state) {
   const R = roleById(state.role), rd = C.rounds[state.round], m = C.outcomes.move_multiplier;
-  const d = deckOf(R, state.round, state.seed)[state.picks[state.round] ?? 0];
+  const d = myCard(state) || myDeck(state)[0];
   let ax = 0, ay = 0;
   const ai = state.aiPicks[state.round] || {};
   const deal = dealOf(state);
@@ -146,7 +239,7 @@ export function prepBefore(state) {
   for (let r = Math.min(state.round, state.picks.length) - 1; r >= 0; r--) {
     const id = dealOf(state, r), o = id != null && offerFrom(state, id, r);
     if (o && o.prep) out.push({ round: r, t: o.t, ...o.prep });
-    const c = state.picks[r] != null && deckOf(R, r, state.seed)[state.picks[r]];
+    const c = myCard(state, r);
     if (c && c.prep) out.push({ round: r, t: c.t, ...c.prep });
   }
   return out;
@@ -194,7 +287,7 @@ export function meters(state) {
   let covered = Math.round(0.5 * p.x + 0.5 * p.y);
   const lastRound = state.picks.length - 1;
   if (lastRound >= 0 && state.picks[lastRound] != null) {
-    const d = deckOf(roleById(state.role), lastRound, state.seed)[state.picks[lastRound]];
+    const d = myCard(state, lastRound);
     const net = allFx(d).filter(f => f.n === 'People protected').reduce((a, f) => a + (f.a.includes('↑') ? 1 : -1), 0);
     if (net) covered += net > 0 ? 6 : -6;
   }
@@ -228,8 +321,11 @@ export function whoGained(state, round = state.round) {
     const tally = {};
     Object.keys(all).forEach(id => {
       const r = roleById(id); if (GROUP[r.kind] !== g) return;
-      allFx(deckOf(r, round, state.seed)[all[id]]).forEach(f => { tally[f.n] = (tally[f.n] || 0) + ARROW(f.a); });
+      const card = id === state.role ? myCard(state, round) : deckFor(state, r, round)[all[id]];
+      allFx(card).forEach(f => { tally[f.n] = (tally[f.n] || 0) + ARROW(f.a); });
     });
+    // Waiting to see costs everyone: the idle card's costs land on every group.
+    const mine = myCard(state, round); if (mine && mine.idle) allFx(mine).forEach(f => { if (GROUP[roleById(state.role).kind] !== g) tally[f.n] = (tally[f.n] || 0) + ARROW(f.a); });
     const items = Object.keys(tally).map(n => ({ n, v: tally[n] })).filter(i => i.v !== 0);
     out[g] = {
       gains: items.filter(i => i.v > 0).sort((a, b) => b.v - a.v).slice(0, 3).map(i => ({ a: i.v > 1 ? '↑↑' : '↑', n: i.n })),
