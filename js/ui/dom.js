@@ -37,3 +37,6 @@ export function patch(el, html) {
 
 export const pills = fx => fx.map(f => `<span class="pill ${f.g ? 'g' : 'b'}">${esc(f.a)} ${esc(f.n)}</span>`).join('');
 export const termLine = (t, cls = 'term') => `<span class="${cls}">${esc(t)}</span>`;
+
+/** The game's handshake icon (line style, like the cover chips), used wherever a deal is marked. */
+export const dealIcon = (size = 14, cls = 'dicon') => `<svg class="${cls}" width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 17l2 2a1.4 1.4 0 0 0 2-2M14 14l2.5 2.5a1.4 1.4 0 0 0 2-2l-3.5-3.5M12 7l-2.5 2.5a1.6 1.6 0 0 0 2.2 2.2L14 9.5l4.5 4.5L21 11.5 17 7.5 14.5 6.5zM3 11.5l2.5-2.5L9 7l1 1M5 13l3 3M7 15l2 2"/></svg>`;

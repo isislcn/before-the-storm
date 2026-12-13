@@ -96,5 +96,7 @@ function linkify(text, urls) {
     open(b.dataset.go);
     document.getElementById('futures').scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
   }));
+  if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+  if (!location.hash) scrollTo(0, 0);
   if (location.hash) { const id = location.hash.slice(1); if (id.startsWith('ref-')) openRef(id); else { const t = document.getElementById(id); if (t) t.scrollIntoView(); } }
 })();

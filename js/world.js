@@ -5,10 +5,10 @@ const reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
 export const reducedMotion = () => reduce.matches;
 const CLIP_SECONDS = 6, IDLE_MS = 1000 / 30;
 
-export function createWorld(canvas, { onStatus, overview, onSpots }) {
+export function createWorld(canvas, { onStatus, overview, onSpots, onHomes }) {
   const w = window.HexWorld.create(canvas, { style: 'glass', clip: 'tour', maxDpr: 1.5, paused: true, miniStorm: true });
   let current = 'overview', seg = null, t0 = 0, t1 = 0, t = 1, elapsed = 0, last = 0, raf = 0, onDone = null, lastKey = '';
-  let idle = 0, idleLast = 0, onMap = true;
+  let idle = 0, idleLast = 0, onMap = true, loopSec = 0; // loop: replay the clip's last loopSec seconds until something else is shown
 
   function status() {
     if (!seg) { if (lastKey !== 'overview') { lastKey = 'overview'; onStatus(overview); } return; }
@@ -19,7 +19,7 @@ export function createWorld(canvas, { onStatus, overview, onSpots }) {
     if (key !== lastKey) { lastKey = key; onStatus({ id: c.id, label: c.label, where: c.where, status: st[1], term: st[2] }); }
   }
   const anim = () => performance.now() / 1000;
-  function draw() { w.renderAt(t, anim()); status(); if (onSpots) onSpots(w.spots()); }
+  function draw() { w.renderAt(t, anim()); status(); if (onSpots) onSpots(w.spots()); if (onHomes && w.homes) onHomes(w.homes()); }
 
   // Idle loop: camera fixed, only the mini typhoon (and beam glow) moves.
   function idleFrame(now) {
@@ -31,6 +31,7 @@ export function createWorld(canvas, { onStatus, overview, onSpots }) {
   function startIdle() { stopIdle(); if (onMap && !reduce.matches && !document.hidden) idle = requestAnimationFrame(idleFrame); }
 
   function finish() {
+    if (loopSec && seg && !reduce.matches && !document.hidden) { t0 = Math.max(seg.t0, seg.t1 - loopSec); t = t0; elapsed = 0; last = performance.now(); raf = requestAnimationFrame(frame); return; }
     cancelAnimationFrame(raf); raf = 0; t = t1; draw(); startIdle();
     const f = onDone; onDone = null; if (f) f();
   }
@@ -46,7 +47,8 @@ export function createWorld(canvas, { onStatus, overview, onSpots }) {
     last = performance.now(); raf = requestAnimationFrame(frame);
   }
   /** seconds: how much of the clip to play; hold: stay on the clip's last frame instead of flying back. */
-  function load(id, { seconds = CLIP_SECONDS, hold = false } = {}) {
+  function load(id, { seconds = CLIP_SECONDS, hold = false, loop = 0 } = {}) {
+    loopSec = loop;
     current = id && id !== 'tour' ? id : 'overview';
     lastKey = '';
     if (current === 'overview') { w.setClip('tour'); seg = null; t0 = t1 = t = 1; elapsed = 0; onMap = true; return; }
@@ -73,6 +75,14 @@ export function createWorld(canvas, { onStatus, overview, onSpots }) {
     play(id, done, opts) { load(id, opts); onDone = done || null; start(); },
     /** Show the end of a clip (or the world view) without animating the camera. */
     show(id) { load(id); onDone = null; finish(); },
-    current: () => current
+    current: () => current,
+    /** Stop the camera and the clip on the frame now on screen (a clip that is not playing jumps to its last frame). */
+    freeze(id) {
+      if (!raf && id && current !== id) { load(id, { hold: true }); t = t1; }
+      cancelAnimationFrame(raf); raf = 0; loopSec = 0; onDone = null; stopIdle(); onMap = false; t1 = t; draw();
+    },
+    /** The player's role: its land glows on the map. */
+    hideBeams(ids) { if (w.hideBeams) { w.hideBeams(ids); if (!raf) w.renderAt(t, anim()); } },
+    setRole(id) { if (w.setRole) { w.setRole(id); if (!raf) w.renderAt(t, anim()); } }
   };
 }

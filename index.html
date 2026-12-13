@@ -5,7 +5,7 @@
 <script>if (location.hash.length > 1) location.replace('insights.html' + location.hash);</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Before the Storm · A foresight game toward 2040</title>
-<meta name="description" content="A short foresight game for small island states: agree the money to recover before the storms hit. Based on the NYU × UNOSSC paper Financing Resilience Toward 2040.">
+<meta name="description" content="A short foresight game for small island states: agree the money to recover before the storms hit. Based on the foresight paper Financing Resilience Toward 2040.">
 <meta property="og:title" content="Before the Storm · A foresight game for small island states">
 <meta property="og:description" content="Pick a role, strike deals, survive the storms, and see which 2040 small island states reach. About 8 minutes, in your browser.">
 <meta property="og:type" content="website">
@@ -19,26 +19,33 @@
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@600&family=Inter:wght@400;600;800&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@600&family=Inter:wght@400;600;800&family=Cinzel:wght@700;900&family=Cormorant+Garamond:wght@600&display=swap">
 <link rel="stylesheet" href="css/base.css">
 <link rel="stylesheet" href="css/game.css">
 <link rel="stylesheet" href="css/intro.css">
+<link rel="stylesheet" href="css/phone.css">
 </head>
 <body class="game">
 <canvas id="world" role="img"></canvas>
 <div class="vignette" aria-hidden="true"></div>
 <div class="beams" id="beams" aria-hidden="true"></div>
+<div class="pings" id="pings" aria-hidden="true"></div>
+<div class="dealpops" id="dealpops"></div>
 <header class="top" id="header"></header>
 <div class="phase panel" id="phase" hidden></div>
-<section class="panel clip" id="clip" hidden></section>
+<section class="clip" id="clip" hidden></section>
+<section class="panel ai pbar" id="aiList" aria-label="Players" hidden></section>
 <aside class="col left" id="left" hidden>
   <section class="panel me" id="rolePanel"></section>
-  <section class="panel ai" id="aiList"></section>
 </aside>
 <aside class="col right" id="right" hidden>
   <section class="panel map" id="futureMap"></section>
   <section class="panel meters" id="meters"></section>
 </aside>
+<button type="button" class="minimap" id="minimap" data-act="mapfold" hidden></button>
+<section class="minimeters" id="minimeters" hidden></section>
+<button type="button" class="rtab" id="rtab" data-act="mapfold" aria-expanded="true" hidden><span aria-hidden="true">›</span></button>
+<section class="panel wildfx" id="wildfx" aria-live="polite" hidden></section>
 <section class="mara" id="mara" aria-live="polite" hidden></section>
 <section class="evcard" id="event" role="dialog" aria-labelledby="evH" hidden></section>
 <div class="dock" id="dock">
@@ -52,6 +59,12 @@
 <section class="panel end" id="end" hidden></section>
 <div id="wildcard" hidden></div>
 <footer class="foot" id="foot"></footer>
+<section class="phtop" id="phTop" aria-label="Round status" hidden></section>
+<div class="phtaken" id="phTaken" role="status" hidden></div>
+<section class="phdeal sheet" id="phDeal" role="dialog" aria-label="Deals" hidden></section>
+<section class="phimp sheet" id="phImpact" role="dialog" aria-label="Impact" hidden></section>
+<section class="pause" id="pause" role="dialog" aria-modal="true" aria-label="Paused" hidden></section>
+<div class="turn" id="turn" role="alert"></div>
 <div class="count" id="count" aria-hidden="true" hidden></div>
 <div class="sr-only" id="live" aria-live="polite"></div>
 <script src="src/engine/hexworld.js"></script>

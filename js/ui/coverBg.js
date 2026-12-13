@@ -8,7 +8,7 @@ const D = Math.PI / 180;
 const FUNDERS = [[-77, 39], [4, 51], [116, 40], [77, 28], [46, 24], [149, -35], [-74, 41]];
 const ISLANDS = [[-61, 15], [-77, 18], [178, -18], [179, -8], [173, 1], [73, 3], [57, -20], [55, -4.6]];
 const ROUTES = [[0, 0], [1, 2], [2, 2], [3, 5], [4, 6], [5, 3], [6, 1], [1, 7], [2, 4], [6, 5], [0, 1], [3, 7], [5, 2]];
-const STORMS = [[-62, 16, 1.4], [172, -15, 1.5], [140, 14, 1.2], [88, 15, 0.9], [56, -18, 0.8]]; // lon, lat, size: Caribbean, Pacific ×2, Bay of Bengal, Madagascar
+const STORMS = [[-62, 16, 1.4], [172, -15, 1.5], [140, 14, 1.2], [178, -22, 0.9], [56, -18, 0.8]]; // lon, lat, size: Caribbean, Pacific ×2, Fiji, Madagascar
 
 /** title(): returns the title element to light up (it is re-rendered, so it is looked up each flash). */
 export function createCoverBg(canvas, title) {

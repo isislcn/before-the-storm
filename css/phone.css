@@ -1,0 +1,254 @@
+/* Phone layout (≤640 px, portrait). js/ui/phone.js sets body.phone at the same breakpoint.
+   The 3D world fills the screen; a status bar sits on top, the cards and the hold button at the bottom. */
+
+/* Shared by every size: the pause overlay, the turn-your-phone note. */
+.evmara .q{margin:0;font-size:13.5px;line-height:1.45}
+.pause{position:fixed;inset:0;z-index:80;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;padding:24px;
+  background:rgba(3,8,18,.8);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+.pause .presume{display:flex;flex-direction:column;align-items:center;gap:6px;min-width:260px;padding:26px 28px;border-radius:18px;cursor:pointer;
+  background:rgba(10,28,48,.85);border:1px solid rgba(110,231,220,.35);color:#e6f4f7;font:inherit}
+.pause .pt{font-size:26px}
+.pause .ps{font-size:13px;color:var(--muted2)}
+.pause .pr{margin-top:8px;padding:10px 18px;border-radius:999px;background:var(--accent);color:#04201d;font-weight:700;font-size:15px}
+.pause .plinks{display:flex;flex-wrap:wrap;justify-content:center;gap:8px}
+.pause .plinks .btn2{min-height:44px;display:inline-flex;align-items:center;padding:0 14px}
+.turn{display:none}
+@media (orientation:landscape) and (max-height:500px) and (pointer:coarse){
+  .turn{display:flex;position:fixed;inset:0;z-index:100;flex-direction:column;align-items:center;justify-content:center;gap:8px;padding:24px;text-align:center;
+    background:#040c18;color:#e6f4f7}
+  .turn .h{font-size:22px;margin:0}
+  .turn p{margin:0;color:var(--muted2)}
+  .turn::before{content:"";width:46px;height:74px;border:3px solid var(--accent);border-radius:10px;margin-bottom:10px;animation:turnme 2.4s ease-in-out infinite}
+}
+@keyframes turnme{0%,30%{transform:rotate(-90deg)}60%,100%{transform:rotate(0)}}
+
+@media (max-width:640px){
+  /* ---------- cover, story, picker ---------- */
+  .cover .ctitle{font-size:clamp(30px,10vw,40px);letter-spacing:.02em;white-space:normal;line-height:1.05}
+  .cover .csub{font-size:10.5px;letter-spacing:.12em;white-space:normal}
+  .cover .hook{font-size:19px;line-height:1.35;padding:0 6px}
+  .cover .cchips{gap:6px;justify-content:center}
+  .cover .cchips li{font-size:12px;padding:6px 10px}
+  .cover .cbtns{flex-direction:column;align-items:stretch;width:100%;max-width:340px;margin-left:auto;margin-right:auto}
+  .cover .cbtns > *{width:100%;min-height:52px;justify-content:center}
+  .cover .hint{display:none}
+  .phone:not(.in-game) .top .rounds,.phone:not(.in-game) .top .timer{display:none}
+  .cover .fine{font-size:11.5px;padding:0 10px}
+  .cover .inner{padding:72px 16px 24px;max-width:100%}
+  .picker .chips,.brief .hs-gloss{display:none} /* phone: no phase-time chips on the role page, no Glossary button by How to play */
+
+  /* ---------- in a game: hide the laptop chrome ---------- */
+  .phone.in-game .top,.phone.in-game #phase,.phone #left,.phone #right,.phone #minimap,.phone #minimeters,.phone #rtab,
+  .phone #aiList,.phone #dealpops,.phone.in-game .foot,.phone #gaps{display:none!important}
+  .phone .beam .bn{display:none}
+  .phone.in-game{height:100vh;height:100dvh;overflow:hidden;display:block;padding:0}
+  .phone #world{position:fixed!important;inset:0!important;width:100%!important;height:100%!important;border-radius:0;order:0}
+  .phone .vignette{display:block}
+  .phone .beams{display:block}
+
+  /* status bar: Round 1 of 3 · Deal ●●○○ · 0:24 ⏸ / you · players' dots · deals */
+  .phtop{position:fixed;left:0;right:0;top:0;z-index:20;padding:calc(4px + env(safe-area-inset-top)) 10px 4px 14px;
+    background:rgba(6,16,32,.8);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border-bottom:1px solid rgba(110,231,220,.14)}
+  .phtop .l1,.phtop .l2{display:flex;align-items:center;gap:8px;min-height:44px}
+  .phtop .l1{justify-content:space-between}
+  .phtop .st{display:flex;align-items:center;gap:6px;font-size:14px;font-weight:600;color:#e6f4f7;white-space:nowrap}
+  .phtop .st b{color:var(--warn)}
+  .phtop .sep{color:var(--muted2)}
+  .phtop .pp i{display:inline-block;width:7px;height:7px;border-radius:50%;margin-right:3px;border:1.5px solid var(--warn);box-sizing:border-box}
+  .phtop .pp i.on{background:var(--warn)}
+  .phtop .ck{font-family:var(--head);font-variant-numeric:tabular-nums;color:var(--warn);min-width:34px}
+  .phtop .pz{width:44px;height:44px;flex:none;display:flex;align-items:center;justify-content:center;border-radius:12px;cursor:pointer;
+    background:rgba(255,255,255,.06);border:1px solid rgba(110,231,220,.25);color:#e6f4f7}
+  .phtop .l2{border-top:1px solid rgba(255,255,255,.06)}
+  .phtop .mine{display:flex;align-items:center;gap:6px;font-size:13px;font-weight:700;color:var(--c);white-space:nowrap}
+  .phtop .mine i{width:10px;height:10px;border-radius:3px;background:var(--c)}
+  .phtop .pdots{display:flex;align-items:center;gap:6px;flex:1;min-width:0}
+  .phtop .pdots .pdot{width:13px!important;height:13px!important;min-width:0!important;min-height:0!important;margin:0!important;border-radius:50%;border:2px solid var(--c);box-sizing:border-box;flex:none;padding:0;background:transparent}
+  .phtop .pdots .pdot.on{background:var(--c)}
+  .phtop .pdots .pdot.offer{animation:pdflash 1s ease-in-out infinite}
+  @keyframes pdflash{0%,100%{background:var(--c);box-shadow:0 0 0 0 var(--c)}50%{background:transparent;box-shadow:0 0 0 4px rgba(251,191,36,.35)}}
+
+  /* news bar under the status bar: the disaster on line 1, the event headline (or what is happening) on line 2.
+     The whole bar is the button that brings the event card back. */
+  .phone #clip{position:fixed!important;left:10px!important;right:10px!important;top:calc(98px + env(safe-area-inset-top))!important;z-index:5;margin:0!important;width:auto!important}
+  .phone #clip .mbox,.phone #clip .ntab,.phone #clip .lab .sep{display:none}
+  .phone #clip .nbox{min-height:48px;padding:7px 12px}
+  .phone #clip .nbox .lab{display:flex;flex-wrap:wrap;align-items:baseline;column-gap:6px;row-gap:2px;white-space:normal;font-size:12px;line-height:1.35}
+  .phone #clip .lab .evh,.phone #clip .lab .st{flex-basis:100%;font-size:14px;white-space:normal;overflow:visible}
+  .phone #clip.has-ev .lab .st{display:none}
+  .phone #clip .lab .evh{color:#f5c18c}
+  .phone #clip button.nbox::after{content:"›";flex:none;font-size:22px;line-height:1;color:#f5c18c;padding-left:6px}
+
+  /* after the news, the map steps aside: the round goes on over a calm background */
+  .phone.nomap #world,.phone.nomap #beams,.phone.nomap #pings{visibility:hidden}
+  .phone.nomap{background:radial-gradient(120% 80% at 50% 20%,#0d2a44 0%,#071526 55%,#040c18 100%)}
+  /* the cards only in Decide */
+  .phone.in-game:not([data-ph=decide]) #dock{display:none!important}
+
+  /* cards: one at a time, swipe sideways; the neighbours peek in at the edges */
+  .phone #dock{position:fixed!important;left:0!important;right:0!important;bottom:0!important;z-index:6;margin:0!important;width:auto!important;display:block}
+  .phone #tray{border-radius:18px 18px 0 0;padding:10px 0 calc(10px + env(safe-area-inset-bottom));gap:8px;border-left:0;border-right:0;border-bottom:0;
+    background:rgba(6,16,32,.72);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+  .phone #tray .hd{order:2;flex-direction:column;align-items:stretch;gap:8px;padding:0 14px}
+  .phone #tray .hd > div:first-child{min-width:0}
+  .phone #tray .hd .h{display:none}
+  .phone #tray .hd .note{font-size:12px;text-align:center}
+  .phone #tray .deals{display:flex;flex-wrap:nowrap;overflow-x:auto;gap:6px;align-items:center;scrollbar-width:none}
+  .phone #tray .deals .muted{display:none}
+  .phone #tray .dchip{min-height:40px;flex:none}
+  .phone #tray .hbtns{width:100%}
+  .phone #tray .tbody{order:1}
+  .phone #tray .cards{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;padding:2px 8vw 4px;scrollbar-width:none;-webkit-overflow-scrolling:touch;grid-template-columns:none}
+  .phone #tray .cards::-webkit-scrollbar,.phone #tray .deals::-webkit-scrollbar{display:none}
+  .phone #tray .card{flex:0 0 84vw;scroll-snap-align:center;min-height:178px;padding:14px 14px 12px;gap:6px;transition:opacity .2s,transform .2s}
+  .phone #tray .card:not(.inview){opacity:.5;transform:scale(.96)}
+  .phone #tray .card .t{font-size:16px}
+  .phone #tray .card .d{display:block;font-size:13px;line-height:1.42}
+  .phone #tray .card .rt{margin-top:auto}
+  /* three dots under the cards: which choice is in view (tap one to jump to it) */
+  .phone #tray .cdots{display:flex;justify-content:center;gap:2px;margin-top:2px}
+  .phone #tray .cdots button{width:28px;height:28px;padding:0;border:0;background:transparent;cursor:pointer;display:flex;align-items:center;justify-content:center}
+  .phone #tray .cdots button::before{content:"";width:8px;height:8px;border-radius:50%;background:rgba(255,255,255,.3);transition:width .2s,background .2s}
+  .phone #tray .cdots button[aria-current]::before{width:22px;border-radius:5px;background:var(--accent)}
+  .phone #tray [data-act=lock]{width:100%;height:52px!important;border-radius:14px!important;font-size:15px!important}
+
+  /* Decide fills the screen under the news bar: the ask, the cards, Mara's reaction, the dots, Lock in */
+  .phone[data-ph=decide] #dock{top:calc(var(--nb2, var(--nb, 150px)) + 8px)!important}
+  .phone[data-ph=decide] #tray{height:100%;box-sizing:border-box;display:flex;flex-direction:column;border-radius:18px 18px 0 0;padding-top:14px}
+  .phone #tray .phask{order:0;padding:0 16px}
+  .phone #tray .phask .h{margin:0;font-size:20px;color:var(--warn)}
+  .phone #tray .phask p{margin:3px 0 0;font-size:12.5px;line-height:1.4;color:var(--muted2)}
+  .phone[data-ph=decide] #tray .tbody{flex:1;min-height:0;display:flex;flex-direction:column;justify-content:center;gap:10px;overflow-y:auto}
+  .phone[data-ph=decide] #tray .hd .note{display:none}
+  .phone #tray .card .t{font-size:17px}
+  .phone #tray .card .d{font-size:14px}
+  .phone #tray .phm{display:flex;align-items:flex-start;gap:10px;margin:0 16px;padding:10px 14px 10px 8px;border-radius:14px;background:rgba(10,28,48,.85);border:1px solid rgba(110,231,220,.25);position:relative}
+  .phone #tray .phm::before{content:"";position:absolute;left:28px;top:-7px;width:12px;height:12px;background:#0b1f35;border-left:inherit;border-top:inherit;transform:rotate(45deg)}
+  .phone #tray .phm:empty{display:none}
+  .phone #tray .phm .f{flex:none;line-height:0}
+  .phone #tray .phm p{margin:0;flex:1;min-width:0;font-size:14px;line-height:1.45;color:#e6f4f7}
+
+  /* landing page: just the game buttons (no Glossary / How to play) */
+  .phone.on-cover .top .toplinks [data-act=gloss],.phone.on-cover .top .toplinks a[href="how-to-play.html"],.phone .cover [data-act=cover-howto]{display:none}
+
+  /* the deal you took: its own bar under the news bar */
+  .phtaken{position:fixed;left:10px;right:10px;top:calc(var(--nb, 150px) + 6px);z-index:6;display:flex;align-items:flex-start;gap:8px;padding:8px 12px;border-radius:12px;
+    background:rgba(94,234,212,.12);border:1px solid rgba(94,234,212,.45);font-size:12.5px;line-height:1.4;color:#e6f4f7}
+  .phtaken b{color:var(--accent)}
+  .phtaken .ic{flex:none;line-height:0;padding-top:1px}
+
+  /* bottom sheets: Mara, the event card, deals, the impact screen. Translucent background, solid text. */
+  .phone .mara.bubble{display:none!important}
+  .phone #mara{position:fixed!important;left:0!important;right:0!important;bottom:0!important;top:auto!important;width:auto!important;max-height:62vh!important;overflow:auto;
+    transform:none!important;margin:0!important;z-index:30;border-radius:18px 18px 0 0;padding:16px 16px calc(16px + env(safe-area-inset-bottom));display:flex;gap:12px;align-items:flex-start;
+    background:rgba(8,22,40,.8);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+  .phone #mara .face svg{width:52px;height:52px}
+  .phone #mara .face span{display:none}
+  .phone #mara .act button{width:100%;min-height:48px}
+
+  .phone #event{position:fixed!important;left:10px!important;right:10px!important;top:calc(var(--nb, 150px) + 8px)!important;bottom:auto!important;width:auto!important;max-height:calc(100dvh - var(--nb, 150px) - 18px)!important;overflow:auto;
+    transform:none!important;margin:0!important;z-index:40;display:block;border-radius:16px;padding:18px 16px 0;background:#f5c18c;animation:phdrop .25s ease-out}
+  @keyframes phdrop{from{opacity:0;transform:translateY(-10px)}to{opacity:1;transform:none}}
+  .phone #event .evmara{background:rgba(42,23,8,.08);border-color:rgba(42,23,8,.2)}
+  .phone #event .evside{display:flex;flex-direction:column-reverse;gap:12px;margin-top:12px}
+  .phone #event .evgo{position:sticky;bottom:0;width:100%;min-height:52px;margin:0 0 12px;z-index:2}
+  .phone #event .evmara{flex-direction:row;align-items:flex-start;gap:10px;flex-wrap:nowrap}
+  .phone #event .evmara svg{width:44px;height:44px;flex:none}
+  .phone #event .evmara .who{display:none}
+  .phone #event .evmara .q{color:#2a1708}
+
+  .phdeal{position:fixed;left:10px;right:10px;top:calc(var(--nb, 150px) + 8px);z-index:32;max-height:calc(100dvh - var(--nb, 150px) - 18px);overflow:auto;padding:14px;border-radius:16px;
+    background:rgba(8,22,40,.88);border:1px solid rgba(251,191,36,.45);animation:phdrop .25s ease-out}
+  .phdeal .h{display:flex;align-items:center;gap:8px;font-size:17px;margin:0;color:var(--warn)}
+  .phdeal .ds{margin:4px 0 10px;font-size:12px;color:var(--muted2)}
+  .phdeal .nodeal{width:100%;min-height:48px;margin-top:4px;justify-content:center}
+  .phdeal .drow{display:flex;align-items:center;gap:10px;padding:10px 10px 10px 12px;margin-bottom:8px;border-radius:12px;border-left:4px solid var(--c);background:rgba(255,255,255,.05)}
+  .phdeal .dt{flex:1;min-width:0;display:flex;flex-direction:column;gap:3px}
+  .phdeal .who{font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--c)}
+  .phdeal .dt b{font-size:14px;line-height:1.3}
+  .phdeal .dd{font-size:12px;color:var(--muted2);line-height:1.35}
+  .phdeal .take{flex:none;min-height:44px;min-width:64px}
+
+  .phimp{position:fixed;inset:0;z-index:34;overflow:auto;padding:calc(18px + env(safe-area-inset-top)) 18px calc(18px + env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:12px;
+    background:rgba(5,14,28,.78);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+  .phimp .kicker{margin:0;color:var(--warn)}
+  .phimp .isub{margin:-6px 0 0;font-size:13px;color:var(--muted2)}
+  .phimp .isq{position:relative;align-self:center;width:min(58vw,220px);aspect-ratio:1;display:grid;grid-template-columns:1fr 1fr;gap:2px;border-radius:12px;overflow:hidden;background:#04101e;flex:none}
+  .phimp .isq .q{position:relative;display:flex;align-items:flex-start;padding:6px;font-style:normal;font-size:10.5px;font-weight:800;line-height:1.15;color:#06121f}
+  .phimp .isq .q::before{content:"";position:absolute;inset:0;background:var(--qc);opacity:.9}
+  .phimp .isq .q span{position:relative}
+  .phimp .iarrow{position:absolute;inset:0;width:100%;height:100%;z-index:1;overflow:visible}
+  .phimp .iarrow line{stroke:#fff;stroke-width:2.2;stroke-linecap:round;stroke-dasharray:1;stroke-dashoffset:1;filter:drop-shadow(0 0 2px rgba(0,0,0,.8))}
+  .phimp .iarrow.on line{stroke-dashoffset:0;transition:stroke-dashoffset 1.2s cubic-bezier(.3,.7,.3,1)}
+  .phimp .isq .q:nth-child(n+3){align-items:flex-end}
+  .phimp .isq .dot,.phimp .isq .ghost{position:absolute;width:18px;height:18px;margin:0 0 -9px -9px;border-radius:50%;transition:left 1.2s cubic-bezier(.3,.7,.3,1),bottom 1.2s cubic-bezier(.3,.7,.3,1)}
+  .phimp .isq .dot{z-index:2;background:#fff;border:3px solid #06121f;box-sizing:border-box;box-shadow:0 0 0 3px rgba(255,255,255,.6),0 0 14px rgba(0,0,0,.6)}
+  .phimp .isq .ghost{z-index:2;border:2px dashed #06121f;background:rgba(255,255,255,.5);box-sizing:border-box}
+  .phimp .ibars{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:9px}
+  .phimp .ibars li{display:grid;grid-template-columns:1fr 44px;grid-template-areas:"h d" "b d";column-gap:8px;row-gap:3px;align-items:center}
+  .phimp .bh{grid-area:h;font-size:12.5px;font-weight:600}
+  .phimp .bar{grid-area:b;height:8px;border-radius:5px;background:rgba(255,255,255,.1);overflow:hidden}
+  .phimp .bar i{display:block;height:100%;border-radius:5px;transition:width 1.2s cubic-bezier(.3,.7,.3,1)}
+  .phimp .dv{grid-area:d;text-align:right;font-family:var(--head);font-size:15px;font-variant-numeric:tabular-nums;color:var(--muted2)}
+  .phimp .dv.up{color:#5eead4}.phimp .dv.dn{color:#fca5a5}
+  .phimp .hidcost{margin:0;font-size:12.5px}
+  .phimp .igoal{padding:10px 12px;border-radius:12px;background:rgba(255,255,255,.05);border-left:3px solid var(--c)}
+  .phimp .igoal .gk{font-size:10.5px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--c)}
+  .phimp .igoal p{margin:2px 0 8px;font-size:12.5px;line-height:1.4;color:var(--muted2)}
+  .phimp .im{display:flex;gap:10px;align-items:flex-start;padding:10px;border-radius:14px;background:rgba(255,255,255,.05)}
+  .phimp .im p{margin:0;font-size:14px;line-height:1.45}
+  .phimp .inext{margin-top:auto;min-height:52px;width:100%;font-size:15px}
+
+  /* scroll hint: a soft fade at the bottom edge plus a "↓ more" chip */
+  .phone .scrolly::after{content:attr(data-more);position:sticky;bottom:0;display:flex;align-items:flex-end;justify-content:center;height:54px;margin-top:-54px;padding-bottom:8px;
+    pointer-events:none;font:700 12px var(--body);color:var(--warn);background:linear-gradient(rgba(8,22,40,0),rgba(8,22,40,.95) 70%)}
+  .phone #event.scrolly::after{bottom:64px;color:#7c2d12;background:linear-gradient(rgba(245,193,140,0),rgba(245,193,140,.96) 70%)}
+
+  /* debrief: three swipeable pages with tabs on top */
+  .phone #end{position:fixed!important;inset:0!important;width:auto!important;max-height:none!important;margin:0!important;transform:none!important;z-index:20;border-radius:0;padding:0!important;
+    display:flex;flex-direction:column;overflow:hidden}
+  .phone #end .ptabs{display:flex;gap:4px;padding:calc(8px + env(safe-area-inset-top)) 10px 8px;border-bottom:1px solid rgba(255,255,255,.08)}
+  .phone #end .ptabs button{flex:1;min-height:44px;border-radius:10px;border:1px solid transparent;background:transparent;color:var(--muted2);font:600 12.5px var(--body);cursor:pointer}
+  .phone #end .ptabs button[aria-selected=true]{background:rgba(94,234,212,.14);border-color:rgba(94,234,212,.4);color:var(--accent)}
+  .phone #end .pgs{flex:1;display:flex;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scrollbar-width:none}
+  .phone #end .pgs::-webkit-scrollbar{display:none}
+  .phone #end .pg{flex:0 0 100%;scroll-snap-align:start;overflow-y:auto;padding:16px 16px calc(20px + env(safe-area-inset-bottom));box-sizing:border-box;display:flex;flex-direction:column;gap:12px}
+  .phone #end .pg .name{font-size:28px;margin:0}
+  .phone #end .pg .otext{white-space:normal}
+  .phone #end .pg ol,.phone #end .pg ul.five{margin:0}
+  .phone #end .acts{display:flex;flex-direction:column;gap:8px;margin-top:6px}
+  .phone #end .acts > *{min-height:48px;justify-content:center;display:flex;align-items:center}
+  .phone #end .wbox .wrow{display:block}
+  .phone #end .wbox .wrow > b{display:block;margin-bottom:2px}
+  .phone #end .wbox .term{display:block}
+  .phone #end .pnext{margin-top:auto;align-self:flex-end;min-height:44px;padding:0 16px}
+
+  /* the wildcard: after the 4 s flash it becomes a bottom sheet (story + choices) so the sea scene stays visible above */
+  .phone #wildcard.mini .wild{left:0!important;right:0!important;top:auto!important;bottom:0!important;max-height:58vh!important;overflow:auto;border-radius:18px 18px 0 0;
+    padding-bottom:env(safe-area-inset-bottom)}
+  .phone #wildcard.mini .in{flex-direction:column;align-items:stretch;padding:12px 14px 14px;gap:8px}
+  .phone #wildcard.mini .clock{flex-direction:row;align-self:flex-start}
+  .phone #wildcard.mini .main{flex-direction:column;align-items:stretch;gap:8px}
+  .phone #wildcard.mini h2{display:block!important;font-size:16px;flex:none}
+  .phone #wildcard.mini .bd{display:block!important;font-size:13px;line-height:1.45}
+  .phone #wildcard.mini .opts{display:flex;flex-direction:column;gap:6px}
+  .phone #wildcard.mini .opts button{min-height:48px;justify-content:center;text-align:left}
+  .phone #wildcard.mini .opts .t{font-size:13.5px}
+  /* the wildcard result */
+  .phone .wild .opts button{min-height:48px}
+  .phone #wildfx{position:fixed!important;left:10px!important;right:10px!important;top:auto!important;bottom:calc(12px + env(safe-area-inset-bottom))!important;width:auto!important;max-height:calc(100dvh - 120px);overflow:auto;z-index:9}
+  .phone #wildfx .wnext{width:100%;min-height:48px;justify-content:center}
+
+  /* guide tip fits the phone */
+  .phone .gtip{max-width:calc(100vw - 24px)}
+  .phone .count{font-size:120px}
+}
+
+/* The stacked (<900 px) layout makes every top-level element static; these layers stay fixed. */
+#pause,#turn{position:fixed!important;inset:0!important;width:auto!important;max-height:none!important;margin:0!important;transform:none!important}
+@media (max-width:640px){
+  #phTop{position:fixed!important;left:0!important;right:0!important;top:0!important;width:auto!important;margin:0!important}
+  #phTaken{position:fixed!important;left:10px!important;right:10px!important;top:calc(var(--nb, 150px) + 6px)!important;width:auto!important;margin:0!important}
+  #phDeal{position:fixed!important;left:10px!important;right:10px!important;top:calc(var(--nb, 150px) + 8px)!important;bottom:auto!important;width:auto!important;max-height:calc(100dvh - var(--nb, 150px) - 18px)!important;margin:0!important}
+  #phImpact{position:fixed!important;inset:0!important;width:auto!important;max-height:none!important;margin:0!important}
+}

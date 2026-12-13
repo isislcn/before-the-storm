@@ -1,18 +1,26 @@
 // Decision tray: round title, news/phase note, 3 decision cards (or "who gained what"), main button.
-import { esc, fill, patch, pills, termLine } from './dom.js';
-import { whoGained, isLastRound, dealOf, deckOf, offerFrom } from '../state.js';
+import { esc, fill, patch, pills, termLine, dealIcon } from './dom.js';
+import { whoGained, isLastRound, dealOf, deckOf, offerFrom, meters } from '../state.js';
+import { previous, delta } from './status.js';
 import { dealOffers } from './aiList.js';
 
 function whoHtml(C, state) {
   const ui = C.ui.who, w = whoGained(state), picks = state.aiPicks[state.round] || {};
   const row = g => {
     const x = w[g], items = x.gains.map(f => `<span class="pill g">${esc(f.a)} ${esc(f.n)}</span>`).join(' ') +
-      (x.costs.length ? ` <span class="muted">${esc(ui.cost)}</span> ` + x.costs.map(f => `<span class="pill b">${esc(f.a)} ${esc(f.n)}</span>`).join(' ') : '');
-    return `<div class="row"><b>${esc(ui.rows[g])}</b>${items || `<span class="muted">${esc(ui.nothing)}</span>`}</div>`;
+      '';
+    const costs = x.costs.length ? `<span class="costs"><span class="cl">${esc(ui.cost)}</span>${x.costs.map(f => `<span class="pill b">${esc(f.a)} ${esc(f.n)}</span>`).join(' ')}</span>` : '';
+    return `<div class="row"><b>${esc(ui.rows[g])}</b>${items || `<span class="muted">${esc(ui.nothing)}</span>`}${costs}</div>`;
   };
   const deal = (state.deals || [])[state.round];
-  const ai = C.roles.filter(r => picks[r.id] != null).map(r => `<li>${fill(esc(ui.ai_row), { name: `<b>${esc(r.name)}</b>`, t: esc(((r.id === deal && offerFrom(state, r.id)) || deckOf(r, state.round, state.seed)[picks[r.id]]).t) })}${r.id === deal ? ` <span class="pill g">${esc(ui.deal)}</span>` : ''}</li>`).join('');
-  return `<div class="gained" aria-label="${esc(ui.title)}"><span class="kicker">${esc(ui.title)}</span>` +
+  const ai = C.roles.filter(r => picks[r.id] != null && !r.merged).map(r => `<li>${fill(esc(ui.ai_row), { name: `<b>${esc(r.name)}</b>`, t: esc(((r.id === deal && offerFrom(state, r.id)) || deckOf(r, state.round, state.seed)[picks[r.id]]).t) })}${r.id === deal ? ` <span class="pill g">${esc(ui.deal)}</span>` : ''}</li>`).join('');
+  // The hidden cost of the player's own move (tempting cards show only their upside until now).
+  const mine = state.picks[state.round] != null ? deckOf(C.roles.find(r => r.id === state.role), state.round, state.seed)[state.picks[state.round]] : null;
+  const hid = mine && mine.hidden && mine.hidden.length ? `<div class="hidcost" role="note"><b>⚠ ${esc(ui.hidden)}:</b> ${mine.hidden.map(f => `<span class="pill b">${esc(f.a)} ${esc(f.n)}</span>`).join(' ')}</div>` : '';
+  // Your private goal this round: your two meters, with the change since the round began.
+  const R = C.roles.find(r => r.id === state.role), m = meters(state).mine, pm = (previous(state) || { mine: [] }).mine;
+  const goal = `<div class="row goal" style="--c:${R.color}"><b>${esc(ui.goal)}</b>${R.m.map((n, i) => `<span class="gm">${esc(n)} <b>${m[i]}</b> ${delta(m[i], pm[i]) || '<span class="dl">±0</span>'}</span>`).join('')}</div>`;
+  return `<div class="gained" aria-label="${esc(ui.title)}">${hid}${goal}<span class="kicker">${esc(ui.title)}</span>` +
     ['islands', 'funders', 'market'].map(row).join('') +
     `<details data-k="who-ai"><summary>${esc(ui.ai_title)}</summary><ul>${ai}</ul></details></div>`;
 }
@@ -22,10 +30,10 @@ function dealStrip(C, state) {
   const ui = C.ui.tray, taken = dealOf(state);
   if (taken != null) {
     const r = C.roles.find(x => x.id === taken);
-    return `<div class="deals done"><span class="pill g">${esc(fill(ui.deal_taken, { name: r.name }))}</span></div>`;
+    return `<div class="deals done"><span class="pill g">${dealIcon(12)} ${esc(fill(ui.deal_taken, { name: r.name }))}</span></div>`;
   }
   const offers = dealOffers(C, state);
-  return `<div class="deals"><span class="lbl">${esc(ui.deal_lbl)}</span>` +
+  return `<div class="deals"><span class="lbl">${dealIcon(14)} ${esc(ui.deal_lbl)}</span>` +
     offers.map(r => `<button type="button" class="dchip" data-act="ai" data-id="${r.id}" data-k="dchip-${r.id}" style="--c:${r.color}">${esc(r.short || r.name)} →</button>`).join('') +
     `<span class="muted">${esc(ui.deal_more)}</span></div>`;
 }
@@ -43,10 +51,10 @@ export function renderTray(el, C, state) {
       const on = state.sel === i;
       return `<button type="button" class="card${locked && !on ? ' dim' : ''}" data-act="card" data-i="${i}" data-k="card-${i}" aria-pressed="${on}"${canPick ? '' : ' disabled'}>` +
         `<span class="t">${esc(d.t)}</span><span class="d">${esc(d.d)}</span>` +
-        `<span class="rt">${esc(d.term)}</span><span class="fx">${pills(d.fx)}</span></button>`;
+        `<span class="fx">${pills(d.fx)}</span><span class="rt">${esc(d.term)}</span></button>`;
     }).join('') + `</div>`;
-  const evBtn = rd.event && ph !== 'cartoon' ? `<button type="button" class="btn2 evbtn" data-act="event-open" data-k="event-open">${esc(C.ui.event.reopen)}</button>` : '';
+  el.classList.toggle('glassy', canPick); // deal/decide: cards float over the map, translucent until picked
   const changed = patch(el, `<div class="hd"><div><div class="h">${esc(fill(ui.title, { n: state.round + 1, years: rd.years, name: R.name }))}</div>` +
-    (ph === 'deal' ? dealStrip(C, state) : `<div class="note">${esc(note)}</div>`) + `</div><div class="hbtns">${evBtn}${btn}</div></div>${body}`);
+    (ph === 'deal' ? dealStrip(C, state) : `<div class="note">${esc(note)}</div>`) + `</div><div class="hbtns">${btn}</div></div><div id="trayBody" class="tbody">${body}</div>`);
   if (changed && open) { const d = el.querySelector('details'); if (d) d.open = true; }
 }

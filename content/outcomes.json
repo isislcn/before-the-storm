@@ -15,28 +15,28 @@
       "color": "#5eead4",
       "mara": "My boat, my house, my phone: all covered. And our islands decide the rules.",
       "text": "Money and know-how were shared, and islands kept control of their own data. When disaster hits, the cash reaches families in days.",
-      "source": "NYU × UNOSSC foresight paper"
+      "source": "The foresight paper"
     },
     "tl": {
       "name": "Fragmented Patchwork",
       "color": "#f6ad55",
       "mara": "Fiji is covered. My cousins in Comoros still wait for help after every storm.",
       "text": "Islands built real skills, but money stayed thin and uneven. Some islands are covered; others are still waiting for help.",
-      "source": "NYU × UNOSSC foresight paper"
+      "source": "The foresight paper"
     },
     "br": {
       "name": "Managed Dependency",
       "color": "#b794f4",
       "mara": "We are insured, on paper. But when the insurance doesn’t pay out, nobody here can ask why.",
       "text": "Money arrived, but on other people’s terms. Islands can’t check the models that decide when they get paid.",
-      "source": "NYU × UNOSSC foresight paper"
+      "source": "The foresight paper"
     },
     "bl": {
       "name": "Retrenchment & Exposure",
       "color": "#fb7185",
       "mara": "Every storm, we borrow again. The help comes late, if it comes.",
       "text": "Money dried up and skills drained away. Disasters are paid for after the fact, with emergency loans and slow aid.",
-      "source": "Our 4th scenario, extending the paper’s cost of inaction"
+      "source": "A future in the foresight paper"
     }
   }
 }

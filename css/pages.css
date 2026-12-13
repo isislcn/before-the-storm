@@ -352,3 +352,6 @@
 .scard .abbr{margin-top:3px!important}
 #ask .wfoot{margin-top:16px}
 .gloss-wrap details > .abbr{padding:0 16px 12px}
+
+.finding strong{color:var(--warn);font-weight:700}
+.finding cite{display:block;margin-top:8px;font:italic 500 14px/1.3 var(--body,inherit);color:var(--muted)}

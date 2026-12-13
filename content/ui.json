@@ -1,8 +1,8 @@
 {
   "_note": "Button labels and short UI strings. {name}-style placeholders are filled in by the code. *text* = italic, **text** = bold.",
   "title": "Before the Storm",
-  "subtitle": "A scenario simulation · Toward 2040",
-  "footer": "Based on *Financing Resilience Toward 2040*, NYU Center for Global Affairs × UNOSSC, November 2026",
+  "subtitle": "A futures simulation · Toward 2040",
+  "footer": "Based on the foresight paper [*Financing Resilience Toward 2040* ↗](insights.html)",
   "load_error": "The game content could not load. Open this folder through a web server (VS Code Live Server, or python3 -m http.server) rather than double-clicking the file.",
   "nav": {
     "howto": "How to play",
@@ -15,7 +15,7 @@
     "cartoon": "Climate News",
     "deal": "Deal window",
     "decide": "Decide",
-    "disaster": "Impact + debrief",
+    "disaster": "Impact",
     "wildcard": "Wildcard",
     "debrief": "Debrief"
   },
@@ -44,24 +44,30 @@
   },
   "role": {
     "you_play": "You play",
-    "change": "Change role",
+    "fold": "Fold your card",
+    "unfold": "Show your goal and scores",
     "confirm_change": "Leave this game and pick a new role? This game will be lost."
   },
   "ai": {
-    "title": "AI players",
-    "sub": "7 agents · click one to see its offer",
+    "title": "Players",
+    "sub": "7 agents · {deal} = offering you a deal (see the map)",
     "locked": "AI · locked in",
     "picked": "AI · picked",
     "offer_kicker": "{name} is likely to…",
     "close": "Close",
     "take": "Take this deal",
+    "details": "Details",
     "taken": "Deal taken ✓",
     "one_deal": "You already took a deal this round.",
     "deal_status": "AI · deal with you",
     "offer_badge": "Deal offer",
     "deal_kicker": "{name} offers you a deal",
     "offering": "AI · offering you a deal",
-    "ready": "AI · ready"
+    "ready": "AI · ready",
+    "fold_open": "Show AI players",
+    "fold_close": "Hide AI players",
+    "offering_n": "{n} deals",
+    "offering_1": "1 deal"
   },
   "map": {
     "title": "Where is 2040 heading?",
@@ -73,7 +79,28 @@
     "heading": "Heading for",
     "start_point": "S",
     "wild_point": "W",
-    "aria": "Future map. The world is at disaster finance {x}, island control {y}: heading for {q}."
+    "aria": "Future map. The world is at disaster finance {x}, island control {y}: heading for {q}.",
+    "fold": "Hide the side panel",
+    "mini": [
+      [
+        "Money for disaster recovery",
+        "Disaster finance on the table"
+      ],
+      [
+        "Islands in charge",
+        "Islands’ control of data and rules"
+      ],
+      [
+        "People covered",
+        "People covered before a disaster"
+      ],
+      [
+        "Gap between islands",
+        "Best- vs worst-covered island",
+        "shorter = fairer"
+      ]
+    ],
+    "unfold": "Show the 2040 map"
   },
   "meters": {
     "title": "World meters · all out of 100",
@@ -113,20 +140,23 @@
       "where": "8 player groups",
       "status": "Light beams mark each player group",
       "term": ""
-    }
+    },
+    "news": "Climate News"
   },
   "tray": {
     "title": "Round {n} · {years} · your move as {name}",
     "news": "Climate News: {news}",
     "deal_note": "Deal window: click an AI player to see its offer. You can take one deal per round.",
-    "decide_note": "Decide: pick one card, then lock it in.",
+    "decide_note": "Decide: each card shows what it does for you now. The cost shows after you lock in.",
     "locked_note": "Locked in. See how it landed, and how Mara fares.",
     "lock": "Lock in my move",
     "next": "Next round →",
     "see2040": "See 2040 →",
-    "deal_lbl": "🤝 Deal offers:",
+    "deal_lbl": "Deal offers:",
     "deal_more": "One deal per round.",
-    "deal_taken": "🤝 Deal with {name} ✓"
+    "deal_taken": "Deal with {name} ✓",
+    "fold": "Hide results ▾",
+    "unfold": "Show results ▴"
   },
   "who": {
     "title": "Who gained what",
@@ -135,11 +165,13 @@
       "funders": "Funders gained",
       "market": "Market gained"
     },
-    "cost": "cost",
+    "cost": "Cost:",
     "nothing": "Nothing new this round",
     "ai_title": "What the AI players did",
     "ai_row": "{name} → {t}",
-    "deal": "your deal"
+    "deal": "your deal",
+    "hidden": "Hidden cost of your move",
+    "goal": "Your private goal"
   },
   "mara": {
     "name": "Mara, a fisher on Kadavu, Fiji",
@@ -168,24 +200,39 @@
     "vote": "All 8 players vote now",
     "aria": "Wildcard: emergency session",
     "prep_good": "Wildcard · your round-{n} move helped: “{t}”",
-    "prep_bad": "Wildcard · your round-{n} move hurt: “{t}”"
+    "prep_bad": "Wildcard · your round-{n} move hurt: “{t}”",
+    "fx_kicker": "Your wildcard call",
+    "fx_x": "Disaster finance",
+    "fx_y": "Islands’ control",
+    "fx_prep": "Delayed effect of earlier moves",
+    "fx_none": "No earlier move prepared for this.",
+    "fx_next": "What Mara says ›"
   },
   "end": {
     "kicker": "It’s 2040 · your table reached",
-    "note_paper": "One of the three futures in the NYU × UNOSSC foresight paper.",
-    "note_ours": "This fourth future is our extension of the paper’s cost of inaction.",
     "mara": "Mara in 2040",
     "moves": "Your moves",
+    "later": "Later:",
     "round": "Round {n}",
     "wild": "Wildcard",
-    "five": "Five moves that hold up in every future",
-    "five_sub": "From the paper. ✓ = you made this move.",
+    "five": "Five no-regret moves",
+    "five_sub": "Each one builds islands’ ability to access, adapt and sustain the tools (see below). ✓ = you made this move.",
     "again": "Play again",
     "insights": "Insights · the research behind it",
-    "deal": "Deal"
+    "deal": "Deal",
+    "five_quote": "“SIDS do not lack **disaster-risk financing mechanisms**… they lack the ability to **access**, **adapt**, and **sustain** a growing toolkit of existing **pre-arranged** instruments.”",
+    "five_cite": "Foresight paper · Key Findings",
+    "five_quote_src": "Evidence & Solutions Brief, Key Findings",
+    "wild_title": "The wildcard",
+    "wild_call": "Your call",
+    "wild_effect": "Its effect on the world",
+    "wild_delay": "Delayed effect: moves that prepared for it (or didn’t)",
+    "wild_none": "None of your moves addressed it.",
+    "wild_skipped": "The wildcard did not come up in this game."
   },
   "howto": {
-    "back": "Run the scenario simulation →"
+    "back": "Run the futures simulation →",
+    "resume": "← Back to your game"
   },
   "insights_page": {
     "drivers": "Six drivers of change",
@@ -199,16 +246,16 @@
     "term": "Technical equivalent",
     "refs": "References",
     "cite": "Cite the paper",
-    "play": "Run the scenario simulation →",
-    "prev": "Previous scenario",
-    "next": "Next scenario",
+    "play": "Run the futures simulation →",
+    "prev": "Previous future",
+    "next": "Next future",
     "count": "{n} of {total}",
-    "deck": "Scenario cards",
+    "deck": "Future cards",
     "looks": "2040 looks like",
     "path": "How it happens",
     "watch": "Watch for",
     "illus": "Illustrative",
-    "avoid": "The scenario to avoid",
+    "avoid": "The future to avoid",
     "nav_hint": "Use ← → to move between cards",
     "now": "Now",
     "q": "Key uncertainty",
@@ -218,8 +265,8 @@
       "y": "Axis 2",
       "constraint": "Ceiling"
     },
-    "act_scn": "Shift toward Scenario 1",
-    "bridge": "From drivers to scenarios",
+    "act_scn": "Shift toward Future 1",
+    "bridge": "From drivers to futures",
     "ask": "For discussion",
     "shock": "The shock",
     "wild_tag": "Stress test",
@@ -245,7 +292,7 @@
   "cover": {
     "kicker": "A foresight game for small island states · 2026 → 2040",
     "title": "Before the Storm",
-    "hook": "The storms are coming. The money to recover has to be agreed before they hit. You have three rounds to get it there.",
+    "hook": "Storms are coming. Recovery money only moves fast if it’s agreed first. Three rounds to agree it.",
     "chips": [
       [
         "role",
@@ -264,11 +311,15 @@
         "See your 2040"
       ]
     ],
-    "start": "Start",
+    "start": "Full game",
     "howto": "How to play",
     "hint": "Click anywhere or press Enter to begin",
-    "fine": "You + 7 players · about 8 minutes · based on *Financing Resilience Toward 2040*, NYU Center for Global Affairs × UNOSSC",
-    "resume": "Resume your game"
+    "fine": "You + 7 players · based on the foresight paper [*Financing Resilience Toward 2040* ↗](insights.html)",
+    "resume": "Resume your game",
+    "build": "Built December 2026 · I. LI",
+    "start_sub": "8 roles · 3 rounds · ~8 min",
+    "quick": "Quick game",
+    "quick_sub": "5 roles · 3 rounds · ~4 min"
   },
   "brief": {
     "kicker": "Mara’s story",
@@ -302,7 +353,7 @@
       },
       {
         "h": "Deal, then decide",
-        "t": "Take up to one deal, then lock in one move. ↑ shows what it improves, ↓ what it costs."
+        "t": "Take up to one deal, then lock in one move. Cards show what a move does for you now; some costs only show after."
       },
       {
         "h": "See your 2040",
@@ -317,7 +368,8 @@
     "open": "Glossary",
     "title": "Glossary",
     "sub": "Plain words first, the technical term underneath.",
-    "close": "Close glossary"
+    "close": "Close glossary",
+    "back": "← Back to the game"
   },
   "guide": {
     "open": "Guide",
@@ -350,5 +402,47 @@
       }
     ]
   },
-  "ais": "Atlantic, Indian Ocean and South China Sea"
+  "ais": "Atlantic, Indian Ocean and South China Sea",
+  "phone": {
+    "_note": "Phone layout (≤640 px, portrait). Short labels for the status line, the deal sheet, the impact screen and the 3-page debrief.",
+    "round": "Round {n} of {total}",
+    "phases": {
+      "cartoon": "News",
+      "deal": "Deal",
+      "decide": "Decide",
+      "disaster": "Impact",
+      "wildcard": "Wildcard"
+    },
+    "players": "Players",
+    "deal_title": "Deals on the table",
+    "deal_sub": "You can take one deal per round. Each comes from the player in that colour.",
+    "deal_taken": "Deal agreed with {name}",
+    "take": "Take",
+    "no_deal": "No deal this round ›",
+    "ask": "Make your move",
+    "ask_sub": "Swipe to compare the 3 choices, then lock one in. Costs show after you lock in.",
+    "goal": "Your private goal",
+    "card_n": "Choice {n} of {total}",
+    "more": "↓ more",
+    "impact": "Round {n} · Impact",
+    "impact_sub": "Where your table moved the world this round.",
+    "hidden": "Hidden cost of your move",
+    "next": "Next round",
+    "see2040": "See your 2040",
+    "pages": [
+      "Your 2040",
+      "What holds up"
+    ],
+    "turn": "Turn your phone upright to play.",
+    "turn_sub": "Before the Storm is laid out for portrait on phones."
+  },
+  "pause": {
+    "btn": "Pause",
+    "title": "Paused",
+    "sub": "The clock stopped while you were away.",
+    "resume": "Tap to resume",
+    "guide": "Screen guide",
+    "gloss": "Glossary",
+    "howto": "How to play"
+  }
 }

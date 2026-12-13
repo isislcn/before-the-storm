@@ -8,10 +8,10 @@ export const PLACES = {
   pac: [[178, -18], [179, -8], [173, 1.5]],
   car: [[-77, 18], [-61.4, 15.4], [-59.5, 13.1]],
   ind: [[73, 3], [55.5, -4.6], [43.3, -11.7], [-23.6, 15.1]],
-  sth: [[105, 35], [78, 22], [50, 25]],
-  nth: [[10, 50], [-8, 39.5], [134, -25]],
-  mdb: [[-77, 39], [121, 14.6], [-4, 5.3]],
-  risk: [[8.5, 47.4], [-0.1, 51.5], [-64.8, 32.3]],
+  sth: [[105, 35], [78, 22], [50, 25], [-47.9, -15.8], [28, -26]],
+  nth: [[10, 50], [-8, 39.5], [134, -25], [174.8, -41.3]], // EU, Portugal, Australia, New Zealand
+  mdb: [[-77, 39], [121, 14.6], [-4, 5.3], [39.2, 21.5]],
+  risk: [[8.5, 47.4], [-0.1, 51.5], [-64.8, 32.3], [2.35, 48.85]], // Zurich, London, Bermuda, Paris (ESA: Earth-observation data)
   un: [[-74, 40.7]]
 };
 const STORMS = [[56, -17, 1], [168, -12, 1.2], [-58, 17, 1.1]];
@@ -43,7 +43,7 @@ export function createFlatMap(canvas, roles) {
       ctx.restore();
     }
     roles.forEach(r => {
-      const hot = on === r.id, pts = PLACES[r.id] || [];
+      const hot = on === r.id || (!!r.merged && on === r.merged), pts = PLACES[r.id] || []; // quick game: a seat lights its merged roles too
       pts.forEach(([lo, la]) => {
         const [x, y] = xy(lo, la);
         if (hot) {
@@ -57,12 +57,16 @@ export function createFlatMap(canvas, roles) {
         ctx.fillStyle = r.color; ctx.beginPath(); ctx.arc(x, y, hot ? 5 : 3.2, 0, 7); ctx.fill();
         ctx.globalAlpha = 1;
       });
-      if (hot && pts.length) { // name next to the first point
-        const [x, y] = xy(pts[0][0], pts[0][1]), right = x < W - 170;
+      if (on === r.id && pts.length) { // name next to the first point
+        // Label sits clear of the ripples (they reach ~24 px): up and to the side, on a see-through rounded tag with a short leader line.
+        const [x, y] = xy(pts[0][0], pts[0][1]), right = x < W - 190, up = y > 40;
         ctx.font = '600 13px Inter, system-ui, sans-serif'; ctx.textBaseline = 'middle';
-        const tw = ctx.measureText(r.name).width, bx = right ? x + 12 : x - 12 - tw - 12;
-        ctx.fillStyle = 'rgba(6,16,32,0.85)'; ctx.fillRect(bx, y - 11, tw + 12, 22);
-        ctx.fillStyle = r.color; ctx.fillText(r.name, bx + 6, y);
+        const tw = ctx.measureText(r.name).width, lx = right ? x + 30 : x - 30 - tw - 16, ly = up ? y - 30 : y + 30;
+        ctx.strokeStyle = r.color + '99'; ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(x + (right ? 6 : -6), y + (up ? -6 : 6)); ctx.lineTo(right ? lx : lx + tw + 16, ly); ctx.stroke();
+        ctx.fillStyle = 'rgba(6,16,32,0.5)'; ctx.beginPath();
+        if (ctx.roundRect) ctx.roundRect(lx, ly - 12, tw + 16, 24, 12); else ctx.rect(lx, ly - 12, tw + 16, 24);
+        ctx.fill(); ctx.strokeStyle = r.color + '66'; ctx.stroke();
+        ctx.fillStyle = r.color; ctx.fillText(r.name, lx + 8, ly);
       }
     });
   }

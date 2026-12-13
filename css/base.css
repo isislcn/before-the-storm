@@ -70,10 +70,13 @@ button{font-family:inherit;color:inherit}
   .logo,.navlink{height:40px}
   .page main{padding-top:12px}
 }
+@media (max-width:640px){.page .top{position:relative}}
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation-duration:0s!important;animation-iteration-count:1!important;transition-duration:0s!important}
 }
 /* "AIS" spelled out on hover or focus (js/ui/aisTip.js) */
 abbr.tip{position:relative;text-decoration:underline dotted rgba(255,255,255,.45);text-underline-offset:2px;cursor:help}
-abbr.tip:hover::after,abbr.tip:focus::after{content:attr(data-tip);position:absolute;left:50%;bottom:calc(100% + 6px);transform:translateX(-50%);z-index:50;white-space:nowrap;
+abbr.tip-old::after{content:attr(data-tip);position:absolute;left:50%;bottom:calc(100% + 6px);transform:translateX(-50%);z-index:50;white-space:nowrap;
   padding:5px 9px;border-radius:8px;background:#0b1d33;border:1px solid rgba(110,231,220,.4);color:#e6f6f4;font:600 12px/1.3 var(--body);letter-spacing:0;text-transform:none;box-shadow:0 6px 20px rgba(0,0,0,.5);pointer-events:none}
+
+.aistip{position:fixed;z-index:60;white-space:nowrap;padding:5px 9px;border-radius:8px;background:#0b1d33;border:1px solid rgba(110,231,220,.4);color:#e6f6f4;font:600 12px/1.3 var(--body);box-shadow:0 6px 20px rgba(0,0,0,.5);pointer-events:none}

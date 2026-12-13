@@ -23,6 +23,10 @@ export function face(mood = 'neutral', size = 92) {
 
 const firstSentence = s => (String(s).match(/^.*?[.!?](?=\s|$)/) || [s])[0];
 
+/** Mara's line in quotes, in full (laptop and phone). */
+export function maraLine(line) { return `“${esc(line)}”`; }
+
+
 /** Card in the centre of the map area. Hidden when state.mara.open is false or an overlay is up. */
 export function renderMara(el, C, state, visible) {
   const ui = C.ui.mara, m = state.mara;
@@ -36,6 +40,6 @@ export function renderMara(el, C, state, visible) {
   }
   const changed = patch(el, `<div class="face">${face(m.mood, 76)}<span>${esc(ui.moods[m.mood] || ui.moods.neutral)}</span></div>` +
     `<div class="body"><span class="tag">${esc(m.tag)}</span><span class="h nm">${esc(ui.name)}</span>` +
-    `<p>“${esc(m.line)}”</p><div class="act"><button type="button" data-act="mara-close" data-k="mara">${esc(ui.got_it)}</button></div></div>`);
+    `<p>${maraLine(m.line)}</p><div class="act"><button type="button" data-act="mara-close" data-k="mara">${esc(ui.got_it)}</button></div></div>`);
   if (changed) { el.style.animation = 'none'; void el.offsetWidth; el.style.animation = ''; }
 }

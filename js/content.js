@@ -11,6 +11,7 @@ export async function loadContent(only = FILES) {
     raw,
     ui: raw.ui,
     roles: raw.roles && raw.roles.roles,
+    rolesLite: raw.roles && raw.roles.lite,
     rounds: raw.rounds && raw.rounds.rounds,
     timing: raw.rounds && raw.rounds.timing_seconds,
     deals: raw.deals && raw.deals.offers,

@@ -44,11 +44,11 @@ export function deckOf(role, round, seed = 0) {
   return drawn.get(key);
 }
 
-export function createGame({ role, seed, wildRound }) {
-  const wr = wildRound === 1 || wildRound === 2 ? wildRound : (mulberry32(seed >>> 0)() < 0.5 ? 1 : 2);
+export function createGame({ role, seed, wildRound, quick = false }) {
+  const wr = quick ? -1 : wildRound === 1 || wildRound === 2 ? wildRound : (mulberry32(seed >>> 0)() < 0.5 ? 1 : 2); // quick game: no wildcard
   const st = C.outcomes.start;
   return {
-    v: 2, seed, role, round: 0, phase: 'cartoon', phaseEndsAt: 0, pausedLeft: 0,
+    v: 2, seed, role, quick, round: 0, phase: 'cartoon', phaseEndsAt: 0, pausedLeft: 0,
     sel: null, picks: [], aiPicks: [], deals: [], hist: [{ x: st.x, y: st.y, k: 'S' }],
     pool: { ais: false, tri: false }, poolBonus: 0,
     wild: { round: wr, done: false, choice: null },
@@ -57,8 +57,12 @@ export function createGame({ role, seed, wildRound }) {
   };
 }
 
+/** Quick game: the same three rounds on a shorter clock (set when a game starts or resumes). */
+const QUICK = { cartoon: 6, deal: 30, decide: 20, disaster_debrief: 10, wildcard: 15 };
+let quickClock = false;
+export function setQuick(on) { quickClock = !!on; }
 export function phaseSeconds(phase) {
-  const t = C.timing;
+  const t = quickClock ? QUICK : C.timing;
   return phase === 'disaster' ? t.disaster_debrief : t[phase] || 0;
 }
 
@@ -68,11 +72,13 @@ export function startPhase(state, phase, now) {
 
 /** Take one AI player's offer this round (one deal per round). */
 /** The offers made to the player's role (AI partners that would actually approach this role). */
-export function offersFor(roleId) { return (C.deals && C.deals[roleId]) || []; }
+export function offersFor(roleId) { return ((C.deals && C.deals[roleId]) || []).filter(o => !(roleById(o.from) || {}).merged); } // quick game: merged roles make no offers
 /** This round's offers: up to 3 drawn at random from the role's list (seeded, so a reload shows the same), one per partner. */
 export const MAX_OFFERS = 3;
 export function roundOffers(state, round = state.round) {
-  const all = offersFor(state.role).filter(o => !o.rounds || o.rounds.includes(round)), rng = mulberry32(((state.seed || 0) ^ 0x5eed) + 104729 * (round + 1));
+  // Offers already shown in an earlier round are not drawn again, so no deal repeats in one game.
+  const seen = new Set(); for (let r = 0; r < round; r++) roundOffers(state, r).forEach(o => seen.add(o));
+  const all = offersFor(state.role).filter(o => (!o.rounds || o.rounds.includes(round)) && !seen.has(o)), rng = mulberry32(((state.seed || 0) ^ 0x5eed) + 104729 * (round + 1));
   for (let i = all.length - 1; i > 0; i--) { const j = Math.floor(rng() * (i + 1)); [all[i], all[j]] = [all[j], all[i]]; }
   const out = [];
   all.forEach(o => { if (out.length < MAX_OFFERS && !out.some(x => x.from === o.from)) out.push(o); });
@@ -180,14 +186,17 @@ export function shift(state) {
   return { dx: Math.round(b.x - a.x), dy: Math.round(b.y - a.y) };
 }
 
+/** A card's full effect: what it shows now (fx) plus any cost revealed only in the results (hidden). */
+export const allFx = d => d.fx.concat(d.hidden || []);
+
 export function meters(state) {
   const p = last(state), money = Math.round(p.x), control = Math.round(p.y);
   let covered = Math.round(0.5 * p.x + 0.5 * p.y);
   const lastRound = state.picks.length - 1;
   if (lastRound >= 0 && state.picks[lastRound] != null) {
     const d = deckOf(roleById(state.role), lastRound, state.seed)[state.picks[lastRound]];
-    const f = d.fx.find(f => f.n === 'People protected');
-    if (f) covered += f.a.includes('↑') ? 6 : -6;
+    const net = allFx(d).filter(f => f.n === 'People protected').reduce((a, f) => a + (f.a.includes('↑') ? 1 : -1), 0);
+    if (net) covered += net > 0 ? 6 : -6;
   }
   covered = clamp100(covered);
   const R = roleById(state.role);
@@ -219,7 +228,7 @@ export function whoGained(state, round = state.round) {
     const tally = {};
     Object.keys(all).forEach(id => {
       const r = roleById(id); if (GROUP[r.kind] !== g) return;
-      deckOf(r, round, state.seed)[all[id]].fx.forEach(f => { tally[f.n] = (tally[f.n] || 0) + ARROW(f.a); });
+      allFx(deckOf(r, round, state.seed)[all[id]]).forEach(f => { tally[f.n] = (tally[f.n] || 0) + ARROW(f.a); });
     });
     const items = Object.keys(tally).map(n => ({ n, v: tally[n] })).filter(i => i.v !== 0);
     out[g] = {

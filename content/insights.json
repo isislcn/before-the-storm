@@ -167,7 +167,7 @@
   "futures": [
     {
       "id": "tr",
-      "n": "Scenario 1",
+      "n": "Future 1",
       "axes": "Cooperation ↑ · SIDS agency ↑",
       "tagline": "SSTrC is financed and scaled. Pre-arranged, last-mile finance is the norm.",
       "vignette": {
@@ -238,7 +238,7 @@
     },
     {
       "id": "tl",
-      "n": "Scenario 2",
+      "n": "Future 2",
       "axes": "Cooperation ↓ · SIDS agency ↑",
       "tagline": "Caribbean and Pacific advance. AIS and micro-states fall behind.",
       "vignette": {
@@ -308,7 +308,7 @@
         "Payouts in days in one region, months in another",
         "Triggers repeatedly missing worst-hit areas"
       ],
-      "act_label": "Shift toward Scenario 1",
+      "act_label": "Shift toward Future 1",
       "act": [
         "Anchor capital for an AIS pool or window, before a loss season",
         "Premium support tied to vulnerability, not membership",
@@ -323,7 +323,7 @@
     },
     {
       "id": "br",
-      "n": "Scenario 3",
+      "n": "Future 3",
       "axes": "Cooperation ↑ · SIDS agency ↓",
       "tagline": "Finance is abundant. Agency and data sovereignty are not.",
       "vignette": {
@@ -380,7 +380,7 @@
         "Enrolment up, community coverage gaps unchanged",
         "Widespread damage without a trigger"
       ],
-      "act_label": "Shift toward Scenario 1",
+      "act_label": "Shift toward Future 1",
       "act": [
         "Fund national operational, technical and legal capacity",
         "Regional data platforms where SIDS calibrate triggers",
@@ -393,7 +393,7 @@
     },
     {
       "id": "bl",
-      "n": "Scenario 4",
+      "n": "Future 4",
       "axes": "Cooperation ↓ · SIDS agency ↓",
       "avoid": true,
       "tagline": "Every country for itself. Multilateral support thins, and each disaster is paid for after the fact.",
@@ -608,7 +608,8 @@
         "br": "The antidote to terms a government can’t audit",
         "bl": "Staff who can still negotiate and claim when partners leave",
         "wild": "Debt-pause clauses, trust funds, an MVI that counts citizens abroad"
-      }
+      },
+      "kw": "capacity"
     },
     {
       "t": "Make sure islands own the risk data and models behind their triggers",
@@ -627,10 +628,11 @@
       "c": {
         "tr": "SIDS-set triggers cut basis risk",
         "tl": "Improves where technical staff exist",
-        "br": "The one feature that separates this from Scenario 1",
+        "br": "The one feature that separates this from Future 1",
         "bl": "Without it, losses go uncounted and unclaimed",
         "wild": "The state sets the threshold on its own data, verified regionally"
-      }
+      },
+      "kw": "own the risk data and models"
     },
     {
       "t": "Deepen regional pooling and create one for AIS islands",
@@ -651,7 +653,8 @@
         "br": "Pools grow; pair them with SIDS governance",
         "bl": "Cover survives only if premiums stay funded",
         "wild": "Mobility clauses: cover people, not only territory"
-      }
+      },
+      "kw": "regional pooling"
     },
     {
       "t": "Bring in private capital through a governed interface",
@@ -669,7 +672,8 @@
         "br": "Risk: the channel for un-auditable terms",
         "bl": "Fills the gap, with strings and tax breaks",
         "wild": "Remittance firms reach citizens abroad, if SIDS keep the data"
-      }
+      },
+      "kw": "private capital"
     },
     {
       "t": "Expand Global Alliance matchmaking to financing and project sizing, with UNOSSC as broker, not financier",
@@ -687,12 +691,13 @@
         "br": "Makes data ownership a condition of every deal",
         "bl": "Keeps SIDS linked to the few partners still active",
         "wild": "Brokers habitability deals before they are needed"
-      }
+      },
+      "kw": "Global Alliance matchmaking"
     }
   ],
   "key_message": "What separates a resilient 2040 from a fractured one is not how much money flows, but who owns the data, triggers and terms it flows on.",
   "bridge": {
-    "title": "How the scenarios are built",
+    "title": "How the futures are built",
     "left": "Drivers",
     "right": "Futures",
     "groups": [
@@ -823,7 +828,7 @@
   },
   "evidence": {
     "title": "Disaster-risk finance for SIDS: the current landscape",
-    "finding": "SIDS don't lack disaster-risk finance instruments. They lack the capacity to access, adapt and sustain them.",
+    "finding": "“SIDS do not lack **disaster-risk financing mechanisms**… they lack the ability to **access**, **adapt**, and **sustain** a growing toolkit of existing **pre-arranged** instruments.”",
     "stats": [
       {
         "value": "US$241.9M",
@@ -971,7 +976,8 @@
       "hidden": true
     },
     "cases_sub": "Ten cases from Caribbean, Pacific, and Atlantic, Indian Ocean and South China Sea (AIS) SIDS.",
-    "finding_em": "capacity"
+    "finding_em": "capacity",
+    "finding_src": "Evidence & Solutions Brief, Key Findings"
   },
   "ask": {
     "title": "Where UNOSSC adds most value, starting now",

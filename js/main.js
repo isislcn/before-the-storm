@@ -1,5 +1,6 @@
 // Boots the game: loads content, creates the 3D world, runs the round loop.
 import { loadContent } from './content.js';
+import { applyLite } from './lite.js';
 import * as G from './state.js';
 import { createTimer, fmt } from './timer.js';
 import { createWorld, reducedMotion } from './world.js';
@@ -7,9 +8,10 @@ import { save, load } from './save.js';
 import { fill, inline } from './ui/dom.js';
 import { renderHeader, setTimer } from './ui/header.js';
 import { renderPhaseStrip } from './ui/phaseStrip.js';
-import { renderRolePanel } from './ui/rolePanel.js';
+import { renderRolePanel, sizeRolePanel, setRoleFolded } from './ui/rolePanel.js';
+import { renderMiniMeters } from './ui/miniMeters.js';
 import { renderAiList, dealOffers } from './ui/aiList.js';
-import { renderFutureMap } from './ui/futureMap.js';
+import { renderFutureMap, renderMiniMap } from './ui/futureMap.js';
 import { renderMeters } from './ui/meters.js';
 import { renderGaps } from './ui/gaps.js';
 import { renderClipStrip } from './ui/clipStrip.js';
@@ -20,56 +22,87 @@ import { renderWildcard, setWildTime, FLASH_MS } from './ui/wildcard.js';
 import { renderDebrief } from './ui/debrief.js';
 import { renderPicker } from './ui/picker.js';
 import { renderBeams } from './ui/beams.js';
+import { renderPings } from './ui/pings.js';
+import { renderDealPops } from './ui/dealPops.js';
+import { renderWildFx, placeWildFx } from './ui/wildFx.js';
 import { renderCover } from './ui/cover.js';
 import { renderBrief } from './ui/brief.js';
 import { renderGlossary, toggleGlossary } from './ui/glossary.js';
-import { createGuide, guideSeen } from './ui/guide.js';
+import { createGuide, guideSeen, setGuideMode } from './ui/guide.js';
 import { createCoverBg } from './ui/coverBg.js';
 import { createCoverCursor } from './ui/coverCursor.js';
 import { watchAIS } from './ui/aisTip.js';
 import { createFlatMap } from './ui/flatMap.js';
+import { initPhone, renderPhone, isPhone, phoneClock, markImpactFrom, phoneIx } from './ui/phone.js';
+import { renderPause } from './ui/pause.js';
 
 const $ = id => document.getElementById(id);
 const params = new URLSearchParams(location.search);
 const urlSeed = /^\d+$/.test(params.get('seed') || '') ? Number(params.get('seed')) >>> 0 : null;
 const urlWild = { 2: 1, 3: 2 }[params.get('wild')];
 
+let quickMode = false; // chosen on the cover: Quick game or Full game
+let lastRole = null, lastHidden = '', mapFolded = true; // the right column folded to a mini map
 let C, S = null, world, timer, clipSt, aiOpen = null, momentT = 0, wildT = 0, lastSpoken = -1, lastSpots = [];
 let nextSeed = urlSeed ?? (Date.now() >>> 0);
+let wildStep = 0; // after the wildcard vote: 0 = the result card, 1 = Mara (one at a time)
+let paused = null; // ms left on the clock while the game is paused (tab hidden or ⏸)
 let screen = 'cover', beat = 0, guide, resumeS = null, coverBg, coverCur, flat = null; // before a game: cover → brief (Mara's story + how to play) → picker
 
 function set(s) { S = s; save(S); render(); }
 
 function render() {
   const inGame = !!S, ph = S && S.phase;
+  document.body.classList.toggle('in-game', inGame);
+  document.body.classList.toggle('picking', inGame && (ph === 'deal' || ph === 'decide')); // room under the cards for Mara's preview
   renderHeader($('header'), C, { pill: !S ? -1 : ph === 'debrief' ? 3 : S.round, guide: inGame && ph !== 'debrief' && ph !== 'wildcard' });
   const onCover = !S && (screen === 'cover' || screen === 'brief');
   renderCover($('cover'), C, onCover, resumeS);
+  document.body.classList.toggle('on-cover', !S && screen === 'cover');
   if (onCover) coverBg.start(); else coverBg.stop();
   if (!S && screen === 'cover') coverCur.start(); else coverCur.stop(); // the ring stays off over Mara's story
   renderBrief($('brief'), C, !S && screen === 'brief', beat);
   renderPicker($('picker'), C, !S && screen === 'picker');
   syncFlatMap(!S && screen === 'picker');
   renderBeams($('beams'), C, lastSpots, S && S.role);
+  const hid = C.roles.filter(r => r.merged).map(r => r.id).join();
+  if (world && hid !== lastHidden) { lastHidden = hid; world.hideBeams(hid ? hid.split(',') : []); }
+  if (world && (S ? S.role : null) !== lastRole) { lastRole = S ? S.role : null; world.setRole(lastRole); }
   ['phase', 'left', 'right'].forEach(id => { $(id).hidden = !inGame; });
+  $('aiList').hidden = !inGame || ph === 'debrief';
   $('clip').hidden = !inGame || ph === 'debrief';
   $('tray').hidden = !inGame || ph === 'debrief' || ph === 'wildcard';
   const voted = inGame && ph === 'wildcard' && S.wild.done;
   const evOpen = inGame && !!(S.ev && S.ev.open) && ph !== 'wildcard' && ph !== 'debrief';
   renderEvent($('event'), C, S, evOpen);
-  renderMara($('mara'), C, S || {}, inGame && !evOpen && S.mara.open && (ph !== 'wildcard' || voted) && ph !== 'debrief');
+  renderMara($('mara'), C, S || {}, inGame && !evOpen && S.mara.open && (ph !== 'wildcard' || (voted && wildStep === 1)) && ph !== 'debrief' && !(isPhone() && ph === 'disaster')); // phone: Mara speaks on the Impact screen
   renderWildcard($('wildcard'), C, inGame && ph === 'wildcard' && !voted, S && S.role);
+  renderWildFx($('wildfx'), C, S, voted && S.wild.choice != null && !(isPhone() && wildStep === 1), isPhone() && wildStep === 0);
+  placeWildFx($('wildfx'), $('mara'));
+  $('rtab').setAttribute('aria-label', C.ui.map.fold); $('rtab').title = C.ui.map.fold;
   renderDebrief($('end'), C, S, inGame && ph === 'debrief');
-  if (!inGame) { setTimer(C.ui.timer.players_ready, C.ui.timer.players_ready_value, false); return; }
+  if (!inGame || ph === 'debrief') { $('minimap').hidden = true; $('rtab').hidden = true; $('minimeters').hidden = true; document.body.classList.remove('rfold'); }
+  if (!inGame || ph === 'debrief') renderDealPops($('dealpops'), C, S, lastSpots);
+  renderPause($('pause'), C, inGame && paused != null);
+  if (!inGame) { renderPhone(S); setTimer(C.ui.timer.players_ready, C.ui.timer.players_ready_value, false); return; }
   if (ph === 'debrief') setTimer(C.ui.timer.over, C.ui.timer.over_value, false);
   renderPhaseStrip($('phase'), C, S);
   renderRolePanel($('rolePanel'), C, S);
   renderAiList($('aiList'), C, S, aiOpen);
   renderFutureMap($('futureMap'), C, S);
+  document.body.classList.toggle('rfold', mapFolded);
+  $('rtab').hidden = mapFolded || $('right').hidden || ph === 'debrief';
+  if (!$('rtab').hidden) { const r = $('futureMap').getBoundingClientRect(); $('rtab').style.top = Math.round(r.top + r.height / 2) + 'px'; }
+  renderMiniMap($('minimap'), C, S, mapFolded && window.innerWidth >= 900);
   renderMeters($('meters'), C, S);
   renderGaps($('gaps'), C, S);
-  if (ph !== 'debrief') { renderTray($('tray'), C, S); renderClipStrip($('clip'), C, clipSt, world.current()); }
+  if (ph !== 'debrief') { renderTray($('tray'), C, S); renderClipStrip($('clip'), C, clipSt, world.current(), S); }
+  sizeRolePanel($('rolePanel'), $('clip'));
+  placeEvent();
+  renderMiniMeters($('minimeters'), C, S, mapFolded && ph !== 'debrief' && window.innerWidth >= 900);
   placeBubble();
+  renderDealPops($('dealpops'), C, S, lastSpots); // after the news bar and tray, whose size it reads
+  renderPhone(S); // last: it reads the news bar and the cards
 }
 
 /** The picker's flat map: rebuilt when the picker's canvas is new, stopped when the picker is hidden. */
@@ -80,28 +113,44 @@ function syncFlatMap(on) {
   flat.start();
 }
 
+/** The event card: centred on the screen, but kept between the news bar and the decision cards with room to spare. */
+function placeEvent() {
+  const ev = $('event');
+  if (ev.hidden || window.innerWidth < 900) { ev.style.top = ''; return; }
+  const h = ev.offsetHeight, lo = $('clip').getBoundingClientRect().bottom + 12, tr = $('tray');
+  const hi = (tr.hidden ? window.innerHeight : tr.getBoundingClientRect().top) - 24;
+  ev.style.top = Math.round(Math.max(lo + h / 2, Math.min(window.innerHeight / 2, hi - h / 2))) + 'px';
+}
 /** Mara's reaction to a card sits over that card, as a preview (desktop only). */
 function placeBubble() {
   const b = $('mara');
+  if (!$('wildfx').hidden) return; // the wildcard result places Mara (placeWildFx)
   if (b.hidden || !b.classList.contains('bubble') || window.innerWidth < 900) { b.style.left = b.style.top = b.style.width = ''; return; }
   const c = document.querySelector('#tray .card[aria-pressed=true]');
   if (!c) return;
-  const r = c.getBoundingClientRect();
-  b.style.width = r.width + 'px'; b.style.left = r.left + 'px'; b.style.top = Math.max(70, r.top - b.offsetHeight - 6) + 'px';
+  const r = c.getBoundingClientRect(), hb = document.querySelector('#tray .hbtns');
+  let left = r.left, w = r.width;
+  b.style.width = w + 'px';
+  // Below the cards when there is room (deal/decide leave a strip for it), else above the card.
+  const below = r.bottom + 6 + b.offsetHeight <= window.innerHeight - 4, top = below ? r.bottom + 6 : Math.max(70, r.top - b.offsetHeight - 6);
+  // Never cover the Lock in / Next buttons: slide the bubble left of them when it would overlap.
+  if (hb) { const h = hb.getBoundingClientRect(); if (top < h.bottom && top + b.offsetHeight > h.top && left + w > h.left - 8) left = Math.max(12, h.left - 8 - w); }
+  b.style.left = left + 'px'; b.style.top = top + 'px';
 }
 
 /* ---------- phase side effects ---------- */
 function afterPhaseStart() {
   clearTimeout(momentT); momentT = 0; clearTimeout(wildT); wildT = 0;
   const ph = S.phase, rd = C.rounds[S.round];
+  if (ph === 'decide' && isPhone() && S.sel == null) S = G.selectCard(S, phoneIx()); // phone: the card in view is the one selected
   if (ph === 'wildcard' && S.wild.done) { afterWildVote(); return; } // reloaded between the vote and the resume
   // Climate News plays this round's disaster once (10 s); the rest of the round holds its last frame.
   if (ph === 'cartoon') world.play(rd.clip, showPending);
-  if (ph === 'deal') { showPending(); if (aiOpen == null && G.dealOf(S) == null) aiOpen = (dealOffers(C, S)[0] || {}).id ?? null; }
+  if (ph === 'deal') { showPending(); if (aiOpen == null && G.dealOf(S) == null && window.innerWidth < 900) aiOpen = (dealOffers(C, S)[0] || {}).id ?? null; }
   if ((ph === 'deal' || ph === 'decide' || ph === 'disaster') && world.current() === 'overview') world.show(rd.clip);
-  if (ph === 'disaster' && !S.who) momentT = setTimeout(revealMoment, reducedMotion() ? 300 : 1200);
+  if (ph === 'disaster' && !S.who) momentT = setTimeout(revealMoment, reducedMotion() || isPhone() ? 300 : 1200); // phone: no map to watch, go straight to Impact
   // Wildcard: the alert flashes first; once it shrinks to a bar, the camera flies to Tuvalu: 3 s of sea rise, then the boats.
-  if (ph === 'wildcard') wildT = setTimeout(() => { if (S && S.phase === 'wildcard') world.play(C.wildcard.clip, null, { seconds: 15.2, hold: true }); }, reducedMotion() ? 0 : FLASH_MS);
+  if (ph === 'wildcard') wildT = setTimeout(() => { if (S && S.phase === 'wildcard') world.play(C.wildcard.clip, null, { seconds: 15.2, hold: true, loop: 9 }); }, reducedMotion() ? 0 : FLASH_MS);
   if (ph === 'debrief') { timer.stop(); if (/^b/.test(G.outcome(S))) world.play('move'); else world.show('overview'); render(); return; }
   lastSpoken = -1;
   announce(fill(C.ui.timer.announce_phase, { phase: C.ui.phases[ph], time: fmt(G.phaseSeconds(ph)) }));
@@ -115,6 +164,7 @@ function enter(phase, s = S) { set(G.startPhase(s, phase, Date.now())); afterPha
 function onTick(sec) {
   if (!S || S.phase === 'debrief') return;
   setTimer(C.ui.phases[S.phase], fmt(sec), true);
+  phoneClock(fmt(sec));
   if (S.phase === 'wildcard') setWildTime(sec, G.phaseSeconds('wildcard'));
   finalCount(sec);
   if ((sec === 60 || sec === 30 || sec === 10) && sec !== lastSpoken) {
@@ -165,7 +215,7 @@ function afterWildVote() {
   refocus();
 }
 function triggerWild(resumePhase, leftMs) {
-  timer.stop(); clearTimeout(wildT); wildT = 0; aiOpen = null;
+  timer.stop(); clearTimeout(wildT); wildT = 0; aiOpen = null; wildStep = 0;
   set(G.startWildcard(G.closeMara(S), resumePhase, leftMs, Date.now()));
   afterPhaseStart();
 }
@@ -174,33 +224,65 @@ function triggerWild(resumePhase, leftMs) {
 function pickRole(id) {
   const R = C.roles.find(r => r.id === id);
   resumeS = null;
-  let s = G.createGame({ role: id, seed: nextSeed, wildRound: urlWild });
+  G.setQuick(quickMode); applyLite(C, quickMode); setGuideMode(quickMode);
+  let s = G.createGame({ role: id, seed: nextSeed, wildRound: urlWild, quick: quickMode });
   nextSeed = Date.now() >>> 0;
   aiOpen = null;
-  if (!guideSeen()) { // first game: show the screen guide before the clock starts
-    S = s; render();
-    guide.start(() => { if (S && S.phaseEndsAt === 0) { enter('cartoon', S); refocus(); } });
+  if (!guideSeen() && !isPhone()) { // first game: show the screen guide before the clock starts (not on phones: the round there is one step at a time)
+    S = s; unfoldForGuide();
+    guide.start(() => { refoldAfterGuide(); if (S && S.phaseEndsAt === 0) { enter('cartoon', S); refocus(); } });
     return;
   }
   enter('cartoon', s);
   refocus();
 }
+/** The screen guide points at every panel, so it shows them open; afterwards they fold back as they were. */
+let guideFold = null;
+function unfoldForGuide() { guideFold = { map: mapFolded, role: setRoleFolded(false) }; mapFolded = false; render(); }
+function refoldAfterGuide() { if (!guideFold) return; mapFolded = guideFold.map; setRoleFolded(guideFold.role); guideFold = null; render(); }
 /** Replay the guide mid-game: the phase clock holds while it is up. */
 function replayGuide() {
   if (!S || guide.running()) return;
   const wasRunning = timer.running(), left = timer.left();
-  timer.stop();
+  timer.stop(); unfoldForGuide();
   guide.start(() => {
+    refoldAfterGuide();
     if (!S || !wasRunning || S.phase === 'debrief') return;
     set({ ...S, phaseEndsAt: Date.now() + left });
     timer.run(S.phaseEndsAt);
   });
+}
+/** Back into a saved game, with the time the phase had left when the page was closed. */
+function resumeGame() {
+  if (!resumeS) return;
+  const r = resumeS; resumeS = null;
+  G.setQuick(!!r.quick); quickMode = !!r.quick; applyLite(C, quickMode);
+  S = r.phase === 'debrief' ? r : { ...r, pausedLeft: 0, phaseEndsAt: Date.now() + (r.pausedLeft || G.phaseSeconds(r.phase) * 1000) };
+  afterPhaseStart(); refocus();
+}
+/** Glossary: open it beside the game with the clock held; closing it (✕, Back to the game, Esc) restarts the clock. */
+let glossHeld = null;
+function glossary(open) {
+  const el = $('gloss'); open = open ?? el.hidden;
+  toggleGlossary(el, open);
+  if (open && S && timer.running() && glossHeld == null) { glossHeld = timer.left(); timer.stop(); }
+  if (!open && glossHeld != null) {
+    const left = glossHeld; glossHeld = null;
+    if (S && S.phase !== 'debrief') { set({ ...S, phaseEndsAt: Date.now() + left }); timer.run(S.phaseEndsAt); }
+  }
 }
 function go(to, focus) {
   screen = to; render();
   const f = focus && document.querySelector(focus); if (f) f.focus();
 }
 /** Scroll the open AI offer (with its Take button) into view inside the left column (desktop only). */
+/** Desktop deal window: offers live on the map, so a click on an offering player points to its card there. */
+function onMapDeal(id) { return S && S.phase === 'deal' && G.dealOf(S) == null && window.innerWidth >= 900 && !!G.offerFrom(S, id) && !!document.querySelector(`.dpop[data-pop="${id}"]`); }
+function flashPop(id) {
+  const p = document.querySelector(`.dpop[data-pop="${id}"]`); if (!p) return;
+  p.classList.remove('flash'); void p.offsetWidth; p.classList.add('flash');
+  const t = p.querySelector('[data-act=deal]'); if (t) t.focus({ preventScroll: true });
+}
 function showOffer() {
   const o = aiOpen && window.innerWidth >= 900 && document.getElementById('offer-' + aiOpen);
   if (o) o.scrollIntoView({ block: 'nearest', behavior: reducedMotion() ? 'auto' : 'smooth' });
@@ -239,19 +321,38 @@ function choose(i) {
 }
 function lockIn(i) {
   if (!S || S.phase !== 'decide') return;
+  markImpactFrom(S);
   let s = G.applyPick(S, i);
   s = G.applyAiPicks(s, G.rngFor(s.seed, s.round));
   s = G.applyRoundDrift(s);
   s = { ...G.closeMara(s), who: false };
   enter('disaster', s);
 }
+/** Phone: the deal card comes before the decision cards; taking a deal (or "No deal") moves straight on. */
+function toDecide() { if (S && S.phase === 'deal') { enter('decide'); refocus('#tray .card'); } }
+/** Phone: swiping to a card selects it in Decide (in the deal window it only changes Mara's preview). */
+function phoneSettle(i) { if (S && S.phase === 'decide' && S.sel !== i) set(G.selectCard(S, i)); }
+/** Pause: the clock stops (tab hidden, or ⏸ on the phone); resuming gives back the time that was left. */
+function pause() {
+  if (!S || paused != null || !timer.running() || S.phase === 'debrief' || guide.running()) return;
+  paused = timer.left(); timer.stop(); render(); announce(C.ui.pause.title);
+  const b = document.querySelector('#pause .presume'); if (b) b.focus();
+}
+function unpause() {
+  if (paused == null) return;
+  const left = paused; paused = null;
+  if (!S) { render(); return; }
+  set({ ...S, phaseEndsAt: Date.now() + left }); timer.run(S.phaseEndsAt); refocus();
+}
 function revealMoment() {
   clearTimeout(momentT); momentT = 0;
   if (!S || S.phase !== 'disaster' || S.who) return;
   const rd = C.rounds[S.round], up = G.movedUp(S);
   const card = G.deckOf(C.roles.find(r => r.id === S.role), S.round, S.seed)[S.picks[S.round] ?? 0];
-  // Mara reacts to your move; her hopeful round line is added only if the world moved toward Cooperative Resilience.
-  set(G.openMara({ ...S, who: true }, up && rd.mara_up ? `${card.mara} ${rd.mara_up}` : card.mara, up ? 'happy' : card.mood || 'worried', C.ui.mara.tags[rd.clip]));
+  // Mara reacts to your move. Her hopeful round line is added only when your own move helped (a tempting card never gets it,
+  // even if other players pulled the world up) and the world moved toward Cooperative Resilience.
+  const good = card.dx + card.dy >= 0, cheer = up && good && rd.mara_up;
+  set(G.openMara({ ...S, who: true }, cheer ? `${card.mara} ${rd.mara_up}` : card.mara, cheer ? 'happy' : card.mood || 'worried', C.ui.mara.tags[rd.clip]));
 }
 function next() {
   if (!S || S.phase !== 'disaster') return;
@@ -271,23 +372,24 @@ function wildChoose(i) {
   const mood = prep && !prep.good ? 'worried' : o.mood;
   const tag = prep ? fill(prep.good ? C.ui.wild.prep_good : C.ui.wild.prep_bad, { n: prep.round + 1, t: prep.t }) : C.ui.mara.tags.wild;
   // The dot jumps and Mara reacts straight away, over the displacement scene.
+  // The scene stops on its current frame; the result card comes first, then Mara (Next), so each can be read in full.
+  // Phone: the scene stops on its current frame; the result card comes first, then Mara (Next), each in full.
+  // Laptop: the result card and Mara come together over the scene, which keeps playing until Got it.
+  const ph1 = isPhone();
+  wildStep = ph1 ? 0 : 1;
+  if (ph1) world.freeze(C.wildcard.clip);
+  else if (!world.current() || world.current() === 'overview') world.play(C.wildcard.clip, null, { seconds: 9, hold: true, loop: 9 });
   set(G.openMara(G.applyWildcard(S, i), line, mood, tag));
   setTimer(C.ui.phases.wildcard, fmt(0), false);
-  if (!world.current() || world.current() === 'overview') world.play(C.wildcard.clip, null, { seconds: 9, hold: true });
-  refocus('#mara button');
-  wildT = setTimeout(afterWildVote, prep ? 12000 : 8000);
+  refocus(ph1 ? '#wildfx [data-act=wild-next]' : '#mara button');
 }
 function skip() {
   if (!S || S.phase === 'debrief') return;
   if (S.ev && S.ev.open) S = G.closeEvent(S, Date.now(), false);
   timer.stop(); onEnd();
 }
-function changeRole() {
-  if (S && S.phase !== 'debrief' && !window.confirm(C.ui.role.confirm_change)) return;
-  toPicker();
-}
 function toPicker() {
-  timer.stop(); clearTimeout(momentT); momentT = 0; clearTimeout(wildT); wildT = 0;
+  timer.stop(); paused = null; clearTimeout(momentT); momentT = 0; clearTimeout(wildT); wildT = 0;
   S = null; save(null); aiOpen = null; screen = 'picker'; world.show('overview'); render();
   const b = document.querySelector('.rolecard'); if (b) b.focus();
 }
@@ -295,38 +397,45 @@ function toPicker() {
 function onStatus(st) {
   clipSt = st;
   if (!S || S.phase === 'debrief') return;
-  renderClipStrip($('clip'), C, clipSt, world.current());
+  renderClipStrip($('clip'), C, clipSt, world.current(), S);
 }
 
 function bind() {
+  document.addEventListener('refold', () => { render(); const f = document.querySelector('[data-act="rolefold"]'); if (f) f.focus({ preventScroll: true }); });
   document.addEventListener('click', e => {
     const b = e.target.closest('[data-act]'); if (!b || b.disabled) return;
     const a = b.dataset.act;
     if (a === 'role') pickRole(b.dataset.id);
     else if (a === 'card') choose(Number(b.dataset.i));
-    else if (a === 'lock') lockIn(S.sel ?? 0);
+    else if (a === 'lock') lockIn(S.sel ?? (isPhone() ? phoneIx() : 0));
+    else if (a === 'pause') pause();
+    else if (a === 'unpause') unpause();
+    else if (a === 'pause-guide') { unpause(); replayGuide(); }
+    else if (a === 'pause-gloss') { unpause(); glossary(true); }
     else if (a === 'next') next();
     else if (a === 'skip') skip();
     else if (a === 'wild') wildChoose(Number(b.dataset.i));
     else if (a === 'mara-close') closeMaraNow();
     else if (a === 'event-close') closeEventNow();
     else if (a === 'event-open') { if (S && !(S.ev && S.ev.open)) { set(G.openEvent(S, null)); refocus('#event button'); } }
-    else if (a === 'change-role') changeRole();
     else if (a === 'again') toPicker();
-    else if (a === 'deal') { if (S && S.phase === 'deal') { set(G.takeDeal(S, b.dataset.id)); refocus(); } }
+    else if (a === 'deal') { if (S && S.phase === 'deal') { set(G.takeDeal(S, b.dataset.id)); if (isPhone()) toDecide(); else refocus(); } }
+    else if (a === 'wild-next') { wildStep = 1; render(); refocus('#mara button'); }
+    else if (a === 'mapfold') { mapFolded = !mapFolded; render(); const f = mapFolded ? $('minimap') : $('rtab'); if (f) f.focus({ preventScroll: true }); }
+    else if (a === 'ai' && onMapDeal(b.dataset.id)) { flashPop(b.dataset.id); }
     else if (a === 'ai') { aiOpen = aiOpen === b.dataset.id && !b.classList.contains('dchip') ? null : b.dataset.id; render(); showOffer(); }
-    else if (a === 'resume') { if (resumeS) { const r = resumeS; resumeS = null; S = r.phase === 'debrief' ? r : { ...r, phaseEndsAt: Date.now() + G.phaseSeconds(r.phase) * 1000 }; afterPhaseStart(); refocus(); } }
+    else if (a === 'resume') resumeGame();
     else if (a === 'brief-close') go('cover', '#cover .start');
-    else if (a === 'cover-start') { beat = 0; go('brief', '#brief [data-k=bnext]'); }
+    else if (a === 'cover-start' || a === 'cover-quick') { quickMode = a === 'cover-quick'; G.setQuick(quickMode); applyLite(C, quickMode); beat = 0; go('brief', '#brief [data-k=bnext]'); }
     else if (a === 'cover-howto') { beat = 0; go('brief'); const h = $('howstrip'); h.scrollIntoView({ block: 'nearest' }); h.classList.add('flash'); h.querySelector('button').focus(); }
     else if (a === 'brief-next') { beat++; render(); }
     else if (a === 'brief-back') { beat = Math.max(0, beat - 1); render(); }
     else if (a === 'to-picker') go('picker', '.rolecard');
     else if (a === 'to-brief') go('brief', '#brief [data-k=bnext]');
-    else if (a === 'gloss') toggleGlossary($('gloss'));
-    else if (a === 'gloss-close') toggleGlossary($('gloss'), false);
+    else if (a === 'gloss') glossary();
+    else if (a === 'gloss-close') glossary(false);
     else if (a === 'guide') replayGuide();
-    else if (a === 'clip') { world.play(b.dataset.id); renderClipStrip($('clip'), C, clipSt, world.current()); }
+    else if (a === 'clip') { world.play(b.dataset.id); renderClipStrip($('clip'), C, clipSt, world.current(), S); }
   });
   // Role picker: hovering or focusing a role card lights up where that player sits on the map.
   const hot = e => { const c = e.target.closest && e.target.closest('.rolecard'); if (flat) flat.highlight(c ? c.dataset.id : null); };
@@ -341,17 +450,18 @@ function bind() {
   };
   document.addEventListener('mouseover', beamHot); document.addEventListener('focusin', beamHot);
   // Cover: a click anywhere outside its buttons and links opens Mara's story.
-  $('cover').addEventListener('click', e => { if (screen === 'cover' && !S && !e.target.closest('button, a')) { beat = 0; go('brief', '#brief [data-k=bnext]'); } });
+  $('cover').addEventListener('click', e => { if (screen === 'cover' && !S && !e.target.closest('button, a')) { quickMode = isPhone(); G.setQuick(quickMode); applyLite(C, quickMode); beat = 0; go('brief', '#brief [data-k=bnext]'); } });
   document.addEventListener('keydown', e => {
     const onCtl = e.target.closest && e.target.closest('button, a, input, select, textarea');
-    if (e.key === 'Escape' && !$('gloss').hidden) { toggleGlossary($('gloss'), false); return; }
+    if (e.key === 'Escape' && !$('gloss').hidden) { glossary(false); return; }
     if (!S && screen === 'brief' && e.key === 'Escape') { go('cover', '#cover .start'); return; }
-    if (!S && screen === 'cover' && e.key === 'Enter' && !onCtl) { e.preventDefault(); beat = 0; go('brief', '#brief [data-k=bnext]'); return; }
+    if (!S && screen === 'cover' && e.key === 'Enter' && !onCtl) { e.preventDefault(); quickMode = isPhone(); G.setQuick(quickMode); applyLite(C, quickMode); beat = 0; go('brief', '#brief [data-k=bnext]'); return; }
     if (!S && screen === 'brief' && !(e.target.closest && e.target.closest('input, textarea, select')) && (e.key === 'ArrowRight' || e.key === 'ArrowLeft')) {
       const max = C.ui.brief.story.length - 1;
       beat = Math.max(0, Math.min(max, beat + (e.key === 'ArrowRight' ? 1 : -1))); render(); return;
     }
     if (e.key !== 'Escape' || !S) return;
+    if (paused != null) { unpause(); return; }
     if (S.ev && S.ev.open) closeEventNow();
     else if (S.mara.open && (S.phase !== 'wildcard' || S.wild.done)) closeMaraNow();
     else if (aiOpen) { aiOpen = null; render(); }
@@ -369,7 +479,7 @@ async function boot() {
   $('world').setAttribute('aria-label', C.ui.canvas_aria);
   $('foot').innerHTML = inline(C.ui.footer);
   clipSt = C.ui.clip.overview;
-  world = createWorld($('world'), { onStatus, overview: C.ui.clip.overview, onSpots: sp => { lastSpots = sp; renderBeams($('beams'), C, sp, S && S.role); } });
+  world = createWorld($('world'), { onStatus, overview: C.ui.clip.overview, onSpots: sp => { lastSpots = sp; renderBeams($('beams'), C, sp, S && S.role); renderDealPops($('dealpops'), C, S, sp); }, onHomes: h => renderPings($('pings'), h) });
   timer = createTimer({ onTick, onEnd });
   guide = createGuide(C);
   watchAIS(C.ui.ais);
@@ -377,10 +487,16 @@ async function boot() {
   coverBg = createCoverBg($('coverbg'), () => document.querySelector('#cover .ctitle'));
   coverCur = createCoverCursor($('cover'));
   renderGlossary($('gloss'), C);
+  initPhone(C, { render, settle: phoneSettle, toDecide });
+  $('turn').innerHTML = `<p class="h">${inline(C.ui.phone.turn)}</p><p>${inline(C.ui.phone.turn_sub)}</p>`;
   bind();
   // Always open on the cover; a saved game can be resumed from there.
   const saved = load();
   if (saved && C.roles.some(r => r.id === saved.role) && (urlSeed == null || saved.seed === urlSeed)) resumeS = saved;
+  // Leaving the page mid-phase (e.g. for How to play) keeps the time left, so Resume picks up where you were.
+  addEventListener('pagehide', () => { if (S && (timer.running() || paused != null)) save({ ...S, pausedLeft: paused ?? timer.left() }); });
+  document.addEventListener('visibilitychange', () => { if (document.hidden) pause(); });
+  if (resumeS && params.has('resume')) { history.replaceState(null, '', location.pathname); resumeGame(); return; }
   render();
 }
 boot();

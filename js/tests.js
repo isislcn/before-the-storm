@@ -84,6 +84,7 @@ export function playSkipGame(C, role, seed, pickFn = () => 0, wildOpt = C.wildca
   const ro = G.roundOffers(dg);
   ok(ro.length === 3 && new Set(ro.map(o => o.from)).size === 3, 'each round draws 3 offers from different partners');
   ok(JSON.stringify(G.roundOffers(G.createGame({ role: 'pac', seed: 21 }))) === JSON.stringify(ro), 'the same seed draws the same offers');
+  ok(C.roles.every(r => [1, 2, 3, 4, 5].every(sd => { const g = G.createGame({ role: r.id, seed: sd }), all = [0, 1, 2].flatMap(k => G.roundOffers(g, k)); return new Set(all).size === all.length; })), 'no deal offer repeats within a game');
   const me = C.roles.find(m => C.roles.some(r => r.id !== m.id && !G.offersFor(m.id).some(o => o.from === r.id))).id;
   const none = C.roles.find(r => r.id !== me && !G.offersFor(me).some(o => o.from === r.id)).id;
   ok(G.dealOf(G.takeDeal(G.createGame({ role: me, seed: 1 }), none)) == null, 'no deal with a partner that made your role no offer');

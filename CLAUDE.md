@@ -5,7 +5,7 @@ You are building a static web game deployed on GitHub Pages. Read `docs/` before
 ## Hard rules
 
 - **Static only.** Plain HTML, CSS and ES modules. No framework, no bundler, no npm, no build step. Everything must work when served from `https://<user>.github.io/before-the-storm/` (relative paths only, never a leading `/`).
-- **No external runtime dependencies** except Google Fonts (Space Grotesk, Inter). No CDNs for JS.
+- **No external runtime dependencies** except Google Fonts (Space Grotesk, Inter; Cinzel for the game's cover title and Cormorant Garamond, upright (not italic), for the cover hook line only). No CDNs for JS.
 - **Reuse `src/engine/hexworld.js`** for all 3D. It exposes a global `HexWorld` (load it with a classic `<script>` tag before your modules). Do not rewrite the engine; extend it only when a prompt says so.
 - **Recorded clips, not generated scenes.** Disasters are keyframe clips in `HexWorld.CLIPS`, played with `world.setClip(id)`. Never rebuild geometry during play.
 - **Content lives in `content/*.json`.** Never hard-code player-facing text in JS or HTML (labels like button text may go in `content/ui.json`).

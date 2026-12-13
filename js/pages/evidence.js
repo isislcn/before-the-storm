@@ -1,11 +1,12 @@
 // Insights page: the evidence brief (findings slide + ten-cases slide), and the closing ask of UNOSSC.
-import { esc } from '../ui/dom.js';
+import { esc, inline } from '../ui/dom.js';
 
 /** "Ten cases … (tap to open)" → title + small hint. */
 const split = t => { const m = /^(.*?)\s*\(([^)]+)\)$/.exec(t); return m ? [m[1], m[2]] : [t, '']; };
 
 /** Key finding in two tones: first sentence muted, the rest bright, with one word in amber. */
 function findingHTML(E) {
+  if (E.finding.includes('**')) return inline(E.finding) + (E.finding_src ? `<cite>${esc(E.finding_src)}</cite>` : ''); // a quote, highlights in **…**
   const m = /^(.*?[.!?])\s+(.*)$/.exec(E.finding);
   if (!m) return esc(E.finding);
   let rest = esc(m[2]);
