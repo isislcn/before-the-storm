@@ -20,10 +20,13 @@ export function renderWildFx(el, C, state, visible, next) {
 }
 
 /** Stack the result card above Mara's box at the left of the map, so the scene stays in view; push Mara down if they would overlap. */
+const WILD_LEFT = 38; // CSS px (about 2/5 inch) further left than the column edge, so more of the scene shows
 export function placeWildFx(wf, m) {
   if (!m) return;
-  if (wf.hidden || m.hidden || window.innerWidth < 900) { m.style.marginTop = ''; m.style.left = ''; return; }
-  const lc = document.getElementById('left'), L = (lc && !lc.hidden ? lc.getBoundingClientRect().right : 0) + 16;
+  const on = !(wf.hidden || m.hidden || window.innerWidth < 900);
+  m.classList.toggle('wnarrow', on); wf.classList.toggle('wnarrow', on); // laptop: both 1/2 inch narrower on the right, slightly smaller type
+  if (!on) { m.style.marginTop = ''; m.style.left = ''; return; }
+  const lc = document.getElementById('left'), L = (lc && !lc.hidden ? lc.getBoundingClientRect().right : 0) + 16 - WILD_LEFT;
   const GAP = 24, top = Math.max(150, Math.min(246, window.innerHeight - wf.offsetHeight - GAP - m.offsetHeight - 16)); // ~1 inch below the news bar when there is room
   m.style.left = Math.round(L + m.offsetWidth / 2) + 'px';
   wf.style.left = Math.round(L) + 'px';

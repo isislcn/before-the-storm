@@ -2,10 +2,11 @@
   "_note": "ai = per-round drift [dx,dy] applied by the AI world. clip = the disaster shown in Climate News before the round. event = the event card shown after Climate News (the round's action cards respond to it); event.mara = Mara's reaction to the event, shown beside the card. mara_up = the line Mara adds at impact only if the round moved the world toward Cooperative Resilience (top-right).",
   "timing_seconds": {
     "cartoon": 6,
+    "cartoon_laptop": 7.4,
     "deal": 60,
     "deal_laptop": 45,
     "decide": 30,
-    "disaster_debrief": 12,
+    "disaster_debrief": 30,
     "wildcard": 20,
     "wildcard_laptop": 30
   },

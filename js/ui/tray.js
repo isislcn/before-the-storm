@@ -1,6 +1,6 @@
 // Decision tray: round title, news/phase note, 3 decision cards (or "who gained what"), main button.
 import { esc, fill, patch, pills, termLine, dealIcon } from './dom.js';
-import { whoGained, isLastRound, dealOf, deckOf, myDeck, myCard, offerFrom, meters } from '../state.js';
+import { eventDue, whoGained, isLastRound, dealOf, deckOf, myDeck, myCard, offerFrom, meters } from '../state.js';
 import { previous, delta } from './status.js';
 import { dealOffers } from './aiList.js';
 import { isPhone } from './phone.js';
@@ -56,8 +56,11 @@ export function renderTray(el, C, state) {
     ? `<button type="button" class="btn dealsdone go" data-act="deals-done" data-k="main">${esc(ui.deals_done)}</button>`
     : `<button type="button" class="btn2 lg dealsdone" data-act="deals-done" data-k="main">${esc(ui.deals_done)}</button>`;
   else if (ph === 'cartoon') btn = ''; // Climate News: nothing to press yet
-  else btn = (ph === 'decide' && !isPhone() ? `<button type="button" class="btn2 lg waitsee" data-act="wait" data-k="wait" title="${esc(ui.wait_tip)}">${esc(ui.wait)}</button>` : '') + // laptop: choosing to do nothing is a move too
-    `<button type="button" class="btn" data-act="lock" data-k="main"${ph === 'decide' && state.sel != null ? '' : ' disabled'}>${esc(isPhone() ? ui.lock_long : ui.lock)}</button>`;
+  else { // choosing to do nothing is a move too: Wait and see sits beside Lock in (laptop) or under it (phone)
+    const wait = ph === 'decide' ? `<button type="button" class="btn2 lg waitsee" data-act="wait" data-k="wait" title="${esc(ui.wait_tip)}">${esc(ui.wait)}</button>` : '';
+    const lock = `<button type="button" class="btn" data-act="lock" data-k="main"${ph === 'decide' && state.sel != null ? '' : ' disabled'}>${esc(isPhone() ? ui.lock_long : ui.lock)}</button>`;
+    btn = isPhone() ? lock + wait : wait + lock;
+  }
   const open = el.querySelector('details[open]') != null;
   const body = locked && state.who ? whoHtml(C, state) :
     `<div class="cards" role="group" aria-label="${esc(fill(ui.title, { n: state.round + 1, years: rd.years, name: R.name }))}">` + myDeck(state).map((d, i) => {
@@ -70,6 +73,12 @@ export function renderTray(el, C, state) {
   el.classList.toggle('lockready', ph === 'decide' && state.sel != null); // a card is picked: the Lock in button's edge shimmers
   el.classList.toggle('dealt', ph === 'deal' && dealOf(state) != null); // deal taken: the cards shimmer slowly, the next step is the move
   el.classList.toggle('r1', state.round === 0);
+  // Laptop: the decision cards stay hidden through Climate News and until the round's event card is answered or folded away.
+  const evUp = (ph === 'cartoon' || ph === 'deal') && (eventDue(state) || !!(state.ev && state.ev.open));
+  const peek = !isPhone() && (ph === 'cartoon' || evUp);
+  el.classList.toggle('peek', peek);
+  if (el._peek && !peek && (ph === 'deal' || ph === 'decide')) { el.classList.add('rise'); clearTimeout(el._rt); el._rt = setTimeout(() => el.classList.remove('rise'), 1000); }
+  el._peek = peek;
   el.classList.toggle('glassy', canPick); // deal/decide: cards float over the map, translucent until picked
   const changed = patch(el, `<div class="hd"><div><div class="h">${esc(fill(ui.title, { n: state.round + 1, years: rd.years, name: R.name }))}</div>` +
     (ph === 'deal' ? dealStrip(C, state) : ph === 'decide' ? askHtml(ui, state) : `<div class="note">${esc(note)}</div>`) + `</div><div class="hbtns">${btn}</div></div><div id="trayBody" class="tbody">${body}</div>`);

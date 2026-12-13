@@ -537,14 +537,18 @@ var HexWorld = (function () {
   /* ---------- GL ---------- */
   var VS_MAIN = [
     'attribute vec3 aP;attribute vec3 aN;attribute vec3 aC;attribute vec4 aM;',
-    'uniform mat4 uVP;uniform float uT,uWind,uFxType,uFxAmt,uDmg,uRise;uniform vec3 uFxC;',
+    'uniform mat4 uVP;uniform float uT,uWind,uFxType,uFxAmt,uDmg,uRise;uniform vec3 uFxC,uStorm;',
     'varying vec3 vN,vC,vW;varying vec4 vM;varying float vS;',
     'void main(){vec3 p=aP;float k=aM.y;vS=0.0;float d=length(p.xz-uFxC.xy);float near=smoothstep(uFxC.z*1.4,uFxC.z*0.3,d);',
     ' if(uFxType>0.5&&uFxType<1.5&&uDmg>0.0){float dm=uDmg*near;',
  '  if(k>2.5&&k<4.5&&aM.z>50.0){float by=aM.z-100.0;float rel=p.y-by;float th=dm*1.4;vec2 dir=normalize(vec2(1.0,0.55));p.xz+=dir*sin(th)*rel;p.y=by+cos(th)*rel+0.01;}',
  '  if(k>5.5&&k<6.5&&aM.z>50.0){p+=vec3(0.55*dm,0.45*sin(3.1416*min(dm,1.0))-0.16*dm,0.3*dm);}}',
  ' if(k>2.5&&k<4.5){p.x+=sin(uT*1.3+aP.x*4.0+aP.z*3.0)*0.016*aM.w;p.z+=cos(uT*1.1+aP.z*4.0)*0.01*aM.w;}',
-    ' if(k>10.5&&k<11.5){p.y+=0.018*sin(uT*2.1+aM.z)+uRise*near;p.x+=0.006*sin(uT*1.7+aM.z);}',
+    ' if(k>10.5&&k<11.5){p.y+=0.018*sin(uT*2.1+aM.z)+uRise*near;p.x+=0.006*sin(uT*1.7+aM.z);',
+    // typhoon: boats near the eye pitch and roll on the swell, then end up shoved along the track and heeled over
+    '  if(uFxType>0.5&&uFxType<1.5){float h=max(aP.y+0.03,0.0);float a=uStorm.z*smoothstep(4.2,0.6,length(aP.xz-uStorm.xy));',
+    '   p.y+=a*(0.07*sin(uT*5.3+aM.z*1.7)+0.03);p.xz+=a*vec2(sin(uT*4.1+aM.z),cos(uT*3.6+aM.z*1.3))*(0.05+h*1.4);',
+    '   float dm=uDmg*near;vec2 dir=normalize(vec2(1.0,0.55));p.xz+=dir*dm*(0.45+h*1.6);p.y-=dm*h*0.25;}}',
     ' float hid=mod(aM.z,100.0);if(uDmg>0.0&&((uFxType>0.5&&uFxType<1.5)||(uFxType>2.5&&uFxType<3.5))&&((k>4.5&&k<6.5)||(k>12.5&&k<13.5))&&hid>19.5&&hid<40.0&&aM.z<50.0){',
     '  float tl=uDmg*near*(0.35+0.65*fract(hid*0.37));float hy=k>5.5?(k>12.5?0.4:1.0):aM.w;p.xz+=normalize(vec2(1.0,0.55))*tl*0.075*hy;p.y-=tl*0.012;}',
  ' if(k>2.5&&k<4.5){float s=uWind*near*aM.w*(1.0-uDmg*step(50.0,aM.z));p.x+=(sin(uT*7.0+p.x*9.0+p.z*5.0)*0.025+0.05)*s;p.z+=cos(uT*6.0+p.z*8.0)*0.02*s;}',
@@ -710,7 +714,7 @@ var HexWorld = (function () {
       var arr = new Float32Array(m.d), nn = Math.min(arr.length, SHIPMAX); gl.bindBuffer(gl.ARRAY_BUFFER, shipBuf.b); gl.bufferSubData(gl.ARRAY_BUFFER, 0, arr.subarray(0, nn)); shipN = nn / 13;
     }
     var BOATMAX = 13 * 6000, boatBuf = buf(gl, new Float32Array(BOATMAX), true), boatN = 0;
-    var shiftPx = 0, paused = !!opts.paused, lastVP = null, lastBeamA = 0, lastSt = null, role = [0, 0, 0]; var tl = timeline(opts.clip || 'tour'), t0 = performance.now(), raf = 0, lastKey = '', dead = false, speed = opts.speed || 1, clock = 0, last = performance.now();
+    var shiftPx = 0, shiftCur = 0, paused = !!opts.paused, lastVP = null, lastBeamA = 0, lastSt = null, role = [0, 0, 0]; var tl = timeline(opts.clip || 'tour'), t0 = performance.now(), raf = 0, lastKey = '', dead = false, speed = opts.speed || 1, clock = 0, last = performance.now();
     function resize() {
       var dpr = Math.min(window.devicePixelRatio || 1, opts.maxDpr || 1.5), w = canvas.clientWidth || 800, h = canvas.clientHeight || 500;
       if (canvas.width !== Math.round(w * dpr) || canvas.height !== Math.round(h * dpr)) { canvas.width = Math.round(w * dpr); canvas.height = Math.round(h * dpr); }
@@ -753,14 +757,15 @@ var HexWorld = (function () {
       var P = c.pitch * D2R, Y = c.yaw * D2R;
       var tgt = [c.x, 0, c.z], eye = [c.x + c.dist * Math.cos(P) * Math.sin(Y), c.dist * Math.sin(P), c.z + c.dist * Math.cos(P) * Math.cos(Y)];
       var asp = canvas.width / canvas.height, vp = mul(persp(34 * D2R, asp, Math.max(0.05, c.dist * 0.02), c.dist * 6 + 60), look(eye, tgt, [0, 1, 0]));
-      if (shiftPx) { var ty = 2 * shiftPx / Math.max(1, canvas.clientHeight); for (var k = 0; k < 4; k++) vp[k * 4 + 1] += ty * vp[k * 4 + 3]; } // lift the whole picture (and the beam spots) by shiftPx
+      shiftCur = Math.abs(shiftPx - shiftCur) < 0.5 || (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) ? shiftPx : shiftCur + (shiftPx - shiftCur) * 0.08; // glide to a new lift
+      if (shiftCur) { var ty = 2 * shiftCur / Math.max(1, canvas.clientHeight); for (var k = 0; k < 4; k++) vp[k * 4 + 1] += ty * vp[k * 4 + 3]; } // lift the whole picture (and the beam spots) by shiftPx
       lastVP = vp; lastSt = st; lastBeamA = clamp((c.dist - 22) / 50, 0, 1);
       var fogD = S.fogK / Math.max(c.dist, 4), fogC = S.haze ? mix3(S.bg, S.haze, 0.32) : S.bg;
       var fxc = st.fx ? [st.cx, st.cz, st.rad] : [9999, 9999, 1];
       gl.clearColor(S.bg[0], S.bg[1], S.bg[2], 1); gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
       gl.enable(gl.DEPTH_TEST); gl.enable(gl.CULL_FACE); gl.depthMask(true); gl.disable(gl.BLEND);
       gl.useProgram(PM.p);
-      var um = { uVP: vp, uT: t, uDmg: st.dmg || 0, uWind: st.wind, uFxType: st.fx, uFxAmt: st.amt, uFxC: fxc, uLight: S.light, uFog: fogC, uEye: eye, uGlow: S.glow, uDry: S.dry, uFogD: fogD, uGlowAmt: S.glowAmt, uFlash: st.flash, uAmb: S.amb + st.flash * 0.3, uAlpha: 1, uRise: st.rise, uDark: st.dark || 0, uPay: st.pay || 0, uPayAll: st.payAll || 0, uRole: role, uSeaGlow: clamp((c.dist - 10) / 60, 0.08, 1) };
+      var um = { uVP: vp, uT: t, uDmg: st.dmg || 0, uWind: st.wind, uFxType: st.fx, uFxAmt: st.amt, uFxC: fxc, uLight: S.light, uFog: fogC, uEye: eye, uGlow: S.glow, uDry: S.dry, uFogD: fogD, uGlowAmt: S.glowAmt, uFlash: st.flash, uAmb: S.amb + st.flash * 0.3, uAlpha: 1, uRise: st.rise, uDark: st.dark || 0, uPay: st.pay || 0, uPayAll: st.payAll || 0, uRole: role, uStorm: st.storm ? [st.storm[0], st.storm[2], st.wind] : [0, 0, 0], uSeaGlow: clamp((c.dist - 10) / 60, 0.08, 1) };
       for (var k in um) set(gl, PM, k, um[k]);
       [B.bottom, B.sea].forEach(function (b) { bind(gl, PM, b); gl.drawArrays(gl.TRIANGLES, 0, b.n); });
       if (S.landA < 1) { gl.enable(gl.BLEND); gl.blendFunc(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA); }
@@ -786,7 +791,7 @@ var HexWorld = (function () {
       var uf = { uVP: vp, uT: t, uEye: eye, uFog: fogC, uFogD: fogD, uMode: 0, uUseTint: 0, uSpin: 0, uScale: 1, uPos: [0, 0, 0], uA: 1, uTint: [1, 1, 1] };
       for (k in uf) set(gl, PF, k, uf[k]);
       gl.blendFunc(gl.SRC_ALPHA, gl.ONE); set(gl, PF, 'uMode', 3); set(gl, PF, 'uA', c.dist > 60 ? 0.32 : 0.8); bind(gl, PF, B.foam); gl.drawArrays(gl.TRIANGLES, 0, B.foam.n); set(gl, PF, 'uMode', 0);
-      if (c.dist < 70) { set(gl, PF, 'uA', 0.35 + 0.12 * Math.sin(t * 2.1)); bind(gl, PF, B.wake); gl.drawArrays(gl.TRIANGLES, 0, B.wake.n); }
+      if (c.dist < 70) { set(gl, PF, 'uA', (0.35 + 0.12 * Math.sin(t * 2.1)) * (1 - (st.fx === 1 ? st.wind : 0))); bind(gl, PF, B.wake); gl.drawArrays(gl.TRIANGLES, 0, B.wake.n); } // wakes vanish in the storm's chop
       if (c.dist > 30) { set(gl, PF, 'uA', 0.16 * clamp((c.dist - 30) / 40, 0, 1)); bind(gl, PF, B.lanes); gl.drawArrays(gl.TRIANGLES, 0, B.lanes.n); }
       var beamA = clamp((c.dist - 22) / 50, 0, 1) * (0.7 + 0.2 * Math.sin(t * 2.2));
       if (beamA > 0.01) { gl.blendFunc(gl.SRC_ALPHA, gl.ONE); set(gl, PF, 'uA', beamA * (S.stormAdd ? 0.7 : 0.5)); bind(gl, PF, B.beams); gl.drawArrays(gl.TRIANGLES, 0, B.beams.n); if (roleId && thickBeam[roleId]) { bind(gl, PF, thickBeam[roleId]); gl.drawArrays(gl.TRIANGLES, 0, thickBeam[roleId].n); } }

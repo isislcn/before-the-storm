@@ -110,7 +110,7 @@ export function createGame({ role, seed, wildRound, quick = false }) {
 }
 
 /** Quick game: the same three rounds on a shorter clock (set when a game starts or resumes). */
-const QUICK = { cartoon: 6, deal: 30, decide: 20, disaster_debrief: 10, wildcard: 15 };
+const QUICK = { cartoon: 6, cartoon_laptop: 7.4, deal: 30, decide: 20, disaster_debrief: 30, wildcard: 15 };
 let quickClock = false, wideClock = false;
 export function setQuick(on) { quickClock = !!on; }
 /** Laptop (≥ 900 px): the wildcard vote gets the longer clock (timing_seconds.wildcard_laptop). */
@@ -118,6 +118,7 @@ export function setWide(on) { wideClock = !!on; }
 export function phaseSeconds(phase) {
   const t = quickClock ? QUICK : C.timing;
   if (phase === 'wildcard' && wideClock && t.wildcard_laptop) return t.wildcard_laptop;
+  if (phase === 'cartoon' && wideClock && t.cartoon_laptop) return t.cartoon_laptop; // laptop: a 7 s clip, a 0.4 s pause, then the event card
   if (phase === 'deal' && wideClock && t.deal_laptop) return t.deal_laptop; // laptop: a 45 s deal window
   return phase === 'disaster' ? t.disaster_debrief : t[phase] || 0;
 }

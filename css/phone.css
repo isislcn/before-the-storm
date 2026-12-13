@@ -307,3 +307,39 @@
   .phimp .inext{position:sticky;bottom:0;z-index:3;box-shadow:0 -12px 16px 4px rgba(4,12,24,.92)}
   @media (max-height:760px){.phimp .isq{width:min(58vw,200px,21dvh)}.phimp .isq .q{font-size:8.5px;padding:4px}.phimp .isub{display:none}.phimp .ibars li{row-gap:2px}.phimp .bh{font-size:12px}.phimp .dv{font-size:14px}.phimp{gap:8px}.phimp .ibars{gap:6px}.phimp .igoal{padding:8px 10px}.phimp .igoal p{margin-bottom:5px}.phimp .im{padding:8px}.phimp .im p{font-size:13px}}
 }
+
+@media (max-width:640px){
+  /* landing page: the title a little lower (clear of the top buttons), subtitle and hook closer, more room above the build credit */
+  .cover .inner{padding:92px 16px 40px}
+  .cover .csub{margin:-6px 0 2px}
+  .cover .hook{margin-bottom:-6px}
+  .cover .cbuild{font-size:8.5px;bottom:10px;right:14px;opacity:.7}
+
+  /* role page: no world map behind it (the small map in the box stays) */
+  .phone.on-picker #world,.phone.on-picker #beams,.phone.on-picker #pings,.phone.on-picker .vignette{visibility:hidden}
+  .phone.on-picker{background:radial-gradient(120% 80% at 50% 20%,#0d2a44 0%,#071526 55%,#040c18 100%)}
+  /* a tapped role card lights up; only Play starts the game */
+  .rolecard{cursor:default}
+  .rolecard.look{border-color:var(--c)!important;box-shadow:0 0 0 1px var(--c),0 0 20px var(--cg);background:rgba(16,40,66,.9)}
+  .rolecard .go{cursor:pointer;background:rgba(4,14,28,.6);font-weight:700;min-height:34px}
+  .rolecard .go:focus-visible{outline:2px solid var(--c);outline-offset:2px}
+
+  /* event card: a short pause after the news, then it drops in slowly; tighter type so the long ones fit an iPhone 15 */
+  .phone #event{animation:phdrop2 .6s cubic-bezier(.2,.7,.3,1) .4s both;padding:14px 14px 0}
+  @keyframes phdrop2{from{opacity:0;translate:0 -18px}to{opacity:1;translate:0 0}} /* translate, not transform: #event pins transform with !important */
+  .phone #event .evtop{margin:0 0 6px}
+  .phone #event h2{font-size:22px}
+  .phone #event p{font-size:13.5px;line-height:1.42;margin:0 0 6px}
+  .phone #event .evfoot{font-size:11.5px}
+  .phone #event .evside{gap:8px;margin-top:8px}
+  .phone #event .evmara{padding:10px}
+  .phone #event .evmara svg{width:36px;height:36px}
+  .phone #event .evmara .q{font-size:13px;line-height:1.4}
+  .phone #event .evgo{min-height:40px;height:40px;margin:0 0 10px}
+  @media (prefers-reduced-motion: reduce){.phone #event{animation:none}}
+}
+@media (max-width:640px){
+  /* Wait and see: a quiet text button under Lock in */
+  .phone #tray .hbtns{flex-direction:column;gap:2px}
+  .phone #tray .waitsee{width:100%;min-height:40px;height:40px;border:0;background:transparent;color:var(--muted2);font-size:13.5px;font-weight:600;text-decoration:underline;text-underline-offset:3px}
+}

@@ -1880,9 +1880,9 @@
             "mood": "happy"
           },
           {
-            "t": "Offer a cheaper loan, with your own contractors",
-            "d": "Quick money, your firms, your terms.",
-            "term": "Bilateral concessional lending",
+            "t": "Offer a low-interest loan, if they hire contractors from your country",
+            "d": "Quick money at a low rate, but the building work goes to your companies.",
+            "term": "Tied concessional lending",
             "fx": [
               {
                 "a": "↑↑",
@@ -1897,7 +1897,7 @@
             ],
             "dx": 14,
             "dy": -18,
-            "mara": "The new road was built fast, by foreign workers who took the skills home. Nobody here can repair it.",
+            "mara": "The loan looked cheap. With the builders’ bills added, it cost more than the regional bank’s offer. Next time we’ll borrow from someone else.",
             "mood": "worried",
             "hidden": [
               {
@@ -1906,7 +1906,7 @@
                 "g": 0
               }
             ],
-            "later": "The loan was cheap, but your firms’ bills were not. Islands compared the price with other offers."
+            "later": "The interest was low, but the contractors charged more than local builders. Islands added up the full cost, found other lenders cheaper overall, and stopped asking you first."
           },
           {
             "t": "Co-finance payouts for small businesses before storms",
@@ -3268,7 +3268,7 @@
           }
         ]
       ],
-      "who_pick": "Reinsurers · InsurTech · Earth-observation tech"
+      "who_pick": "Reinsurers · InsurTech · Earth-observation Tech"
     },
     {
       "id": "un",

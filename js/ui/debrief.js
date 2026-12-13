@@ -1,5 +1,5 @@
 // 2040 debrief: outcome, Mara in 2040, the player's moves, the five moves that hold up, buttons.
-import { esc, inline, patch, rgba } from './dom.js';
+import { esc, inline, patch, rgba, fill, iconBox } from './dom.js';
 import { face } from './mara.js';
 import { outcome, deckOf, myCard, offerFrom, prepBefore } from '../state.js';
 import { isPhone } from './phone.js';
@@ -37,6 +37,8 @@ export function renderDebrief(el, C, state, visible) {
   const head = `<span class="kicker">${esc(ui.kicker)}</span>` +
     `<h2 class="h name" style="color:${O.color}">${esc(O.name)}</h2><p class="otext">${esc(O.text)}</p>` +
     `<div class="mbox">${face(q === 'tr' || q === 'tl' ? 'happy' : 'worried', 52)}<div><span class="tag">${esc(ui.mara)}</span><q>${esc(O.mara)}</q></div></div>`;
+  // A reminder of who you were, right above your moves.
+  const you = `<p class="played" style="--c:${R.color}">${iconBox(R, 26, 16, 7)}<span>${esc(fill(ui.played, { name: R.pick_name || R.long || R.name }))}</span></p>`;
   const quote = ui.five_quote ? `<blockquote class="bquote wide"><p>${inline(ui.five_quote)} <a class="qsrc" href="insights.html#references">${esc(ui.five_cite || '')} ↗</a></p></blockquote>` : '';
   const acts = `<div class="acts"><button type="button" class="btn teal" data-act="again" data-k="again">${esc(ui.again)}</button>` +
     `<a class="btn2 lg" href="insights.html">${esc(ui.insights)}</a></div>`;
@@ -44,10 +46,10 @@ export function renderDebrief(el, C, state, visible) {
   if (isPhone()) { // two swipeable pages: your 2040 (with Mara and your moves) · what holds up
     const P = C.ui.phone.pages, nx = n => `<button type="button" class="btn2 pnext" data-act="ph-pg" data-n="${n}">${esc(P[n])} ›</button>`, tabs = P.map((t, i) => `<button type="button" role="tab" data-act="ph-pg" data-n="${i}" aria-selected="${i === 0}">${esc(t)}</button>`).join('');
     changed = patch(el, `<div class="ptabs" role="tablist">${tabs}</div><div class="pgs">` +
-      `<section class="pg" aria-label="${esc(P[0])}">${head}<h3>${esc(ui.moves)}</h3><ol>${moves.join('')}</ol>${wild}${nx(1)}</section>` +
+      `<section class="pg" aria-label="${esc(P[0])}">${head}${you}<h3>${esc(ui.moves)}</h3><ol>${moves.join('')}</ol>${wild}${nx(1)}</section>` +
       `<section class="pg" aria-label="${esc(P[1])}"><h3>${esc(ui.five)}</h3><span class="term">${esc(ui.five_sub)}</span><ul class="five">${five}</ul>${quote}${acts}</section></div>`);
   } else changed = patch(el, head +
-    `<div class="cols"><div><h3>${esc(ui.moves)}</h3><ol>${moves.join('')}</ol>${wild}</div>` +
+    `<div class="cols"><div>${you}<h3>${esc(ui.moves)}</h3><ol>${moves.join('')}</ol>${wild}</div>` +
     `<div><h3>${esc(ui.five)}</h3><span class="term">${esc(ui.five_sub)}</span><ul class="five">${five}</ul></div></div>` + quote + acts);
   el.style.borderTop = `4px solid ${O.color}`;
   el.style.boxShadow = `0 10px 40px rgba(0,0,0,.35), 0 0 0 1px ${rgba(O.color, 0.15)}`;

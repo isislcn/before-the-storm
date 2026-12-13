@@ -37,10 +37,16 @@ export function initPhone(content, callbacks) {
     const b = e.target.closest && e.target.closest('[data-act]'); if (!b) return;
     const a = b.dataset.act;
     if (a === 'ph-nodeal') cb.toDecide();
-    else if (a === 'ph-card') { const row = document.querySelector('#tray .cards'), k = row && row.children[Number(b.dataset.n)]; if (k) row.scrollTo({ left: k.offsetLeft - (row.clientWidth - k.offsetWidth) / 2, behavior: 'smooth' }); }
+    else if (a === 'ph-card') toCard(Number(b.dataset.n));
+    else if (a === 'card' && isPhone()) { const n = Number(b.dataset.i); requestAnimationFrame(() => toCard(n)); } // tapping a card at the edge brings it to the middle (after the redraw)
     else if (a === 'ph-pg') { const s = document.querySelector('.end .pgs'), n = Number(b.dataset.n); if (s) s.scrollTo({ left: n * s.clientWidth, behavior: 'smooth' }); }
   });
   addEventListener('resize', () => { if (isPhone()) place(); });
+}
+
+function toCard(n) {
+  const row = document.querySelector('#tray .cards'), k = row && row.children[n];
+  if (k) row.scrollTo({ left: k.offsetLeft - (row.clientWidth - k.offsetWidth) / 2, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
 }
 
 function settle(row) {
@@ -131,6 +137,9 @@ export function renderPhone(S) {
   if (row && row._ix !== ix) { row._ix = ix; const k = row.children[ix]; if (k) row.scrollLeft = k.offsetLeft - (row.clientWidth - k.offsetWidth) / 2; }
   if (row) {
     [...row.children].forEach((k, i) => k.classList.toggle('inview', i === ix));
+    // Keyboard focus follows the card in view (without scrolling), so a redraw never pulls the row back to another card.
+    const fa = document.activeElement;
+    if (fa && fa.parentElement === row && fa !== row.children[ix] && row.children[ix]) row.children[ix].focus({ preventScroll: true });
     let mm = row.parentElement.querySelector('.phm'), dd = row.parentElement.querySelector('.cdots');
     if (!mm) { mm = document.createElement('div'); mm.className = 'phm'; mm.setAttribute('aria-live', 'polite'); row.after(mm); }
     if (!dd) { dd = document.createElement('div'); dd.className = 'cdots'; mm.after(dd); }

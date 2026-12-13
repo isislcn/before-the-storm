@@ -31,7 +31,7 @@ export function patch(el, html) {
   if (el._html === html) return false;
   const a = document.activeElement, key = a && el.contains(a) ? a.dataset.k : null;
   el.innerHTML = html; el._html = html;
-  if (key) { const n = el.querySelector(`[data-k="${CSS.escape(key)}"]`); if (n) n.focus(); }
+  if (key) { const n = el.querySelector(`[data-k="${CSS.escape(key)}"]`); if (n) n.focus({ preventScroll: true }); } // never scroll a row back to the focused control
   return true;
 }
 

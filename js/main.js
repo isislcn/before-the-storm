@@ -43,11 +43,13 @@ const urlWild = { 2: 1, 3: 2 }[params.get('wild')];
 
 let quickMode = false; // chosen on the cover: Quick game or Full game
 let lastRole = null, lastHidden = '', mapFolded = true; // the right column folded to a mini map
-let C, S = null, world, timer, clipSt, aiOpen = null, momentT = 0, wildT = 0, lastSpoken = -1, lastSpots = [];
+let C, S = null, world, timer, clipSt, aiOpen = null, momentT = 0, wildT = 0, foldT = 0, lastSpoken = -1, lastSpots = [];
 let nextSeed = urlSeed ?? (Date.now() >>> 0);
 let wildStep = 0; // after the wildcard vote: 0 = the result card, 1 = Mara (one at a time)
 let paused = null; // ms left on the clock while the game is paused (tab hidden or ⏸)
 const MAP_LIFT = 32; // CSS px (about 1/3 inch)
+const NEWS_DROP = 48; // laptop, Climate News: the clip sits 1/2 inch lower while the decision cards are hidden
+const CLIP_LAPTOP = 7, EVENT_FOLD = 6000; // laptop: seconds of disaster in Climate News; an unanswered event card folds into the news bar
 let screen = 'cover', beat = 0, guide, resumeS = null, coverBg, coverCur, flat = null; // before a game: cover → brief (Mara's story + how to play) → picker
 
 function set(s) { S = s; save(S); render(); }
@@ -60,11 +62,13 @@ function render() {
   const onCover = !S && (screen === 'cover' || screen === 'brief');
   renderCover($('cover'), C, onCover, resumeS);
   document.body.classList.toggle('on-cover', !S && screen === 'cover');
+  document.body.classList.toggle('on-picker', !S && screen === 'picker');
   if (onCover) coverBg.start(); else coverBg.stop();
   if (!S && screen === 'cover') coverCur.start(); else coverCur.stop(); // the ring stays off over Mara's story
   renderBrief($('brief'), C, !S && screen === 'brief', beat);
   renderPicker($('picker'), C, !S && screen === 'picker');
   syncFlatMap(!S && screen === 'picker');
+  lift();
   renderBeams($('beams'), C, lastSpots, S && S.role);
   const hid = C.roles.filter(r => r.merged).map(r => r.id).join();
   if (world && hid !== lastHidden) { lastHidden = hid; world.hideBeams(hid ? hid.split(',') : []); }
@@ -92,6 +96,8 @@ function render() {
   renderAiList($('aiList'), C, S, aiOpen);
   renderFutureMap($('futureMap'), C, S);
   document.body.classList.toggle('rfold', mapFolded);
+  // Laptop debrief: the card's right edge lines up with the end of the phase strip (the Impact step) above it.
+  $('end').style.right = ph === 'debrief' && window.innerWidth >= 900 ? Math.round(window.innerWidth - $('phase').getBoundingClientRect().right) + 'px' : '';
   $('rtab').hidden = mapFolded || $('right').hidden || ph === 'debrief';
   if (!$('rtab').hidden) { const r = $('futureMap').getBoundingClientRect(); $('rtab').style.top = Math.round(r.top + r.height / 2) + 'px'; }
   renderMiniMap($('minimap'), C, S, mapFolded && window.innerWidth >= 900);
@@ -146,7 +152,7 @@ function afterPhaseStart() {
   if (ph === 'decide' && isPhone() && S.sel == null) S = G.selectCard(S, phoneIx()); // phone: the card in view is the one selected
   if (ph === 'wildcard' && S.wild.done) { afterWildVote(); return; } // reloaded between the vote and the resume
   // Climate News plays this round's disaster once (10 s); the rest of the round holds its last frame.
-  if (ph === 'cartoon') world.play(rd.clip, showPending);
+  if (ph === 'cartoon') world.play(rd.clip, showPending, isPhone() ? undefined : { seconds: CLIP_LAPTOP }); // laptop: 7 s of disaster, a 0.4 s pause (cartoon_laptop = 7.4), then the event card
   if (ph === 'deal') { showPending(); if (aiOpen == null && G.dealOf(S) == null && window.innerWidth < 900) aiOpen = (dealOffers(C, S)[0] || {}).id ?? null; }
   if ((ph === 'deal' || ph === 'decide' || ph === 'disaster') && world.current() === 'overview') world.show(rd.clip);
   if (ph === 'disaster' && !S.who) momentT = setTimeout(revealMoment, reducedMotion() || isPhone() ? 300 : 1200); // phone: no map to watch, go straight to Impact
@@ -297,6 +303,7 @@ function showPending() {
     timer.stop();
     set(G.openEvent(S, S.phaseEndsAt - Date.now()));
     refocus('#event button');
+    armFold();
     return;
   }
   showPendingMara();
@@ -313,9 +320,18 @@ function flyToNews() {
   const anim = ghost.animate([{ transform: 'none', opacity: 1 }, { transform: `translate(${b.left - a.left}px, ${b.top - a.top}px) scale(${sx}, ${sy})`, opacity: 0.15 }], { duration: 520, easing: 'cubic-bezier(.5,0,.2,1)' });
   anim.onfinish = () => { ghost.remove(); const n = document.querySelector('#clip .nbox'); if (n) { n.classList.remove('caught'); void n.offsetWidth; n.classList.add('caught'); } };
 }
+/** Laptop: an event card nobody answers folds itself into the news bar after 6 s (held while the pointer is on it). */
+function armFold() {
+  clearTimeout(foldT); foldT = 0;
+  if (isPhone()) return;
+  const t = () => { foldT = 0; if (!S || !(S.ev && S.ev.open)) return; const c = document.getElementById('event'); if (c && (c.matches(':hover') || c.contains(document.activeElement) && document.activeElement !== c.querySelector('button'))) { foldT = setTimeout(t, 1000); return; } closeEventNow(); };
+  foldT = setTimeout(t, EVENT_FOLD);
+}
 function closeEventNow() {
+  clearTimeout(foldT); foldT = 0;
   const held = S.ev && S.ev.left != null;
   flyToNews();
+  if (S.phase === 'cartoon' && held) { set(G.closeEvent(S, Date.now(), false)); enter('deal'); refocus('#mara button'); return; } // the clip is over: straight to the deal window
   set(G.closeEvent(S, Date.now()));
   if (held) timer.run(S.phaseEndsAt);
   showPendingMara();
@@ -394,7 +410,7 @@ function wildChoose(i) {
   const ph1 = isPhone();
   wildStep = ph1 ? 0 : 1;
   if (ph1) world.freeze(C.wildcard.clip);
-  else if (!world.current() || world.current() === 'overview') world.play(C.wildcard.clip, null, { seconds: 9, hold: true, loop: 9 });
+  else if (world.current() !== C.wildcard.clip) world.play(C.wildcard.clip, null, { seconds: 9, hold: true, loop: 9 }); // voted during the alert, before the scene started: play it now
   set(G.openMara(G.applyWildcard(S, i), line, mood, tag));
   setTimer(C.ui.phases.wildcard, fmt(0), false);
   refocus(ph1 ? '#wildfx [data-act=wild-next]' : '#mara button');
@@ -407,11 +423,20 @@ function skip() {
 function toPicker() {
   timer.stop(); paused = null; clearTimeout(momentT); momentT = 0; clearTimeout(wildT); wildT = 0;
   S = null; save(null); aiOpen = null; screen = 'picker'; world.show('overview'); render();
-  const b = document.querySelector('.rolecard'); if (b) b.focus();
+  const b = document.querySelector('button.rolecard, .rolecard button'); if (b) b.focus();
 }
 
+/** Laptop: the whole map sits 1/3 inch higher, clear of the tray; the landslide (a close-up low on the screen) another 1/3 inch;
+ *  during Climate News (no decision cards yet) every clip but the wildcard sits 1/2 inch lower. Phone: the typhoon sits 1/3 inch lower. */
+let lastLift = null;
+function lift() {
+  if (!world) return; // the world reports its first status while it is still being created
+  const cur = world.current(), news = S && S.phase === 'cartoon' && cur !== C.wildcard.clip;
+  const px = isPhone() ? (cur === 'typhoon' ? -MAP_LIFT : 0) : MAP_LIFT + (cur === 'landslide' ? MAP_LIFT : 0) - (news ? NEWS_DROP : 0);
+  if (px !== lastLift) { lastLift = px; world.setShift(px); }
+}
 function onStatus(st) {
-  clipSt = st;
+  clipSt = st; lift();
   if (!S || S.phase === 'debrief') return;
   renderClipStrip($('clip'), C, clipSt, world.current(), S);
 }
@@ -435,7 +460,9 @@ function bind() {
     else if (a === 'wild') wildChoose(Number(b.dataset.i));
     else if (a === 'mara-close') closeMaraNow();
     else if (a === 'event-close') closeEventNow();
-    else if (a === 'event-open') { if (S && !(S.ev && S.ev.open)) { set(G.openEvent(S, null)); refocus('#event button'); } }
+    else if (a === 'event-open') { // reading the event card again holds the clock too (the deal window waits)
+      if (S && !(S.ev && S.ev.open)) { const run = timer.running() && paused == null; if (run) timer.stop(); set(G.openEvent(S, run ? S.phaseEndsAt - Date.now() : null)); refocus('#event button'); }
+    }
     else if (a === 'again') toPicker();
     else if (a === 'deal') { if (S && S.phase === 'deal') { set(G.takeDeal(S, b.dataset.id)); if (isPhone()) toDecide(); else refocus(); } }
     else if (a === 'wild-next') { wildStep = 1; render(); refocus('#mara button'); }
@@ -448,7 +475,7 @@ function bind() {
     else if (a === 'cover-howto') { beat = 0; go('brief'); const h = $('howstrip'); h.scrollIntoView({ block: 'nearest' }); h.classList.add('flash'); h.querySelector('button').focus(); }
     else if (a === 'brief-next') { beat++; render(); }
     else if (a === 'brief-back') { beat = Math.max(0, beat - 1); render(); }
-    else if (a === 'to-picker') go('picker', '.rolecard');
+    else if (a === 'to-picker') go('picker', 'button.rolecard, .rolecard button');
     else if (a === 'to-brief') go('brief', '#brief [data-k=bnext]');
     else if (a === 'gloss') glossary();
     else if (a === 'gloss-close') glossary(false);
@@ -459,6 +486,12 @@ function bind() {
   const hot = e => { const c = e.target.closest && e.target.closest('.rolecard'); if (flat) flat.highlight(c ? c.dataset.id : null); };
   $('picker').addEventListener('mouseover', hot); $('picker').addEventListener('focusin', hot);
   $('picker').addEventListener('mouseleave', () => { if (flat) flat.highlight(null); });
+  // Phone: a tap on a role card only looks at it (it lights up, with its spot on the map); Play starts the game.
+  $('picker').addEventListener('click', e => {
+    const c = e.target.closest('.rolecard'); if (!c || !isPhone() || e.target.closest('button')) return;
+    document.querySelectorAll('.rolecard.look').forEach(n => n.classList.toggle('look', n === c)); c.classList.add('look');
+    if (flat) flat.highlight(c.dataset.id);
+  });
   addEventListener('resize', () => { if (flat) flat.resize(); });
   // In a round: hovering or focusing a player (list row or deal chip) lights up its spot on the map.
   const beamHot = e => {
@@ -498,7 +531,6 @@ async function boot() {
   $('foot').innerHTML = inline(C.ui.footer);
   clipSt = C.ui.clip.overview;
   world = createWorld($('world'), { onStatus, overview: C.ui.clip.overview, onSpots: sp => { lastSpots = sp; renderBeams($('beams'), C, sp, S && S.role); renderDealPops($('dealpops'), C, S, sp); }, onHomes: h => renderPings($('pings'), h) });
-  const lift = () => world.setShift(isPhone() ? 0 : MAP_LIFT); // laptop: the whole map sits 1/3 inch higher, clear of the tray
   lift(); addEventListener('resize', lift);
   timer = createTimer({ onTick, onEnd });
   guide = createGuide(C);
