@@ -306,7 +306,7 @@
   "cover": {
     "kicker": "A foresight game for small island states · 2026 → 2040",
     "title": "Before the Storm",
-    "hook": "Storms are coming. Recovery money only moves fast if it’s agreed first. Three rounds to agree it.",
+    "hook": "Storms are coming. Recovery money only moves fast if it’s pre-agreed.\nThree rounds to agree it,¦ and one surprise you can’t plan for.",
     "chips": [
       [
         "role",
@@ -321,16 +321,18 @@
         "Survive the storms"
       ],
       [
-        "map",
-        "See your 2040"
+        "surprise",
+        "Face the unexpected"
       ]
     ],
     "start": "Full game",
     "howto": "How to play",
     "hint": "Click anywhere or press Enter to begin",
+    "fullscreen": "Play full screen: tap Share {share} in Safari, then “Add to Home Screen”.",
+    "fullscreen_close": "Hide this tip",
     "fine": "You + 7 players · based on the foresight paper [*Financing Resilience Toward 2040* ↗](insights.html)",
     "resume": "Resume your game",
-    "build": "Built December 2026 · I. LI",
+    "build": "Built December 2026 · [I. LI](https://www.linkedin.com/in/isis-li/)",
     "start_sub": "8 roles · 3 rounds · ~8 min",
     "quick": "Quick game",
     "quick_sub": "5 roles · 3 rounds · ~4 min"

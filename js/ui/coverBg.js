@@ -1,6 +1,7 @@
 // Cover background: a dark globe turning slowly, glowing money and insurance routes from funders to island regions,
 // faint storm swirls, slow rain, and a lightning flash every few seconds that lights up the title.
 // Canvas 2D, 30 fps, paused when hidden; reduced motion draws one still frame.
+import { makeTyphoon, drawTyphoon } from './typhoon.js';
 const reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
 const D = Math.PI / 180;
 
@@ -14,11 +15,18 @@ const STORMS = [[-62, 16, 1.4], [172, -15, 1.5], [140, 14, 1.2], [178, -22, 0.9]
 export function createCoverBg(canvas, title) {
   const ctx = canvas.getContext('2d');
   const isLand = window.HexWorld && window.HexWorld.isLand;
-  const dots = [];
-  if (isLand) for (let lat = -56; lat <= 76; lat += 2.1) {
-    const step = 2.1 / Math.max(0.25, Math.cos(lat * D));
-    for (let lon = -180; lon < 180; lon += step) if (isLand(lon, lat)) dots.push([lon, lat]);
+  // Land dots on a grid of `deg` degrees. Big screens (a 65" TV) get a finer grid and larger dots, so the continents stay solid.
+  const grids = {};
+  function landDots(deg) {
+    if (grids[deg]) return grids[deg];
+    const out = grids[deg] = [];
+    if (isLand) for (let lat = -56; lat <= 76; lat += deg) {
+      const step = deg / Math.max(0.25, Math.cos(lat * D));
+      for (let lon = -180; lon < 180; lon += step) if (isLand(lon, lat)) out.push([lon, lat]);
+    }
+    return out;
   }
+  const storms = STORMS.map((_, k) => makeTyphoon(k + 3, 70)); // satellite-style typhoons
   const drops = Array.from({ length: 140 }, () => [Math.random(), Math.random(), 0.4 + Math.random() * 0.6]);
   let W = 0, H = 0, dpr = 1, raf = 0, last = 0, t = 0, running = false, flash = 0, nextFlash = 2.5, bolt = null;
 
@@ -53,6 +61,7 @@ export function createCoverBg(canvas, title) {
   function draw(dt) {
     t += dt;
     const cx = W / 2, cy = H * 0.56, r = Math.min(W, H) * 0.44, rot = 150 + t * 3.2; // ~3° a second
+    const k = Math.max(1, r / 400), dots = landDots(k > 1.6 ? 1.4 : 2.1), ds = 2.3 * Math.min(k, 1.6), kl = Math.sqrt(k); // scale marks with the globe (base: a 900 px tall window)
     ctx.clearRect(0, 0, W, H);
     // atmosphere and the dark sphere
     let g = ctx.createRadialGradient(cx, cy, r * 0.9, cx, cy, r * 1.25);
@@ -61,23 +70,20 @@ export function createCoverBg(canvas, title) {
     g = ctx.createRadialGradient(cx - r * 0.35, cy - r * 0.4, r * 0.1, cx, cy, r);
     g.addColorStop(0, '#0d2a44'); g.addColorStop(1, '#030a15');
     ctx.fillStyle = g; ctx.beginPath(); ctx.arc(cx, cy, r, 0, 7); ctx.fill();
-    ctx.strokeStyle = 'rgba(125,211,252,0.35)'; ctx.lineWidth = 1.2; ctx.stroke();
+    ctx.strokeStyle = 'rgba(125,211,252,0.35)'; ctx.lineWidth = 1.2 * k; ctx.stroke();
     // land as glowing dots
     for (const [lo, la] of dots) {
       const [x, y, z] = proj(lo, la, rot, cx, cy, r);
       if (z <= 0) continue;
       ctx.fillStyle = `rgba(110,231,220,${0.18 + 0.7 * z})`;
-      ctx.fillRect(x - 1.1, y - 1.1, 2.3, 2.3);
+      ctx.fillRect(x - ds / 2, y - ds / 2, ds, ds);
     }
     // storm swirls over the oceans
-    STORMS.forEach(([lo0, la0, sz], k) => { // each typhoon drifts slowly west and back, spinning
-      const lo = lo0 - 8 * Math.sin(t * 0.05 + k), la = la0 + 2 * Math.cos(t * 0.04 + k);
+    STORMS.forEach(([lo0, la0, sz], i) => { // each typhoon drifts slowly west and back, spinning
+      const lo = lo0 - 8 * Math.sin(t * 0.05 + i), la = la0 + 2 * Math.cos(t * 0.04 + i);
       const [x, y, z] = proj(lo, la, rot, cx, cy, r);
       if (z <= 0.1) return;
-      ctx.save(); ctx.translate(x, y); ctx.rotate(-t * 0.9); ctx.strokeStyle = `rgba(230,246,244,${0.3 * z})`; ctx.lineWidth = 1.6;
-      for (let a = 0; a < 3; a++) { ctx.beginPath(); for (let s = 0; s <= 20; s++) { const u = s / 20, rr = (3 + u * 16) * sz * z, ang = a * 2.09 + u * 3.6; s ? ctx.lineTo(Math.cos(ang) * rr, Math.sin(ang) * rr) : ctx.moveTo(Math.cos(ang) * rr, Math.sin(ang) * rr); } ctx.stroke(); }
-      ctx.fillStyle = `rgba(230,246,244,${0.35 * z})`; ctx.beginPath(); ctx.arc(0, 0, 2.2 * sz * z, 0, 7); ctx.fill();
-      ctx.restore();
+      drawTyphoon(ctx, storms[i], x, y, 26 * sz * z * kl, -t * 0.9, 0.8 * z);
     });
     // routes: faint arc + a bright pulse travelling from funder to island
     ROUTES.forEach(([fi, ii], k) => {
@@ -87,13 +93,13 @@ export function createCoverBg(canvas, title) {
         const [lo, la, alt] = along(a, b, s / 40), [x, y, z] = proj(lo, la, rot, cx, cy, r, alt);
         if (z > -0.05) { pen ? ctx.lineTo(x, y) : ctx.moveTo(x, y); pen = true; } else pen = false;
       }
-      ctx.strokeStyle = `rgba(${col},0.42)`; ctx.lineWidth = 1.3; ctx.stroke();
+      ctx.strokeStyle = `rgba(${col},0.42)`; ctx.lineWidth = 1.3 * kl; ctx.stroke();
       const u = ((t * 0.12 + k * 0.137) % 1);
       for (let s = 0; s < 8; s++) {
         const uu = u - s * 0.012; if (uu < 0) break;
         const [lo, la, alt] = along(a, b, uu), [x, y, z] = proj(lo, la, rot, cx, cy, r, alt);
         if (z <= 0) continue;
-        ctx.fillStyle = `rgba(${col},${(1 - s / 8) * 0.95})`; ctx.beginPath(); ctx.arc(x, y, 2.4 - s * 0.2, 0, 7); ctx.fill();
+        ctx.fillStyle = `rgba(${col},${(1 - s / 8) * 0.95})`; ctx.beginPath(); ctx.arc(x, y, (2.4 - s * 0.2) * kl, 0, 7); ctx.fill();
       }
     });
     // island regions pulse
@@ -101,9 +107,9 @@ export function createCoverBg(canvas, title) {
       const [x, y, z] = proj(lo, la, rot, cx, cy, r);
       if (z <= 0) return;
       const ph = (t * 0.6 + k * 0.3) % 1;
-      ctx.strokeStyle = `rgba(251,113,133,${(1 - ph) * 0.8 * z})`; ctx.lineWidth = 1.2;
-      ctx.beginPath(); ctx.arc(x, y, 3 + ph * 14, 0, 7); ctx.stroke();
-      ctx.fillStyle = `rgba(251,113,133,${0.9 * z})`; ctx.beginPath(); ctx.arc(x, y, 2.4, 0, 7); ctx.fill();
+      ctx.strokeStyle = `rgba(251,113,133,${(1 - ph) * 0.8 * z})`; ctx.lineWidth = 1.2 * kl;
+      ctx.beginPath(); ctx.arc(x, y, (3 + ph * 14) * kl, 0, 7); ctx.stroke();
+      ctx.fillStyle = `rgba(251,113,133,${0.9 * z})`; ctx.beginPath(); ctx.arc(x, y, 2.4 * kl, 0, 7); ctx.fill();
     });
     if (reduce.matches) return;
     // slow rain

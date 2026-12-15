@@ -25,7 +25,7 @@ import { renderBeams } from './ui/beams.js';
 import { renderPings } from './ui/pings.js';
 import { renderDealPops } from './ui/dealPops.js';
 import { renderWildFx, placeWildFx } from './ui/wildFx.js';
-import { renderCover } from './ui/cover.js';
+import { renderCover, hideFsTip } from './ui/cover.js';
 import { renderBrief } from './ui/brief.js';
 import { renderGlossary, toggleGlossary } from './ui/glossary.js';
 import { createGuide, guideSeen, setGuideMode } from './ui/guide.js';
@@ -472,6 +472,7 @@ function bind() {
     else if (a === 'resume') resumeGame();
     else if (a === 'brief-close') go('cover', '#cover .start');
     else if (a === 'cover-start' || a === 'cover-quick') { quickMode = a === 'cover-quick'; G.setQuick(quickMode); applyLite(C, quickMode); beat = 0; go('brief', '#brief [data-k=bnext]'); }
+    else if (a === 'fs-tip') hideFsTip();
     else if (a === 'cover-howto') { beat = 0; go('brief'); const h = $('howstrip'); h.scrollIntoView({ block: 'nearest' }); h.classList.add('flash'); h.querySelector('button').focus(); }
     else if (a === 'brief-next') { beat++; render(); }
     else if (a === 'brief-back') { beat = Math.max(0, beat - 1); render(); }
@@ -501,7 +502,7 @@ function bind() {
   };
   document.addEventListener('mouseover', beamHot); document.addEventListener('focusin', beamHot);
   // Cover: a click anywhere outside its buttons and links opens Mara's story.
-  $('cover').addEventListener('click', e => { if (screen === 'cover' && !S && !e.target.closest('button, a')) { quickMode = isPhone(); G.setQuick(quickMode); applyLite(C, quickMode); beat = 0; go('brief', '#brief [data-k=bnext]'); } });
+  $('cover').addEventListener('click', e => { if (screen === 'cover' && !S && !e.target.closest('button, a, .fstip')) { quickMode = isPhone(); G.setQuick(quickMode); applyLite(C, quickMode); beat = 0; go('brief', '#brief [data-k=bnext]'); } });
   document.addEventListener('keydown', e => {
     const onCtl = e.target.closest && e.target.closest('button, a, input, select, textarea');
     if (e.key === 'Escape' && !$('gloss').hidden) { glossary(false); return; }

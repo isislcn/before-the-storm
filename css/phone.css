@@ -343,3 +343,22 @@
   .phone #tray .hbtns{flex-direction:column;gap:2px}
   .phone #tray .waitsee{width:100%;min-height:40px;height:40px;border:0;background:transparent;color:var(--muted2);font-size:13.5px;font-weight:600;text-decoration:underline;text-underline-offset:3px}
 }
+
+/* Cover: iPhone Safari tip to add the game to the Home Screen for full screen (where the laptop's "click anywhere" hint sits) */
+.cover .fstip{display:none}
+@media (max-width:640px){
+  .cover .fstip{display:flex;align-items:center;gap:8px;max-width:340px;margin:10px auto 0;padding:8px 6px 8px 12px;border-radius:10px;border:1px solid rgba(125,211,252,.35);background:rgba(9,30,46,.75);color:#e6f6f4;font-size:13px;line-height:1.4;text-align:left}
+  .cover .fstip svg{vertical-align:-2px;color:#7dd3fc}
+  .cover .fstip .x{flex:none;width:36px;height:36px;border:0;border-radius:8px;background:transparent;color:#cfe8f0;font-size:20px;line-height:1;cursor:pointer}
+}
+
+/* Cover on short phone screens (iPhone in Safari, ~660 px tall): scroll instead of clipping the title under the top buttons */
+@media (max-width:640px){
+  .cover{flex-direction:column;align-items:center;justify-content:flex-start;overflow-y:auto}
+  .cover .inner{margin:auto 0}
+  .cover .cbuild{position:static;align-self:flex-end;margin:4px 14px 10px 0}
+  .cover .fstip{margin-top:6px;font-size:12.5px}
+}
+/* Cover hook on phones: balanced lines, so no line is left with one or two words */
+@media (max-width:640px){ .cover .hook{text-wrap:balance} }
+@media (max-width:640px){ .cover .hook .pbr{display:inline} }
