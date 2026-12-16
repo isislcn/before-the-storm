@@ -49,7 +49,7 @@ let wildStep = 0; // after the wildcard vote: 0 = the result card, 1 = Mara (one
 let paused = null; // ms left on the clock while the game is paused (tab hidden or ⏸)
 const MAP_LIFT = 32; // CSS px (about 1/3 inch)
 const NEWS_DROP = 48; // laptop, Climate News: the clip sits 1/2 inch lower while the decision cards are hidden
-const CLIP_LAPTOP = 7, EVENT_FOLD = 6000; // laptop: seconds of disaster in Climate News; an unanswered event card folds into the news bar
+const CLIP_NEWS = 7, EVENT_FOLD = 6000; // seconds of disaster in Climate News; laptop: an unanswered event card folds into the news bar
 let screen = 'cover', beat = 0, guide, resumeS = null, coverBg, coverCur, flat = null; // before a game: cover → brief (Mara's story + how to play) → picker
 
 function set(s) { S = s; save(S); render(); }
@@ -149,10 +149,9 @@ function placeBubble() {
 function afterPhaseStart() {
   clearTimeout(momentT); momentT = 0; clearTimeout(wildT); wildT = 0;
   const ph = S.phase, rd = C.rounds[S.round];
-  if (ph === 'decide' && isPhone() && S.sel == null) S = G.selectCard(S, phoneIx()); // phone: the card in view is the one selected
   if (ph === 'wildcard' && S.wild.done) { afterWildVote(); return; } // reloaded between the vote and the resume
   // Climate News plays this round's disaster once (10 s); the rest of the round holds its last frame.
-  if (ph === 'cartoon') world.play(rd.clip, showPending, isPhone() ? undefined : { seconds: CLIP_LAPTOP }); // laptop: 7 s of disaster, a 0.4 s pause (cartoon_laptop = 7.4), then the event card
+  if (ph === 'cartoon') world.play(rd.clip, showPending, { seconds: CLIP_NEWS }); // 7 s of disaster, a 0.4 s pause (cartoon = 7.4 s), then the event card
   if (ph === 'deal') { showPending(); if (aiOpen == null && G.dealOf(S) == null && window.innerWidth < 900) aiOpen = (dealOffers(C, S)[0] || {}).id ?? null; }
   if ((ph === 'deal' || ph === 'decide' || ph === 'disaster') && world.current() === 'overview') world.show(rd.clip);
   if (ph === 'disaster' && !S.who) momentT = setTimeout(revealMoment, reducedMotion() || isPhone() ? 300 : 1200); // phone: no map to watch, go straight to Impact
@@ -362,8 +361,9 @@ function lockIn(i, auto = false) {
 }
 /** Phone: the deal card comes before the decision cards; taking a deal (or "No deal") moves straight on. */
 function toDecide() { if (S && S.phase === 'deal') { enter('decide'); refocus('#tray .card'); } }
-/** Phone: swiping to a card selects it in Decide (in the deal window it only changes Mara's preview). */
-function phoneSettle(i) { if (S && S.phase === 'decide' && S.sel !== i) set(G.selectCard(S, i)); }
+/** Phone: swiping only browses the cards. Nothing is picked until Lock in (the card in view) or a tap, so if time runs out
+ *  the round counts as Wait and see and Impact shows what doing nothing cost, as on the laptop. */
+function phoneSettle() {}
 /** Pause: the clock stops (tab hidden, or ⏸ on the phone); resuming gives back the time that was left. */
 function pause() {
   if (!S || paused != null || !timer.running() || S.phase === 'debrief' || guide.running()) return;

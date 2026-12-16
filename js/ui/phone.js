@@ -175,6 +175,8 @@ function impact(S, R) {
   const bars = C.ui.map.mini.map(([h], i) => bar(h, i, v0[i], v1[i], COLS[i], i === 3)).join('');
   const goal = `<div class="igoal" style="--c:${R.color}"><span class="gk">${esc(ui.goal)}</span><p>${esc(R.goal)}</p><ul class="ibars">${R.m.map((h, i) => bar(h, i, f.m.mine[i], m.mine[i], i ? '#fbbf24' : R.color)).join('')}</ul></div>`;
   const mine = myCard(S);
+  // Waited, or the clock ran out with nothing picked: say so first, as the laptop does, so doing nothing has a visible cost.
+  const tu = C.ui.tray, auto = mine && mine.idle ? `<p class="autolock" role="note">${S.auto ? '⏱ ' : ''}${fill(esc(S.auto ? tu.timeout : tu.waited), { t: `<b>${esc(mine.t)}</b>` })} ${esc(mine.d)}</p>` : '';
   const hid = mine && mine.hidden && mine.hidden.length ? `<p class="hidcost"><b>⚠ ${esc(ui.hidden)}:</b> ${mine.hidden.map(x => `<span class="pill b">${esc(x.a)} ${esc(x.n)}</span>`).join(' ')}</p>` : '';
   const O = C.outcomes.outcomes, sq = ['tl', 'tr', 'bl', 'br'].map(q => `<i class="q" style="--qc:${QCOL[q]}"><span>${esc(O[q].name)}</span></i>`).join('');
   // The arrow from where the world stood to where it is now (drawn once the dot has moved). The square is 100×100, y up.
@@ -185,7 +187,7 @@ function impact(S, R) {
   const key = S.round + '|' + S.hist.length;
   patch($('phImpact'), `<p class="kicker">${esc(fill(ui.impact, { n: S.round + 1 }))}</p><p class="isub">${esc(ui.impact_sub)}</p>` +
     `<div class="isq" role="img" aria-label="${esc(C.ui.map.title)}">${sq}${arrow}<span class="ghost" style="left:${f.pos.x}%;bottom:${f.pos.y}%"></span><span class="dot" style="left:${f.pos.x}%;bottom:${f.pos.y}%" data-x="${now.x}" data-y="${now.y}"></span></div>` +
-    `<ul class="ibars">${bars}</ul>${goal}${hid}${mara}` +
+    `${auto}<ul class="ibars">${bars}</ul>${goal}${hid}${mara}` +
     `<button type="button" class="btn inext" data-act="next">${esc(isLastRound(S) ? ui.see2040 : ui.next)}</button>`);
   if (shownImpact === key) return;
   shownImpact = key;

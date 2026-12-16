@@ -849,3 +849,6 @@ body:not(.phone) .tray.lockready [data-act=lock]::after{content:none}
   .wildfx.wnarrow .wv b{font-size:19px}
   .wildfx.wnarrow .wp ul{font-size:12px}
 }
+
+/* Quick game: two decision cards share the row */
+@media (min-width:900px){.tray .cards:has(> :nth-child(2):last-child){grid-template-columns:repeat(2,minmax(0,1fr))}}

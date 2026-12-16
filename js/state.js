@@ -87,7 +87,20 @@ function avoidFor(state, round) {
   return set;
 }
 /** The player's three cards this round (with repeats of deals swapped out). */
-export function myDeck(state, round = state.round) { return deckOf(roleById(state.role), round, state.seed, avoidFor(state, round)); }
+export function myDeck(state, round = state.round) {
+  const d = deckOf(roleById(state.role), round, state.seed, avoidFor(state, round));
+  if (!state.quick || d.length <= 2) return d;
+  // Quick game: two cards a round (plus Wait and see), one sound move and one tempting one when the deck has both.
+  const g = d.find(c => !isBad(c)), b = d.find(isBad);
+  return g && b ? d.filter(c => c === g || c === b) : d.slice(0, 2);
+}
+/** Wildcard options this player sees (indices into C.wildcard.options): the ones their role can lead on, plus Wait and see last.
+ *  Quick game: two options plus Wait and see. */
+export function wildChoices(state) {
+  const opts = C.wildcard.options, wait = opts.length - 1;
+  const mine = opts.map((o, i) => i).filter(i => i !== wait && (!opts[i].roles || opts[i].roles.includes(state.role)));
+  return (state.quick ? mine.slice(0, 2) : mine).concat(wait);
+}
 /** Any role's cards: the player's own deck for the player's role. */
 export function deckFor(state, role, round = state.round) { return role.id === state.role ? myDeck(state, round) : deckOf(role, round, state.seed); }
 /** The card the player locked in for a round (the idle card if time ran out), or null. */
@@ -97,7 +110,7 @@ export function myCard(state, round = state.round) {
 }
 
 export function createGame({ role, seed, wildRound, quick = false }) {
-  const wr = quick ? -1 : wildRound === 1 || wildRound === 2 ? wildRound : (mulberry32(seed >>> 0)() < 0.5 ? 1 : 2); // quick game: no wildcard
+  const wr = wildRound === 1 || wildRound === 2 ? wildRound : quick ? 2 : (mulberry32(seed >>> 0)() < 0.5 ? 1 : 2); // quick game: always between rounds 2 and 3
   const st = C.outcomes.start;
   return {
     v: 2, seed, role, quick, round: 0, phase: 'cartoon', phaseEndsAt: 0, pausedLeft: 0,
@@ -110,7 +123,7 @@ export function createGame({ role, seed, wildRound, quick = false }) {
 }
 
 /** Quick game: the same three rounds on a shorter clock (set when a game starts or resumes). */
-const QUICK = { cartoon: 6, cartoon_laptop: 7.4, deal: 30, decide: 20, disaster_debrief: 30, wildcard: 15 };
+const QUICK = { cartoon: 7.4, deal: 25, decide: 15, disaster_debrief: 30, wildcard: 15 }; // ~4 min with the wildcard
 let quickClock = false, wideClock = false;
 export function setQuick(on) { quickClock = !!on; }
 /** Laptop (≥ 900 px): the wildcard vote gets the longer clock (timing_seconds.wildcard_laptop). */
@@ -118,8 +131,6 @@ export function setWide(on) { wideClock = !!on; }
 export function phaseSeconds(phase) {
   const t = quickClock ? QUICK : C.timing;
   if (phase === 'wildcard' && wideClock && t.wildcard_laptop) return t.wildcard_laptop;
-  if (phase === 'cartoon' && wideClock && t.cartoon_laptop) return t.cartoon_laptop; // laptop: a 7 s clip, a 0.4 s pause, then the event card
-  if (phase === 'deal' && wideClock && t.deal_laptop) return t.deal_laptop; // laptop: a 45 s deal window
   return phase === 'disaster' ? t.disaster_debrief : t[phase] || 0;
 }
 

@@ -2,7 +2,7 @@
 // Laptop: full size for 8 s, then it folds to a panel on the left; the arrow opens it again. Phone: 4 s, then a bottom sheet.
 import { esc, fill, patch, termLine } from './dom.js';
 import { fmt } from '../timer.js';
-import { phaseSeconds, repeats } from '../state.js';
+import { phaseSeconds, repeats, wildChoices } from '../state.js';
 
 const CIRC = 314;
 const wide = () => window.innerWidth >= 900;
@@ -24,6 +24,7 @@ document.addEventListener('keydown', trap, true);
 /** role: only the options this role can lead on are shown (plus "Wait and see"). */
 export function renderWildcard(el, C, visible, role, state) {
   const ui = C.ui.wild, w = C.wildcard;
+  const show = new Set(state ? wildChoices(state) : w.options.map((o, i) => i).filter(i => !o.roles || o.roles.includes(role))); // quick game: 2 + Wait and see
   el.hidden = !visible;
   if (!visible) { el._html = null; el.innerHTML = ''; trapped = null; clearTimeout(miniT); miniT = 0; el.classList.remove('mini'); return; }
   const fresh = patch(el, `<div class="wild-veil"></div><div class="wild-frame" aria-hidden="true"></div><div class="wild-stripe" aria-hidden="true"></div>` +
@@ -37,7 +38,7 @@ export function renderWildcard(el, C, visible, role, state) {
     `<span class="vote">${esc(ui.vote)}</span></div>` +
     `<div class="main"><span class="sr-only">${esc(ui.banner)}</span><h2 id="wildH">${esc(w.title)}</h2>` +
     `<div class="bd" id="wildB">${esc(w.body)}</div>${termLine(w.term, 'wterm')}` +
-    `<div class="opts">${w.options.map((o, i) => (o.roles && !o.roles.includes(role)) ? '' : `<button type="button" data-act="wild" data-i="${i}" data-k="wild-${i}">` +
+    `<div class="opts">${w.options.map((o, i) => !show.has(i) ? '' : `<button type="button" data-act="wild" data-i="${i}" data-k="wild-${i}">` +
       `<span class="t">${esc(state && repeats(state, o) ? fill(ui.speed_up, { t: o.t }) : o.t)}</span><span class="d">${esc(o.d)}</span><span class="r">${esc(o.term)}</span></button>`).join('')}</div>` +
     `</div></div></section>`);
   if (fresh) {

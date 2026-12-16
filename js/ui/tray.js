@@ -58,7 +58,7 @@ export function renderTray(el, C, state) {
   else if (ph === 'cartoon') btn = ''; // Climate News: nothing to press yet
   else { // choosing to do nothing is a move too: Wait and see sits beside Lock in (laptop) or under it (phone)
     const wait = ph === 'decide' ? `<button type="button" class="btn2 lg waitsee" data-act="wait" data-k="wait" title="${esc(ui.wait_tip)}">${esc(ui.wait)}</button>` : '';
-    const lock = `<button type="button" class="btn" data-act="lock" data-k="main"${ph === 'decide' && state.sel != null ? '' : ' disabled'}>${esc(isPhone() ? ui.lock_long : ui.lock)}</button>`;
+    const lock = `<button type="button" class="btn" data-act="lock" data-k="main"${ph === 'decide' && (state.sel != null || isPhone()) ? '' : ' disabled'}>${esc(isPhone() ? ui.lock_long : ui.lock)}</button>`;
     btn = isPhone() ? lock + wait : wait + lock;
   }
   const open = el.querySelector('details[open]') != null;

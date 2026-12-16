@@ -362,3 +362,17 @@
 /* Cover hook on phones: balanced lines, so no line is left with one or two words */
 @media (max-width:640px){ .cover .hook{text-wrap:balance} }
 @media (max-width:640px){ .cover .hook .pbr{display:inline} }
+/* Phone: the map fades out (not a hard cut) when the event card or a full-screen step takes over */
+@media (max-width:640px){
+  .phone #world,.phone #beams,.phone #pings{transition:opacity .7s ease,visibility 0s linear 0s;opacity:1}
+  .phone.nomap #world,.phone.nomap #beams,.phone.nomap #pings{opacity:0;transition:opacity .7s ease,visibility 0s linear .7s}
+  #phImpact .autolock{margin:0 0 10px;padding:8px 12px;border-radius:9px;background:rgba(251,191,36,.12);border:1px solid rgba(251,191,36,.45);color:#fde68a;font-size:13px;line-height:1.4}
+}
+@media (max-width:640px) and (prefers-reduced-motion: reduce){ .phone #world,.phone.nomap #world{transition:none} }
+/* Impact on short phone screens: a smaller quadrant so the whole result fits on one screen */
+@media (max-width:640px) and (max-height:760px){
+  .phimp .isq{width:min(50vw,170px,20dvh)}
+  .phimp .isq .q{font-size:8px;padding:3px 4px}
+  .phimp .isq .dot,.phimp .isq .ghost{width:14px;height:14px;margin:0 0 -7px -7px}
+  .phimp .autolock{font-size:12.5px;padding:6px 10px;margin-bottom:6px}
+}

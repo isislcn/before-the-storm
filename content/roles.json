@@ -3708,13 +3708,17 @@
       "timer.players_ready_value",
       "picker.roles_line",
       "map.sub",
-      "clip.overview.where"
+      "clip.overview.where",
+      "phone.ask_sub",
+      "guide.steps.1.h"
     ],
     "ui": {
       "timer.players_ready_value": "1 / 5",
       "picker.roles_line": "**5 players (quick game):** the Pacific Islands facing the storms · Southern Partners and Northern Funders holding the money · the Risk Market selling cover · UNOSSC, the broker connecting them.",
       "map.sub": "all 5 players",
-      "clip.overview.where": "5 player groups"
+      "clip.overview.where": "5 player groups",
+      "phone.ask_sub": "Swipe to compare the 2 choices, then lock one in. Costs show after you lock in.",
+      "guide.steps.1.h": "The 4 other players"
     }
   },
   "idle": {

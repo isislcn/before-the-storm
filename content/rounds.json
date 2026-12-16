@@ -1,18 +1,16 @@
 {
   "_note": "ai = per-round drift [dx,dy] applied by the AI world. clip = the disaster shown in Climate News before the round. event = the event card shown after Climate News (the round's action cards respond to it); event.mara = Mara's reaction to the event, shown beside the card. mara_up = the line Mara adds at impact only if the round moved the world toward Cooperative Resilience (top-right).",
   "timing_seconds": {
-    "cartoon": 6,
-    "cartoon_laptop": 7.4,
-    "deal": 60,
-    "deal_laptop": 45,
-    "decide": 30,
+    "cartoon": 7.4,
+    "deal": 45,
+    "decide": 55,
     "disaster_debrief": 30,
     "wildcard": 20,
     "wildcard_laptop": 30
   },
   "rounds": [
     {
-      "years": "2026–30",
+      "years": "2026–2030",
       "clip": "typhoon",
       "news": "A Category 5 cyclone hits. The regional insurance pays out in 72 hours.",
       "ai": [
@@ -43,7 +41,7 @@
       "mara_up": "The second count found us. This time the money reached the outer islands too."
     },
     {
-      "years": "2030–35",
+      "years": "2031–2035",
       "clip": "sea",
       "news": "Heavy rain and a king tide flood low-lying towns. There is no pre-arranged cover, so the government borrows again.",
       "ai": [
@@ -74,7 +72,7 @@
       "mara_up": "Premiums went up everywhere, but our regional insurance still paid out after the flood."
     },
     {
-      "years": "2035–40",
+      "years": "2036–2040",
       "clip": "landslide",
       "news": "Weeks of rain bring down a hillside. The insurance does not pay.",
       "ai": [
