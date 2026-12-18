@@ -3,7 +3,7 @@
     {
       "id": "habitability",
       "title": "A reinsurer declares an atoll nation uninhabitable.",
-      "body": "On an atoll nation, the sea now washes over the islands several times a year. At high tide the health centre and the airstrip are under water. Fresh water is short, and the wells get saltier every year. A reinsurer then declares the nation uninhabitable and stops renewing cover. The government cannot check that claim: it owns no habitability data and has no team to audit the model.",
+      "body": "The sea now washes over an atoll nation’s capital islet several times a year; the hospital floods and the wells turn salty. The regional insurance pays on time, but to rebuild a hospital wing the cabinet has decided to abandon, and half the citizens now live abroad. Then a reinsurer declares the nation uninhabitable. The government can’t check that claim: it owns no habitability data and no team to audit the model.",
       "term": "Overwash · saltwater intrusion · habitability declared on an external model",
       "clip": "move",
       "seconds": 20,
@@ -65,7 +65,6 @@
           "mood": "happy",
           "roles": [
             "car",
-            "ind",
             "risk"
           ]
         },
@@ -128,8 +127,7 @@
           "mara": "The town that took us in got a new school too. Nobody saw us as a burden.",
           "mood": "happy",
           "roles": [
-            "sth",
-            "mdb"
+            "sth"
           ]
         },
         {
@@ -153,10 +151,8 @@
           "mara": "My sister in Auckland got the payment on her new phone. That’s how it should work.",
           "mood": "happy",
           "roles": [
-            "pac",
             "car",
             "ind",
-            "nth",
             "mdb",
             "un"
           ]
@@ -183,6 +179,32 @@
           "mood": "happy",
           "roles": [
             "un"
+          ]
+        },
+        {
+          "t": "Protect fishing-licence income in a trust fund",
+          "d": "Ring-fence fishing and other ocean revenue so it can’t be sold off cheap in a crisis. It keeps the state running wherever its people live.",
+          "term": "Ring-fenced trust fund for non-territorial revenue",
+          "dx": 6,
+          "dy": 16,
+          "mara": "The tuna money goes into our trust fund, not a quick sale. It will still pay for our schools, wherever we live.",
+          "mood": "determined",
+          "roles": [
+            "ind",
+            "pac"
+          ]
+        },
+        {
+          "t": "Count citizens abroad in the vulnerability index",
+          "d": "As people leave, income per head can rise on paper. Count citizens abroad so cheap loans don’t stop just when need peaks.",
+          "term": "MVI that counts citizens abroad",
+          "dx": 12,
+          "dy": 8,
+          "mara": "On paper we got richer as people left. The bank counted all of us, and the loan stayed cheap.",
+          "mood": "happy",
+          "roles": [
+            "mdb",
+            "nth"
           ]
         },
         {

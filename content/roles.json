@@ -807,9 +807,9 @@
             "mood": "happy"
           },
           {
-            "t": "Give investors tax breaks for new money",
-            "d": "Money arrives, with strings attached and less tax for public services.",
-            "term": "Tax incentives for conditional private finance",
+            "t": "Take fast private money on the lender’s terms",
+            "d": "Money arrives fast, at high interest, with short repayment and conditions attached.",
+            "term": "Short-term commercial finance with conditions",
             "fx": [
               {
                 "a": "↑↑",
@@ -824,7 +824,7 @@
             ],
             "dx": 8,
             "dy": -18,
-            "mara": "The hotel got a tax holiday. The clinic got cuts.",
+            "mara": "The money came fast. The interest came faster, and the clinic paid for it.",
             "mood": "worried",
             "hidden": [
               {
@@ -833,7 +833,7 @@
                 "g": 0
               }
             ],
-            "later": "The investors stayed, but tax breaks outlasted the crisis. Public services had less for years."
+            "later": "Repayments came due before the rebuilding was done. Public services had less for years."
           },
           {
             "t": "Write a relocation clause into the regional insurance",
@@ -956,24 +956,29 @@
             "later": "The conditions included cutting the social-protection budget that paid vendors after storms."
           },
           {
-            "t": "Ask your regional insurer to keep long data records",
-            "d": "Let CCRIF collect, store and analyse hazard and loss data for all members over decades, which also feeds the vulnerability index. One shared team, not one per island.",
-            "term": "Regional pool data services (time series, MVI data)",
+            "t": "Make premiums a fixed budget line, protected by law",
+            "d": "Treat the insurance premium like salaries: paid every year, even in a tight budget, so the cover never lapses.",
+            "term": "Budgeted premiums (national disaster-risk finance strategy)",
             "fx": [
               {
-                "a": "↑↑",
-                "n": "Island control",
+                "a": "↑",
+                "n": "People protected",
                 "g": 1
               },
               {
                 "a": "↑",
-                "n": "Cooperation",
+                "n": "Budget later",
                 "g": 1
+              },
+              {
+                "a": "↓",
+                "n": "Budget this year",
+                "g": 0
               }
             ],
-            "dx": 10,
-            "dy": 14,
-            "mara": "The regional insurer keeps thirty years of our rain data. Our ministry uses it for the vulnerability index too.",
+            "dx": 12,
+            "dy": 10,
+            "mara": "The premium is in the budget every year now, like teachers’ pay. When money got tight, the cover stayed.",
             "mood": "happy"
           },
           {
@@ -1861,7 +1866,7 @@
           {
             "t": "Co-pay premiums only where islands own the data",
             "d": "Your support comes with one condition: island-owned triggers.",
-            "term": "South-South co-financing of premiums",
+            "term": "South-South co-financing with a data-sovereignty condition",
             "fx": [
               {
                 "a": "↑↑",
@@ -2230,7 +2235,7 @@
             ],
             "dx": -20,
             "dy": -6,
-            "mara": "The donor office in Suva closed. The money went to wars in other regions.",
+            "mara": "The donor office in Suva closed. The money went to defence budgets.",
             "mood": "worried",
             "hidden": [
               {
@@ -2261,7 +2266,7 @@
             "dy": 8,
             "mara": "Somebody at the bank argued for us. Our next loan was cheaper because of the storms we face.",
             "mood": "happy",
-            "later": "Some islands that looked richer on paper lost cheap loans to more exposed neighbours."
+            "later": "Pricing by vulnerability spread slowly, one bank at a time."
           },
           {
             "t": "Pay into a relocation fund now",
@@ -2777,7 +2782,8 @@
             "dx": 14,
             "dy": 10,
             "mara": "After the landslide our loan payments paused. The school was rebuilt first.",
-            "mood": "happy"
+            "mood": "happy",
+            "later": "Most pauses ran two years. Rebuilding after the big storm took four."
           },
           {
             "t": "Keep your minimum project size",
@@ -3035,18 +3041,13 @@
         ],
         [
           {
-            "t": "Charge less where islands share open data",
-            "d": "Open island data cuts your uncertainty, so cheaper cover still pays, and more islands buy in.",
-            "term": "Open methodology and local calibration",
+            "t": "Reinsure the four regional pools together",
+            "d": "Back the pools’ joint platform: one bigger, more varied portfolio, so cover costs every member less.",
+            "term": "Joint reinsurance purchasing",
             "fx": [
               {
                 "a": "↑↑",
                 "n": "New customers",
-                "g": 1
-              },
-              {
-                "a": "↑",
-                "n": "Island control",
                 "g": 1
               },
               {
@@ -3056,13 +3057,13 @@
               },
               {
                 "a": "↓",
-                "n": "Profit this year",
+                "n": "Profit per policy",
                 "g": 0
               }
             ],
-            "dx": 6,
-            "dy": 20,
-            "mara": "Our data made the cover cheaper. That’s a first.",
+            "dx": 14,
+            "dy": 8,
+            "mara": "Our premium went down this year. The four regional insurers now buy their cover together.",
             "mood": "happy"
           },
           {
@@ -3265,6 +3266,33 @@
               }
             ],
             "later": "When a forecast storm turned away, you had paid out for nothing."
+          },
+          {
+            "t": "Join a resilience consortium with island businesses",
+            "d": "Insurers, banks, phone companies and big employers agree their disaster roles before the storm, under rules the government sets.",
+            "term": "Private-sector resilience consortium (governed interface)",
+            "fx": [
+              {
+                "a": "↑",
+                "n": "Speed",
+                "g": 1
+              },
+              {
+                "a": "↑",
+                "n": "New customers",
+                "g": 1
+              },
+              {
+                "a": "↑",
+                "n": "Island control",
+                "g": 1
+              }
+            ],
+            "dx": 12,
+            "dy": 10,
+            "mara": "The phone company, the bank and the big hotel had a plan before the storm. Our government wrote the rules.",
+            "mood": "happy",
+            "later": "Small firms found the consortium hard to join; the big ones set its pace."
           }
         ]
       ],

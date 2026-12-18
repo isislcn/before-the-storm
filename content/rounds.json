@@ -27,8 +27,6 @@
         "AI · brokering"
       ],
       "event": {
-        "kicker": "Event card 1 · from Future 1: Cooperative Resilience",
-        "source": "From Future 1: Cooperative Resilience",
         "title": "Fast money, wrong people",
         "body": [
           "A Category 5 cyclone hits. The regional insurance pays out in 72 hours, as designed.",
@@ -58,12 +56,10 @@
         "AI · ready"
       ],
       "event": {
-        "kicker": "Event card 2 · from Future 4: Retrenchment & Exposure",
-        "source": "From Future 4: Retrenchment & Exposure",
         "title": "Every country for itself",
         "body": [
           "The flood hit an island with no pre-arranged cover, so it borrows again while still repaying the last loan.",
-          "Wars in other regions push climate resilience off the UN agenda. Reinsurers raise their prices and keep their data.",
+          "Donors move money to defence, and the climate talks end with no finance deal. Reinsurers raise their prices and keep their data.",
           "Lenders still price loans on credit ratings and debt, not on how exposed an island is. Some islands can’t join a regional insurance: nobody will pay their premium."
         ],
         "term": "Decline of multilateralism · risk-based pricing · debt distress · low pre-arranged finance · MVI not mainstreamed",
@@ -89,8 +85,6 @@
         "AI · thinking…"
       ],
       "event": {
-        "kicker": "Event card 3 · from Future 3: Managed Dependency",
-        "source": "From Future 3: Managed Dependency",
         "title": "Insured on paper",
         "body": [
           "Weeks of rain bring a hillside down onto the school road. The government is insured: a donor paid the premium, on condition that its contractor ran the model.",

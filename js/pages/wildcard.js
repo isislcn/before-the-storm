@@ -20,6 +20,6 @@ export function wildcardHTML(I, O, L, sup) {
       <h4>${esc(W.across_title)}</h4><ol class="across row">${across}</ol>
       <div class="sc-body"><div><h4>${esc(L.watch)}</h4>${list(W.watch, 'watch')}</div>
         <div><h4>${esc(W.act_label)}</h4>${list(W.act, 'act')}</div></div>
-      <div class="wfoot"><p class="key-line">${esc(W.key)}</p><p class="ask"><span>${esc(L.ask)}</span>${esc(W.ask)}</p></div>
+      <div class="wfoot"><p class="key-line">${esc(W.key)}</p>${W.ask ? `<p class="ask"><span>${esc(L.ask)}</span>${esc(W.ask)}</p>` : ''}</div>
     </article></section>`;
 }

@@ -249,7 +249,7 @@
     "resume": "← Back to your game"
   },
   "insights_page": {
-    "drivers": "Six drivers of change",
+    "drivers": "Seven drivers of change",
     "futures": "Four futures for 2040",
     "x_axis": "Disaster finance on the table →",
     "y_axis": "Islands’ control ↑",
@@ -258,6 +258,7 @@
     "glossary": "Glossary: simulation terms",
     "metaphor": "Term used in the simulation",
     "term": "Technical equivalent",
+    "def": "What it means",
     "refs": "References",
     "cite": "Cite the paper",
     "play": "Run the futures simulation →",
@@ -277,7 +278,8 @@
       "trend": "Certain trend",
       "x": "Axis 1",
       "y": "Axis 2",
-      "constraint": "Ceiling"
+      "constraint": "Ceiling",
+      "reach": "Who it reaches"
     },
     "act_scn": "Shift toward Future 1",
     "bridge": "From drivers to futures",
@@ -292,8 +294,8 @@
       "top_short": "Top"
     },
     "tokens": "Built with Claude Code (Claude Opus 5.5) · about 120.5 million tokens processed (116.9M re-read cached context, 3.5M new input and output) · about US$59 at Anthropic API list prices · as of 5 December 2026",
-    "glossary_show": "Show the {n} terms",
-    "refs_show": "Show all {n} notes and how to cite the paper",
+    "glossary_show": "Game metaphors and the real-world terms behind them",
+    "refs_show": "Notes and how to cite the paper",
     "drv_more": "Evidence"
   },
   "canvas_aria": "3D hex map of the world. The camera flies to island states and plays recorded climate disasters: a typhoon in Fiji, drought in Madagascar, rising sea in the Maldives, and families leaving Tuvalu by boat.",

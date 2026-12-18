@@ -1,4 +1,4 @@
-// Insights page: the six drivers (one screen), the drivers → futures bridge, and the driver × future matrix.
+// Insights page: the seven drivers (one screen), the drivers → futures bridge, and the driver × future matrix.
 import { esc } from '../ui/dom.js';
 
 export function driversHTML(I, L, sup) {
@@ -27,7 +27,7 @@ export function bridgeHTML(I, O, L) {
     <div class="bridge"><div><h3 class="bsub">${esc(B.left)}</h3><div class="groups">${groups}</div></div>
       <div><h3 class="bsub">${esc(B.right)}</h3><div class="map">${axis('ylab', B.y)}
         <div class="grid">${['tl', 'tr', 'bl', 'br'].map(quad).join('')}</div>
-        ${axis('xlab', B.x)}</div></div></div></section>`;
+        ${axis('xlab', B.x)}</div>${B.caption ? `<p class="bcap">${esc(B.caption)}</p>` : ''}</div></div></section>`;
 }
 
 export function matrixHTML(I, O, L) {

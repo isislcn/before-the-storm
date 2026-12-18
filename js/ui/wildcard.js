@@ -24,7 +24,7 @@ document.addEventListener('keydown', trap, true);
 /** role: only the options this role can lead on are shown (plus "Wait and see"). */
 export function renderWildcard(el, C, visible, role, state) {
   const ui = C.ui.wild, w = C.wildcard;
-  const show = new Set(state ? wildChoices(state) : w.options.map((o, i) => i).filter(i => !o.roles || o.roles.includes(role))); // quick game: 2 + Wait and see
+  const show = new Set(state ? wildChoices(state) : w.options.map((o, i) => i).filter(i => !w.options[i].roles || w.options[i].roles.includes(role))); // quick game: 2 + Wait and see
   el.hidden = !visible;
   if (!visible) { el._html = null; el.innerHTML = ''; trapped = null; clearTimeout(miniT); miniT = 0; el.classList.remove('mini'); return; }
   const fresh = patch(el, `<div class="wild-veil"></div><div class="wild-frame" aria-hidden="true"></div><div class="wild-stripe" aria-hidden="true"></div>` +

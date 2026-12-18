@@ -1,53 +1,108 @@
 {
-  "_note": "Lead with the metaphor; show the technical term underneath.",
+  "_note": "Lead with the metaphor; show the technical term underneath. Third item: what the term means (Insights page); fourth: paper note numbers.",
   "terms": [
     [
       "Joint regional insurance pool",
-      "Regional risk pool (CCRIF SPC, PCRIC, ARC, SEADRIF)"
+      "Regional risk pool (CCRIF SPC, PCRIC, ARC, SEADRIF)",
+      "Governments buy parametric insurance together, so small states can reach reinsurance at lower cost. CCRIF (2007) has made 82 payouts worth about US$483M.",
+      [
+        15,
+        16
+      ]
     ],
     [
       "The pre-arranged payout rule",
-      "Parametric trigger"
+      "Parametric trigger",
+      "A pre-agreed threshold on a measured value, such as a storm’s central pressure and track. Once it is crossed, the payout is released without a damage assessment.",
+      [
+        11,
+        21
+      ]
     ],
     [
       "Pre-arranged insurance and financing paid out: cash on phones",
-      "Parametric payout"
+      "Parametric payout",
+      "Money released automatically when the trigger is met, often within days: to the treasury, or through microinsurance such as Fiji’s PICAP straight to mobile wallets.",
+      [
+        11,
+        24
+      ]
     ],
     [
       "Homes destroyed, but the insurance didn’t pay out",
-      "Basis risk"
+      "Basis risk",
+      "The gap between what a parametric payout pays and the real loss. In 2026 Cyclone Vaianu narrowly missed the PCRIC trigger, and Fiji got only US$0.5M.",
+      [
+        22
+      ]
     ],
     [
       "Your own data team",
-      "SIDS-owned risk data and models"
+      "SIDS-owned risk data and models",
+      "Hazard, exposure and loss data, and the models that set triggers, held and calibrated by island governments. Only about 8% of 36 key risk datasets in 16 SIDS are fully open.",
+      [
+        21
+      ]
     ],
     [
       "Pay back less after a storm",
-      "Climate-resilient debt clause"
+      "Climate-resilient debt clause",
+      "A clause in a loan or bond that pauses debt service, usually for one to two years, after a pre-defined disaster. The debt is deferred, not forgiven.",
+      [
+        35
+      ]
     ],
     [
       "Swap debt for resilience",
-      "Debt-for-climate/resilience swap"
+      "Debt-for-climate/resilience swap",
+      "A creditor reduces or refinances debt in exchange for spending the savings on climate or resilience, as in Seychelles (2016), Cabo Verde (2023) and Barbados (2024).",
+      [
+        12,
+        32,
+        34
+      ]
     ],
     [
       "Storm bond",
-      "Catastrophe (cat) bond"
+      "Catastrophe (cat) bond",
+      "Investors earn interest but lose some or all of their principal to the insured country if a defined disaster strikes. Jamaica’s World Bank cat bond paid US$150M after Melissa.",
+      [
+        11
+      ]
     ],
     [
       "Vulnerability score",
-      "Multidimensional Vulnerability Index (MVI)"
+      "Multidimensional Vulnerability Index (MVI)",
+      "A UN measure of structural vulnerability and capacity to cope with shocks, adopted in 2024 to complement income per head in decisions on concessional finance.",
+      [
+        27,
+        28
+      ]
     ],
     [
       "The Broker",
-      "UNOSSC Global Alliance matchmaking"
+      "UNOSSC Global Alliance matchmaking",
+      "A UN-facilitated platform that connects SIDS demand to the right instrument, partner and source of finance, with UNOSSC as broker, not financier.",
+      [
+        9
+      ]
     ],
     [
       "Money follows people",
-      "Portable registries, mobility clauses"
+      "Portable registries, mobility clauses",
+      "Social registries that follow citizens across borders, and pool or loan terms that let payouts fund relocation and host communities, not only rebuilding in place.",
+      [
+        66,
+        67
+      ]
     ],
     [
       "Islands from three oceans",
-      "Atlantic, Indian Ocean & South China Sea (AIS) SIDS"
+      "Atlantic, Indian Ocean & South China Sea (AIS) SIDS",
+      "Small island states outside the Caribbean and Pacific. Unlike those regions, they have no regional risk pool of their own.",
+      [
+        18
+      ]
     ]
   ]
 }

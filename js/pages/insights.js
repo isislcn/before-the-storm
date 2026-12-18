@@ -1,11 +1,11 @@
-// insights.html: the paper, visualised, with all 45 references.
+// insights.html: the paper, visualised, with all its references.
 import { loadContent } from '../content.js';
 import { esc, fill } from '../ui/dom.js';
 import { frame } from './common.js';
 import { scenariosHTML, bindScenarios } from './scenarios.js';
 import { driversHTML, bridgeHTML, matrixHTML } from './drivers.js';
 import { wildcardHTML } from './wildcard.js';
-import { fiveHTML } from './fivemoves.js';
+import { fiveHTML, shapeHTML } from './fivemoves.js';
 import { evidenceHTML, askHTML } from './evidence.js';
 import { sectionNav } from './sectionNav.js';
 import { abbrNotes } from './abbr.js';
@@ -69,12 +69,15 @@ function linkify(text, urls) {
 
   ${fiveHTML(I, O, L)}
 
+  ${shapeHTML(I, O)}
+
   ${askHTML(I, L)}
 
   <section class="slide endmatter" id="more">
+  ${I.limits ? `<div class="gloss-wrap"><details><summary><span class="h">${esc(I.limits.title)}</span></summary><ul class="limits">${I.limits.items.map(t => `<li>${esc(t)}</li>`).join('')}</ul></details></div>` : ''}
   <div class="gloss-wrap"><details><summary><span class="h">${esc(L.glossary)}</span><span class="muted">${esc(fill(L.glossary_show, { n: C.glossary.length }))}</span></summary>
-    <table class="gloss"><thead><tr><th scope="col">${esc(L.metaphor)}</th><th scope="col">${esc(L.term)}</th></tr></thead>
-    <tbody>${C.glossary.map(([a, b]) => `<tr><td>${esc(a)}</td><td>${esc(b)}</td></tr>`).join('')}</tbody></table></details>
+    <table class="gloss"><thead><tr><th scope="col">${esc(L.metaphor)}</th><th scope="col">${esc(L.term)}</th><th scope="col">${esc(L.def)}</th></tr></thead>
+    <tbody>${C.glossary.map(([a, b, d, r]) => `<tr><td>${esc(a)}</td><td>${esc(b)}</td><td>${esc(d || '')}${sup(r)}</td></tr>`).join('')}</tbody></table></details>
   </div>
 
   <div class="gloss-wrap refs-wrap" id="references"><details id="refsBox"><summary><span class="h">${esc(L.refs)}</span><span class="muted">${esc(fill(L.refs_show, { n: C.refs.references.length }))}</span></summary>

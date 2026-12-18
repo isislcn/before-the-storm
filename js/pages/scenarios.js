@@ -18,6 +18,12 @@ function visual(v, L) {
     return `<figure class="vis flow">${head}<ol>${v.steps.map(s => `<li><b>${esc(s.t)}</b><small>${esc(s.term)}</small></li>`).join('')}</ol>` +
       `<figcaption>${esc(v.foot)}</figcaption></figure>`;
   }
+  if (v.type === 'loop') { // two vicious circles: each list ends by feeding its own first step
+    // A 4-step cycle drawn clockwise: 1 → 2 ↓ 3 ← 4 ↑ (back to 1). DOM order stays 1–4 for screen readers.
+    const loop = s => `<div class="lp"><h5>${esc(s.h)}</h5><div class="cyc"><ol>${s.steps.map((t, i) => `<li class="s${i + 1}">${esc(t)}</li>`).join('')}</ol>` +
+      `<span class="a a1" aria-hidden="true">→</span><span class="a a2" aria-hidden="true">↓</span><span class="a a3" aria-hidden="true">←</span><span class="a a4" aria-hidden="true">↑</span></div></div>`;
+    return `<figure class="vis loop">${head}<div class="cols">${loop(v.a)}${loop(v.b)}</div>${v.foot ? `<figcaption>${esc(v.foot)}</figcaption>` : ''}</figure>`;
+  }
   if (v.type === 'split') {
     const side = s => `<div><h5>${esc(s.h)}</h5><ul>${s.lines.map(l => `<li class="${l.ok ? 'ok' : 'no'}"><span aria-hidden="true">${l.ok ? '✓' : '✗'}</span>${esc(l.t)}</li>`).join('')}</ul></div>`;
     return `<figure class="vis split">${head}<div class="cols">${side(v.a)}${side(v.b)}</div></figure>`;
@@ -49,7 +55,7 @@ function card(f, o, i, total, L, sup) {
         <h4>${esc(L.watch)}</h4>${list(f.watch, 'watch')}
         <h4>${esc(f.act_label)}</h4>${list(f.act, 'act')}</div>
     </div>
-    <p class="key-line">${esc(f.key)}</p></article>`;
+    <div class="sc-foot"><p class="key-line">${esc(f.key)}</p>${f.block ? `<details class="block"><summary>${esc(f.block_label)}</summary><div class="pop">${list(f.block, 'blk')}${sup(f.block_refs)}</div></details>` : ''}</div></article>`;
 }
 
 /** HTML for the whole section. Call bindScenarios() after it is in the DOM. */

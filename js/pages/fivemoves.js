@@ -14,3 +14,12 @@ export function fiveHTML(I, O, L) {
     <div class="fm-wrap"><table class="fm"><thead>${head}</thead><tbody>${rows}</tbody></table></div>
 </section>`;
 }
+
+/** Shape toward Future 1, hedge against Futures 3 and 4, prepare for the wildcard. */
+export function shapeHTML(I, O) {
+  const S = I.shape; if (!S) return '';
+  const col = c => c.id === 'wild' ? { name: I.wildcard.n, color: 'var(--bad)' } : O[c.id];
+  return `<section id="shape" class="slide"><h2 class="h">${esc(S.title)}</h2><p class="intro">${esc(S.lede)}</p>
+    <div class="shp">${S.cols.map(c => `<div style="--c:${col(c).color}"><span class="k">${esc(c.k)} · ${esc(col(c).name)}</span><b>${esc(c.t)}</b>
+      <ul class="pts">${c.items.map(t => `<li>${esc(t)}</li>`).join('')}</ul></div>`).join('')}</div></section>`;
+}
